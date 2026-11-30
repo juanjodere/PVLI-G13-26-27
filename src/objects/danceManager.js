@@ -139,7 +139,7 @@ export default class danceManager extends Phaser.Physics.Arcade.Sprite {
         hitObject.y = 999;
 
         // suena el efecto de fallo
-        this.scene.sound.play('missSound',{volume:0.5});
+        this.scene.sound.play('missSound',{volume:1.2});
 
         if (this.combo > 0) this.combo = 0; // Resetea el combo.
         this.scene.updateCombo(this.combo);
