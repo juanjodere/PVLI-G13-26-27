@@ -43,6 +43,8 @@ export class bootScene extends Phaser.Scene {
         this.load.image('locationBackgrArcade', './assets/ScenesBackgrounds/Arcade/arcadeMenu.jpg');
         this.load.image('battleBackgrCrossing', './assets/ScenesBackgrounds/ShibuyaCrossing/ShibuyaCrossingInside.png');
         this.load.image('locationBackgrCrossing', './assets/ScenesBackgrounds/ShibuyaCrossing/shibuyaCrossingMenu.jpg');
+        this.load.image('battleBackgrAlley', './assets/ScenesBackgrounds/Alley/alleyInside.jpg');
+        this.load.image('locationBackgrAlley', './assets/ScenesBackgrounds/Alley/alleyMenu.jpg');
         }
         // canciones
         {

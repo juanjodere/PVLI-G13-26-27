@@ -96,7 +96,9 @@ export const levels = {
         x: 100, y: 130,
         judgeLineSize: 67,
 
-        movesArray: ['', 'u', '', 'd.', '', '', 'd.', '', '', '', ''],
+        movesArray: [
+            '', 'u', '', 'd.', '', '', 'd.', '', '', '', ''
+        ],
         music: "arcade1Song",
         aura: 10,
         health: 10,
@@ -111,7 +113,9 @@ export const levels = {
         x: 100, y: 130,
         judgeLineSize: 67,
 
-        movesArray: ['', 'u', '', 'd.', '', '', 'd.', '', '', '', ''],
+        movesArray: [
+            '', 'u', '', 'd.', '', '', 'd.', '', '', '', ''
+        ],
         music: "arcade2Song",
         aura: 10,
         health: 10,
@@ -126,7 +130,9 @@ export const levels = {
         x: 100, y: 130,
         judgeLineSize: 67,
 
-        movesArray: ['', 'u', '', 'd.', '', '', 'd.', '', '', '', ''],
+        movesArray: [
+            '', 'u', '', 'd.', '', '', 'd.', '', '', '', ''
+        ],
         music: "crossingSong",
         aura: 10,
         health: 10,
@@ -169,7 +175,7 @@ export const levels = {
         aura: 10,
         health: 10,
         background: 'battleBackgrAlley',
-        bgScale: 1
+        bgScale: 0.17
     },
 
     sixseven01: {
