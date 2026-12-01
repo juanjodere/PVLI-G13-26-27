@@ -107,6 +107,11 @@ export class japanLevelSelector extends Phaser.Scene {
         this.cameras.main.setBounds(0, 0, 1358, 802);
 
         //this.Background.setScale(2,2);
+
+        const exitButton = this.add.image(20,25,'exitButton').setOrigin(0,0).setInteractive();
+
+        exitButton.on('pointerdown',()=>{this.openInventory()});
+
     }
 
     enterLevel(image, nodeName,startingDialog,levelsList,mision){
@@ -136,4 +141,16 @@ export class japanLevelSelector extends Phaser.Scene {
             globalAura: this.globalAura,
             startingDialog: startingDialog})
     }
+
+    openInventory(){
+        this.scene.sleep();
+        this.scene.launch('inventoryScene', {
+            character: this.professor, 
+            skin: this.skin, 
+            levelsCompleted: this.levelsCompleted,
+            inventory: this.inventory, 
+            globalAura: this.globalAura})
+
+    }
+
 };
