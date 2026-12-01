@@ -108,9 +108,17 @@ export class japanLevelSelector extends Phaser.Scene {
 
         //this.Background.setScale(2,2);
 
-        const exitButton = this.add.image(20,25,'exitButton').setOrigin(0,0).setInteractive();
+        const progressBox = this.add.graphics();
+
+        progressBox.fillStyle(0xFFC5DC, 1);
+        progressBox.fillRect(0, 0, this.cameras.main.width, this.cameras.main.height / 10);
+
+        const exitButton = this.add.image(this.cameras.main.width - 75, 3, 'exitButton').setOrigin(0,0).setInteractive();
 
         exitButton.on('pointerdown',()=>{this.openInventory()});
+
+        progressBox.setScrollFactor(0);
+        exitButton.setScrollFactor(0);
 
     }
 
