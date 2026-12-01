@@ -57,8 +57,13 @@ export class bootScene extends Phaser.Scene {
         this.load.audio('TestSong','./assets/LevelSongs/TestSong.mp3');
         }
         // efectos de sonido
-        this.load.audio('hitSound','./assets/LevelSongs/sfx-correct.wav');
-        this.load.audio('missSound','./assets/LevelSongs/sfx-fail.wav');
+        {
+            // nivel
+            this.load.audio('hitSound','./assets/LevelSongs/sfx-correct.wav');
+            this.load.audio('missSound','./assets/LevelSongs/sfx-fail.wav');
+            //botones
+            //tba
+        }
         // Credits images
         this.load.image('Credits','./assets/CreditsSceneAssets/Credits.png');
         // otros bottones
@@ -80,7 +85,10 @@ export class bootScene extends Phaser.Scene {
         }
         // objetos de misión
         {
-            //tba
+        this.load.image('useCoffee', './assets/ObjectAssets/objects/mission-coffee.png');
+        this.load.image('useCase', './assets/ObjectAssets/objects/mission-game-case.png');
+        this.load.image('useTacaTaca', './assets/ObjectAssets/objects/mission-taca-taca.png');
+        this.load.image('useWallet', './assets/ObjectAssets/objects/mission-wallet.png');
         }
         // coleccionables
         {
