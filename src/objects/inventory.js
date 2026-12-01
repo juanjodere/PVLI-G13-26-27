@@ -52,7 +52,7 @@ export default class Inventory{
 
         if (obj.type == "skin"){
 
-            return this.skin.isThingOnList(obj);
+            return this.skins.isThingOnList(obj);
 
         }
         else if (obj.type == "mission"){
@@ -90,8 +90,9 @@ export default class Inventory{
         }
 
     }
+}
 
-    showInventory(){
+    /*showInventory(){
 
         for (let i = 0; i < this.skins.length; ++i){
             this.skins.list[i].setActive(true);
@@ -127,9 +128,8 @@ export default class Inventory{
             this.missionObjects.list[i].setVisible(false);
         }
 
-    }
+    }*/
     
-} 
 
 class subInventory{
 

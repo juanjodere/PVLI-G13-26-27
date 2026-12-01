@@ -1,19 +1,12 @@
 // Clase creada por Juan José de Reyna Godoy.
 
-export default class Item extends Phaser.GameObjects.Sprite{
+export default class Item{
 
-    constructor(scene, x, y, sprite, type, price = 0){
+    constructor(sprite, type, price = 0){
 
-        super(scene, x, y, sprite, 0);
-
+        this.sprite = sprite;
         this.type = type;
         this.price = price;
-
-        
-        scene.add.existing(this);
-        scene.sys.updateList.add(this);
-
-        this.setActive(false);
 
     }
 
