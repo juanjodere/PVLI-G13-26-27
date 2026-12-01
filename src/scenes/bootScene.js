@@ -83,13 +83,12 @@ export class bootScene extends Phaser.Scene {
         this.load.image('IsmaDefaultDJFail', 'assets/ObjectAssets/player/isma-default-dj-fail.png');
         this.load.image('IsmaDefaultDK', 'assets/ObjectAssets/player/isma-default-dk.png');
         this.load.image('IsmaDefaultDKFail', 'assets/ObjectAssets/player/isma-default-dk-fail.png');
-        //Test
-        /*this.load.spritesheet('defaultDefault','assets/ObjectAssets/player/testPlayer.png', {
-            frameWidth:100,
-            frameHeight:180,
-            
-            endFrame:19
-        });*/
+        // Test
+        // Inventory
+        this.load.image('inventorySlotClear', 'assets/woodenInventoryUI/normal100_/altered/inventoryTile1.png')
+        this.load.image('inventorySlotMid', 'assets/woodenInventoryUI/normal100_/altered/inventoryTile2.png')
+        this.load.image('inventorySlotDark', 'assets/woodenInventoryUI/normal100_/altered/inventoryTile3.png')
+        this.load.image('interrogacion', 'assets/woodenInventoryUI/normal100_/altered/interrogacion.png')
         
        
         //TODO REVISAR COMO FUNCIONA
