@@ -37,6 +37,10 @@ export class locationScene extends Phaser.Scene {
     create() {
 
         this.Background = this.add.image(0, 0, this.locationBackground).setOrigin(0, 0);
+        // el fondo del callejón tiene que ser redimensiodado pero no quiero afectar al resto
+        if (this.locationBackground === 'locationBackgrAlley') {
+            this.Background.setScale(0.2);
+        }
         //Configuramos el sufijo para elagir el dialogo que sea según si se cumple la mision o no
         if(this.levelsCompleted.checkMisionCondition(this.mision)){
         this.condition = "mision";

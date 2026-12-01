@@ -96,7 +96,9 @@ export const levels = {
         x: 100, y: 130,
         judgeLineSize: 67,
 
-        movesArray: ['', 'u', '', 'd.', '', '', 'd.', '', '', '', ''],
+        movesArray: [
+            '', 'u', '', 'd.', '', '', 'd.', '', '', '', ''
+        ],
         music: "arcade1Song",
         aura: 10,
         health: 10,
@@ -111,7 +113,9 @@ export const levels = {
         x: 100, y: 130,
         judgeLineSize: 67,
 
-        movesArray: ['', 'u', '', 'd.', '', '', 'd.', '', '', '', ''],
+        movesArray: [
+            '', 'u', '', 'd.', '', '', 'd.', '', '', '', ''
+        ],
         music: "arcade2Song",
         aura: 10,
         health: 10,
@@ -126,7 +130,9 @@ export const levels = {
         x: 100, y: 130,
         judgeLineSize: 67,
 
-        movesArray: ['', 'u', '', 'd.', '', '', 'd.', '', '', '', ''],
+        movesArray: [
+            '', 'u', '', 'd.', '', '', 'd.', '', '', '', ''
+        ],
         music: "crossingSong",
         aura: 10,
         health: 10,
@@ -163,13 +169,20 @@ export const levels = {
         'l','','r','','d.','','u','','l','','r','','u.','','r.','','l.','','d.','',
         'l','','r','',
         // 40s
-        ''
+        '','l','','r','','l','','r','','l.','d.','r.','u.','','r','u','l','d','','u.',
+        '','l','','r','','l','','r','','l.','d.','r.','u.','','r','u','l','d','','u.',
+        '','d.','d.','d.','',
+
+        'l','','r','','d.','','u','','l','','r','','u.','','r.','','l.','','d.','',
+        'l','','r','','d.','','u','','l','','r','','u.','','r.','','l.','','d.','',
+        '','u','u'
+        // 1m 8s
         ],
         music: "alleySong",
         aura: 10,
         health: 10,
         background: 'battleBackgrAlley',
-        bgScale: 1
+        bgScale: 0.17
     },
 
     sixseven01: {
