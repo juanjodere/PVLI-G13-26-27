@@ -34,6 +34,9 @@ export class dialogScene extends Phaser.Scene {
 
     create()
     {
+        this.input.keyboard.on('keydown-ESC', () => {
+            this.backToLocationScene() 
+        });
         this.SceneBackGround = this.add.image(0, 0, this.background).setOrigin(0, 0);
         this.SceneBackGround.setDepth(-10);
 

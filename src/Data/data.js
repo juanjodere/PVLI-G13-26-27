@@ -3,35 +3,32 @@ export const dialogs = {
     //Dialogos shibuya
     shibuyaDial02: {
         choice: false,
-        currentOption: false,
         name: "Shibuyense",
         text: ["soy de albacete jajaja", "pero no lo se bien,Albacete es bonito, si o si", "ayuda"],
-        nextNode: "shibuyaDial03",
+        nextNode: ["shibuyaDial03"],
         action: () => { }
     },
 
     shibuyaDial01: {
         choice: false,
-        currentOption: false,
         name: "Shibuyense",
         text: ["Hola", "Que tal, do a deer a female deer, re a ray of golden suuuun, me a name i call myself", "Me pica el ojo"],
-        nextNode: "shibuyaDial02",
-        action: () => { }
+        nextNode: ["shibuyaDial02"],
+        action:() => { }
     },
 
     shibuyaDial03: {
         choice: true,
-        currentOption: false,
         name: "Shibuyense",
         text: ["Hola", "Entendise todo?", "SI(a) o No(b)"],
-        nextNode: "shibuyaDial01",
-        action: () => {
+        nextNode: ["shibuyaDial01",null],
+        action: (option) => {
 
-            if (dialogs.shibuyaDial03.currentOption) {
-                dialogs.shibuyaDial03.nextNode = null;
+            if (option) {
+                return 1;
             }
             else {
-                dialogs.shibuyaDial03.nextNode = "shibuyaDial01";
+                return 0;
             }
         }
 
@@ -41,49 +38,64 @@ export const dialogs = {
 
         shibuyaDial02mision: {
             choice: false,
-            currentOption: false,
             name: "Shibuyense",
-            text: ["Joputa"],
-            nextNode: null,
+            text: ["eres malo"],
+            nextNode: [null],
             action: () => { }
         },
         shibuyaDial03mision: {
             choice: false,
-            currentOption: false,
             name: "Shibuyense",
             text: ["Gracias"],
-            nextNode: null,
+            nextNode: [null],
             action: () => { }
         },
         shibuyaDial01mision: {
             choice: true,
-            currentOption: false,
             name: "Shibuyense",
             text: ["Hola", "A que me das una manzana", "SI(a) o No(b)"],
-            nextNode: "shibuyaDial02mision",
-            action: () => {
+            nextNode: ["shibuyaDial02mision","shibuyaDial03mision"],
+            action: (option) => {
 
-                if (dialogs.shibuyaDial01mision.currentOption) {
-                    dialogs.shibuyaDial01mision.nextNode = "shibuyaDial03mision";
+                if (option) {
+                    //Devolvemos el indice a el siguiente dialogo
+                   return 1
                 }
                 else {
-                    dialogs.shibuyaDial03.nextNode = "shibuyaDial02mision";
+                    return 0;
                 }
             }
 
-        }
-
-
-
-    
+        }  
 }
 export const misionCondition = {
 
-    misionTest: {
+    shibuyaMision: {
         //Nombre de las localizaciones que revisar para ver si se cumplen los niveles
         LocationsToCheck: ['Arcade', 'Crossing', 'Allay', 'SevenSixSeven'],
         //Niveles de las localizaciones y el valor que deben tener
-        LocationLevel: [[false, false], [false], [false], [false, true]]
+        LocationLevel: [[false, false], [false], [false], [false, false]]
+
+    },
+    alleyMision: {
+        //Nombre de las localizaciones que revisar para ver si se cumplen los niveles
+        LocationsToCheck: ['Arcade', 'Crossing', 'Allay', 'SevenSixSeven'],
+        //Niveles de las localizaciones y el valor que deben tener
+        LocationLevel: [[false, false], [true], [true], [false, false]]
+
+    },
+    sixsevenMision: {
+        //Nombre de las localizaciones que revisar para ver si se cumplen los niveles
+        LocationsToCheck: ['Arcade', 'Crossing', 'Allay', 'SevenSixSeven'],
+        //Niveles de las localizaciones y el valor que deben tener
+        LocationLevel: [[true, true], [false], [false], [false, false]]
+
+    },
+    arcadeMision: {
+        //Nombre de las localizaciones que revisar para ver si se cumplen los niveles
+        LocationsToCheck: ['Arcade', 'Crossing', 'Allay', 'SevenSixSeven'],
+        //Niveles de las localizaciones y el valor que deben tener
+        LocationLevel: [[true, true], [false], [false], [true, true]]
 
     }
 }

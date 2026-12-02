@@ -180,8 +180,11 @@ export class bootScene extends Phaser.Scene {
         this.load.image('inventorySlotDark', 'assets/woodenInventoryUI/normal100_/altered/inventoryTile3.png')
         this.load.image('interrogacion', 'assets/woodenInventoryUI/normal100_/altered/interrogacion.png')
         
+       //Iconos Misiones
+       this.load.image('completedLevel','assets/ObjectAssets/indicators/star filled.png');
+       this.load.image('uncompletedLevel','assets/ObjectAssets/indicators/star empty.png');
+
        
-        //TODO REVISAR COMO FUNCIONA
         // Crear elementos visuales de la barra de carga
         const width = this.cameras.main.width;
         const height = this.cameras.main.height;
