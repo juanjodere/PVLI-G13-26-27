@@ -8,6 +8,7 @@ export default class misionIndicator extends Phaser.GameObjects.Sprite{
         this.SpriteB = iconB;
         this.behaviour = behaviour;
         
+        console.log(this.behaviour())
         if(this.behaviour())
         {
            this.Sprite = this.SpriteA;
@@ -32,7 +33,7 @@ export default class misionIndicator extends Phaser.GameObjects.Sprite{
             }
         }
         console.log(this.Sprite);
-
+        this.setTexture(this.Sprite);
         scene.add.existing(this);
     }
    

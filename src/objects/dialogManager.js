@@ -14,6 +14,7 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
         //Constantes para frenar el texto
         this.writeDelay = 60;
         this.timer = 0;
+        this.choosenOption = false;
 
         //Variables del texto (primer nodo y texto)
         this.node = dialogs[dialogNode];
@@ -50,19 +51,22 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
             }
             else {
                 //Comprobación cuando hemos terminado de leer el array de texto del nodo actual y queremos pasar al siguiente
-                //Comprobamos si es uno de opciones o no (si tiene opciones hacemos el codigo, manejamos las opciones dentro del codigo action)
+                
+                //Leemos la función que nos devuelve un index
+                let index = 0;
                 if (this.node.choice) {
-                      this.node.action();
+                      index = this.node.action(this.choosenOption);
                 }
-              
-                //Si el siguiente nodo es nulo regresamos a la pantalla
-                if(this.node.nextNode == null)
+            
+
+                //Vemos cual es el siguiente nodo según el indice y comprobames que no sea nulo, si es nulo volvemos
+                if(this.node.nextNode[index] == null)
                 {
                     this.scene.backToLocationScene();
                 }
                 else{
                 //asignamos el siguiente nodo y limpiamos las variables en caso de haber otro nodo
-                this.node = dialogs[this.node.nextNode];
+                this.node = dialogs[this.node.nextNode[index]];
                 this.maxIndex = this.node.text.length;
                 this.index = 0;
                 this.internalIndex = 0;
@@ -90,13 +94,13 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
     manageOptions(deltaTime) {
         if (this.node.choice) {
             if (Phaser.Input.Keyboard.JustDown(this.cursors.down)) {
-                this.node.currentOption = false;
+                this.choosenOption = false;
             }
             else if (Phaser.Input.Keyboard.JustDown(this.cursors.up)) {
-                this.node.currentOption = true;
+                this.choosenOption = true;
             }
             //Manejamos el tamaño de los nodos para hacerlos bonitos
-            if(this.node.currentOption)
+            if(this.choosenOption)
             {
                 this.optionA.setScale(0.5,0.5);
                 this.optionB.setScale(0.3,0.3);

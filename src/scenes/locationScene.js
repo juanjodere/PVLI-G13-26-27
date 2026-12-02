@@ -35,6 +35,9 @@ export class locationScene extends Phaser.Scene {
     }
 
     create() {
+    this.input.keyboard.on('keydown-ESC', () => {
+            this.backToMap()
+        });
 
         this.Background = this.add.image(0, 0, this.locationBackground).setOrigin(0, 0);
         // el fondo del callejón tiene que ser redimensiodado pero no quiero afectar al resto
@@ -88,6 +91,8 @@ export class locationScene extends Phaser.Scene {
         for(let i = 0 ; i<this.nLevels;i++)
         {
             BattleButton.push(new mapNode(this,300,350+150*i,'lvl'+ (i+1) + 'Button',()=>{this.goToLevel(this.auxLevelName+(i+1))}, 3.67));
+            new misionIndicator(this,450,350+150*i,'completedLevel','uncompletedLevel',()=>{return this.levelsCompleted.returnIfLevelCompletedOnLocation(auxLevel.levelZone, i)}).setOrigin(0.5).setScale(0.35);
+            
         }
         //Ajustamos el primer nodo de batalla (lo hacemos aparte porque necesita conectarse con text)
         if (BattleButton.length > 0) {

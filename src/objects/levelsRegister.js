@@ -63,7 +63,6 @@ export default class locationsRegister{
         let loc = this.locationsArray.findIndex(isTheWanted);
         if(loc != -1)
         {
-            console.log(this.locationsArray[loc].levelsArray.length);
             return this.locationsArray[loc].levelsArray.length;
         }
     }
