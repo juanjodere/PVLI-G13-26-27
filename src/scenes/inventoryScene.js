@@ -26,6 +26,8 @@ export class inventoryScene extends Phaser.Scene {
 
     create(){
 
+        this.add.image(this.cameras.main.width / 2, 0, 'inventoryBackground').setOrigin(0.5, 0).setScale(12.5);
+
         let text_name;
         let item;
 

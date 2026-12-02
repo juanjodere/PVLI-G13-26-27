@@ -31,6 +31,8 @@ export class bootScene extends Phaser.Scene {
         this.load.image('67elevenIco', './assets/worldMapBuildings/67Eleven_MapIcon.png');
         this.load.image('arcadeIco','./assets/worldMapBuildings/arcade_MapIcon.png');
         }
+        // InventoryBackground
+        this.load.image('inventoryBackground', 'assets/woodenInventoryUI/normal100_/altered/inventoryBackground.png');
         //MainMapBackground
         this.load.image('levelSelectorBG','./assets/ScenesBackgrounds/JapanLevelSelector/japanLevelSelectorMap.png');
         // creditsBackgroung
