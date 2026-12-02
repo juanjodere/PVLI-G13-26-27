@@ -1,29 +1,173 @@
 export const dialogs = {
-
-    //Dialogos shibuya
-    shibuyaDial02: {
-        choice: false,
-        name: "Shibuyense",
-        text: ["soy de albacete jajaja", "pero no lo se bien,Albacete es bonito, si o si", "ayuda"],
-        nextNode: ["shibuyaDial03"],
-        action: () => { }
-    },
-
+    //Dialogos shibuya //DONE
     shibuyaDial01: {
         choice: false,
         name: "Shibuyense",
-        text: ["Hola", "Que tal, do a deer a female deer, re a ray of golden suuuun, me a name i call myself", "Me pica el ojo"],
-        nextNode: ["shibuyaDial02"],
-        action:() => { }
+        text: ["Madre mía", "Sí que hay ambiente en Shibuya"],
+        nextNode: [null],
+        action: () => { }
+    },
+    shibuyaDial02mision: {
+        choice: false,
+        name: "Jugador",
+        text: ["[Te quitaron la cartera]", "¡OYE A DONDE VAS!", "Anda se le ha caido algo", "[Encontraste 'Job Aplication']"],
+        nextNode: ["shibuyaDial01"],
+        action: (option) => { }
+    },
+    shibuyaDial01mision: {
+        //PONER ERROR DE OBJETO NULO
+        choice: true,
+        name: "Ladron",
+        text: ["Booohoo", "TURBO PAPEADO", "Dame la cartera anda", "[A:Dar    B:Negarse]"],
+        nextNode: ["shibuyaDial02mision"],
+        action: (option) => {
+            //Quitar Cartera
+            //Añadir Job Aplication
+            return 0;
+        }
+
     },
 
-    shibuyaDial03: {
-        choice: true,
-        name: "Shibuyense",
-        text: ["Hola", "Entendise todo?", "SI(a) o No(b)"],
-        nextNode: ["shibuyaDial01",null],
-        action: (option) => {
 
+
+
+    //Dialogos Callejón //DONE
+    alleyDial01: {
+        choice: false,
+        name: "Jugador",
+        text: ["uʰuₕuʰuₕuʰuₕ", "...", "Mejor me voy"],
+        nextNode: [null],
+        action: (option) => { }
+    },
+    alleyDial05mision: {
+        choice: false,
+        name: "Trakatrá",
+        text: ["[Diste 'Taca Taca' a Trakatrá]",
+            "Uhh que cosa mas rara pa' llevar encima",
+            "Pero bueno cada quien con lo suyo",
+            "Espero que a Teke Teke le vaya bien",
+            "Toma esto por las molestias",
+            "[Recibiste Kit de Trakatrá]"],
+        nextNode: [null],
+        action: (option) => { }
+    },
+    alleyDial04mision: {
+        //PONER ERROR DE OBJETO NULO
+        choice: true,
+        name: "Trakatrá",
+        text: ["¡SÍ,ESA!", "Coge y me dice que si necesito mis piernas", "Y yo en plan, po' si tía", "Aunque me sentí un poco mal por ella", "A:[Ofrecer TacaTaca]    B:Menuda locura"],
+        nextNode: [null, "alleyDial05mision"],
+        action: (option) => {
+            if (option) {
+                //Quitar tacataca y dar ds
+                return 1;
+            }
+            else {
+                return 0;
+            }
+
+        }
+    },
+    alleyDial03mision: {
+        choice: true,
+        name: "Trakatrá",
+        text: ["Pues mira amor",
+            "Yo es que había venido aquí a ver el nuevo boyberry de Shibuya",
+            "Pero en la estación me encontré a una chica",
+            "¡Sin la mitad inferior!", "[A:¡¿TEKE TEKE?!     B:¿QUE MIEDO,ME VOY!"],
+        nextNode: [null, "alleyDial04mision"],
+        action: (option) => {
+            if (option) {
+                return 1;
+            }
+            else {
+                return 0;
+            }
+        }
+    },
+    alleyDial02mision: {
+        choice: true,
+        name: "Trakatrá",
+        text: ["[A:Continua       B:No me interesa"],
+        nextNode: [null, "alleyDial03mision"],
+        action: (option) => {
+            if (option) {
+                return 1
+            }
+            else {
+                return 0;
+            }
+        }
+    },
+    alleyDial01mision: {
+        choice: false,
+        name: "Trakatrá",
+        text: ["Holiwiiiis", "Hostia si es Trakatrá", "La mismísima,BUAH TIO TENGO UN PROBLEMÓN"],
+        nextNode: ["alleyDial02mision"],
+        action: (option) => { }
+    },
+
+
+
+    //Dialogos Arcade //Done
+     arcadeDial01: {
+        choice: false,
+        name: "Empleado",
+        text: ["Buenas","!Bienvenido al arcade¡","Consejo del día, en tu ordenador 'Doors' presiona ctrl + shift + alt + door + L"],
+        nextNode: [null],
+        action: (option) => {}
+    },
+    arcadeDial04: {
+        choice: false,
+        name: "Empleado",
+        text: ["Pues mira, es tu día de suerte","[Perdiste 'Caja vacia']","[Recibiste 'Disco de pollo]","¡Disfrutalo!"],
+        nextNode: [null],
+        action: (option) => {}
+    },
+     arcadeDial03: {
+        //PONER ERROR DE OBJETO NULO
+        choice: true,
+        name: "Empleado",
+        text: ["¿Kojima?","Buah, ese tio es un crack","Es un fiel defensor del formato físico ", 
+            "De hecho hicimos un post en la empresa",
+            "¿Qué empresa?","Phoenix Fried Chicken",
+            "Hicimos un post de broma mostrando un CD de pollo",
+            "Mira que chulo",
+            "A:Anda pues justo tengo aquí una caja vacía      B:Qué chulo, bueno me voy que me cierran el estanco"],
+        nextNode: [null, "arcadeDial04"],
+        action: (option) => {
+            if(option){
+                return 1;
+            }
+            else
+            {
+                return 0;
+            }
+        }
+
+    },
+    arcadeDial02: {
+        choice: true,
+        name: "Empleado",
+        text: ["¡Esa es la actitud!","Te gustan los videojuegos,¿verdad?","Si no porque estarías aquí", "A:Pues claro, SOY SUPER FAN DE KOJIMA    B:Si, me voy a jugar"],
+        nextNode: [null, "arcadeDial03"],
+        action: (option) => {
+             if(option){
+                return 1;
+            }
+            else
+            {
+                return 0;
+            }
+        }
+
+    },
+    arcadeDial01mision: {
+        choice: true,
+        name: "Empleado",
+        text: ["Buenas Buenas", "¿Has venido a las batallas de aura?", "A:Sipirili :3     B:Noporolo UnU"],
+        nextNode: [null, "arcadeDial02"],
+        action: (option) => {
             if (option) {
                 return 1;
             }
@@ -32,41 +176,7 @@ export const dialogs = {
             }
         }
 
-        },
-
-        //Dialogo misiones shibuya
-
-        shibuyaDial02mision: {
-            choice: false,
-            name: "Shibuyense",
-            text: ["eres malo"],
-            nextNode: [null],
-            action: () => { }
-        },
-        shibuyaDial03mision: {
-            choice: false,
-            name: "Shibuyense",
-            text: ["Gracias"],
-            nextNode: [null],
-            action: () => { }
-        },
-        shibuyaDial01mision: {
-            choice: true,
-            name: "Shibuyense",
-            text: ["Hola", "A que me das una manzana", "SI(a) o No(b)"],
-            nextNode: ["shibuyaDial02mision","shibuyaDial03mision"],
-            action: (option) => {
-
-                if (option) {
-                    //Devolvemos el indice a el siguiente dialogo
-                   return 1
-                }
-                else {
-                    return 0;
-                }
-            }
-
-        }  
+    }
 }
 export const misionCondition = {
 
@@ -160,35 +270,35 @@ export const levels = {
         judgeLineSize: 67,
 
         movesArray: [
-        'l','','r','','d.','','u','','l','','r','','u.','','r.','','l.','','d.','',
-        'l','','r','','d.','','u','','l','','r','','u.','','r.','','l.','','d.','',
-        
-        '',
-        'r','u','l','','d.','',
-        '',
-        'l.','u.','r.','','d.','','u','',
-        '',
-        'r','u','l','','d.','',
-        '',
-        'l.','u.','r.','','d.','','u','',
-        '',
-        'r','u','l','','d.','',
-        '',
-        'l.','u.','r.','','d.','','u','',
-        '',
+            'l', '', 'r', '', 'd.', '', 'u', '', 'l', '', 'r', '', 'u.', '', 'r.', '', 'l.', '', 'd.', '',
+            'l', '', 'r', '', 'd.', '', 'u', '', 'l', '', 'r', '', 'u.', '', 'r.', '', 'l.', '', 'd.', '',
 
-        'l','','r','','d.','','u','','l','','r','','u.','','r.','','l.','','d.','',
-        'l','','r','','d.','','u','','l','','r','','u.','','r.','','l.','','d.','',
-        'l','','r','',
-        // 40s
-        '','l','','r','','l','','r','','l.','d.','r.','u.','','r','u','l','d','','u.',
-        '','l','','r','','l','','r','','l.','d.','r.','u.','','r','u','l','d','','u.',
-        '','d.','d.','d.','',
+            '',
+            'r', 'u', 'l', '', 'd.', '',
+            '',
+            'l.', 'u.', 'r.', '', 'd.', '', 'u', '',
+            '',
+            'r', 'u', 'l', '', 'd.', '',
+            '',
+            'l.', 'u.', 'r.', '', 'd.', '', 'u', '',
+            '',
+            'r', 'u', 'l', '', 'd.', '',
+            '',
+            'l.', 'u.', 'r.', '', 'd.', '', 'u', '',
+            '',
 
-        'l','','r','','d.','','u','','l','','r','','u.','','r.','','l.','','d.','',
-        'l','','r','','d.','','u','','l','','r','','u.','','r.','','l.','','d.','',
-        '','u','u'
-        // 1m 8s
+            'l', '', 'r', '', 'd.', '', 'u', '', 'l', '', 'r', '', 'u.', '', 'r.', '', 'l.', '', 'd.', '',
+            'l', '', 'r', '', 'd.', '', 'u', '', 'l', '', 'r', '', 'u.', '', 'r.', '', 'l.', '', 'd.', '',
+            'l', '', 'r', '',
+            // 40s
+            '', 'l', '', 'r', '', 'l', '', 'r', '', 'l.', 'd.', 'r.', 'u.', '', 'r', 'u', 'l', 'd', '', 'u.',
+            '', 'l', '', 'r', '', 'l', '', 'r', '', 'l.', 'd.', 'r.', 'u.', '', 'r', 'u', 'l', 'd', '', 'u.',
+            '', 'd.', 'd.', 'd.', '',
+
+            'l', '', 'r', '', 'd.', '', 'u', '', 'l', '', 'r', '', 'u.', '', 'r.', '', 'l.', '', 'd.', '',
+            'l', '', 'r', '', 'd.', '', 'u', '', 'l', '', 'r', '', 'u.', '', 'r.', '', 'l.', '', 'd.', '',
+            '', 'u', 'u'
+            // 1m 8s
         ],
         music: "alleySong",
         aura: 10,
@@ -205,48 +315,48 @@ export const levels = {
         judgeLineSize: 67,
 
         movesArray: [
-        // --- PARTE 1 ---
-        'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '',
-        'u.', '', '', 'd.', '', '', 'r.', '', '', 'l.', '', '', 'u', '', 'd', '',
-        'r', '', 'l', '', 'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '',
-        'u', '', 'd', '', 'r', '', 'l', '', 'u.', '', 'd.', '', 'r.', '', 'l.', '',
+            // --- PARTE 1 ---
+            'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '',
+            'u.', '', '', 'd.', '', '', 'r.', '', '', 'l.', '', '', 'u', '', 'd', '',
+            'r', '', 'l', '', 'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '',
+            'u', '', 'd', '', 'r', '', 'l', '', 'u.', '', 'd.', '', 'r.', '', 'l.', '',
 
-        // --- PARTE 2 ---
-        'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '',
-        'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u', '', '', 'd', '', '',
-        'r', '', '', 'l', '', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '',
-        'r', '', 'l', '', 'u.', '', '', 'd.', '', '', 'r.', '', '', 'l.', '', '',
+            // --- PARTE 2 ---
+            'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '',
+            'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u', '', '', 'd', '', '',
+            'r', '', '', 'l', '', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '',
+            'r', '', 'l', '', 'u.', '', '', 'd.', '', '', 'r.', '', '', 'l.', '', '',
 
-        // --- PARTE 3 ---
-        'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '',
-        'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u', '', 'd', '', 'r', '',
-        'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u.', '', 'd.', '', 'r.', '',
-        'l.', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '',
+            // --- PARTE 3 ---
+            'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '',
+            'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u', '', 'd', '', 'r', '',
+            'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u.', '', 'd.', '', 'r.', '',
+            'l.', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '',
 
-        // --- PARTE 4 ---
-        'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '',
-        'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u.', '', '', 'd.', '', '',
-        'r.', '', '', 'l.', '', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '',
-        'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '',
+            // --- PARTE 4 ---
+            'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '',
+            'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u.', '', '', 'd.', '', '',
+            'r.', '', '', 'l.', '', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '',
+            'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '',
 
-        // --- PARTE 5 ---
-        'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '',
-        'd', '', 'r', '', 'l', '', 'u.', '', 'd.', '', 'r.', '', 'l.', '', 'u', '',
-        'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '',
-        'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '',
+            // --- PARTE 5 ---
+            'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '',
+            'd', '', 'r', '', 'l', '', 'u.', '', 'd.', '', 'r.', '', 'l.', '', 'u', '',
+            'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '',
+            'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '',
 
-        // --- PARTE 6 ---
-        'd', '', 'r', '', 'l', '', 'u.', '', '', 'd.', '', '', 'r.', '', '', 'l.', '',
-        'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '',
-        'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u', '', '', 'd', '', '',
-        'r', '', '', 'l', '', '', 'u', '', '', '', 'd', '', '', '', 'r', '', '', '',
-        'l', '', '', '', 'u.', '', '', '', 'd.', '', '', '', 'l.', '', '', 'r.', '', '', '',
+            // --- PARTE 6 ---
+            'd', '', 'r', '', 'l', '', 'u.', '', '', 'd.', '', '', 'r.', '', '', 'l.', '',
+            'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '',
+            'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u', '', '', 'd', '', '',
+            'r', '', '', 'l', '', '', 'u', '', '', '', 'd', '', '', '', 'r', '', '', '',
+            'l', '', '', '', 'u.', '', '', '', 'd.', '', '', '', 'l.', '', '', 'r.', '', '', '',
 
-        // --- PARTE 7 ---
-        'u', 'd', 'r', 'l', '', 'u.', 'd.', 'r.', 'l.', '', 'u', 'd', 'r', 'l', 'u.', 'd.', 'r.', 'l.',
-        'u.', 'd.', 'r.', 'l.','', 'u', 'd.', 'u.', '', ''
+            // --- PARTE 7 ---
+            'u', 'd', 'r', 'l', '', 'u.', 'd.', 'r.', 'l.', '', 'u', 'd', 'r', 'l', 'u.', 'd.', 'r.', 'l.',
+            'u.', 'd.', 'r.', 'l.', '', 'u', 'd.', 'u.', '', ''
         ],
-       
+
         music: "sevensixseven1Song",
         aura: 10,
         health: 10,
@@ -263,26 +373,26 @@ export const levels = {
 
         movesArray: [
             // --- 1 ---
-        'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', '',
-        'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', '',
+            'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', '',
+            'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', '',
 
-        // --- 2 ---
-        'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', '',
-        'u.', '', '', 'd.', '', '', 'r.', '', '', 'l.', '', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', '',
+            // --- 2 ---
+            'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', '',
+            'u.', '', '', 'd.', '', '', 'r.', '', '', 'l.', '', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', '',
 
-        // --- 3 ---
-        'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', '',
-        'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u.', '', 'd.', '', 'r.', '', 'l.', '', 'u', '', 'd', '', '',
+            // --- 3 ---
+            'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', '',
+            'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u.', '', 'd.', '', 'r.', '', 'l.', '', 'u', '', 'd', '', '',
 
-        // --- 4 ---
-        'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', '',
-        'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u.', '', '', '', 'd.', '', '', '', '', '', '', '', '',
-        
-        // --- 5 ---
-        'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', '',
-        'd.', 'd.', ''
+            // --- 4 ---
+            'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', '',
+            'u', '', '', 'd', '', '', 'r', '', '', 'l', '', '', 'u.', '', '', '', 'd.', '', '', '', '', '', '', '', '',
+
+            // --- 5 ---
+            'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', 'u', '', 'd', '', 'r', '', 'l', '', '',
+            'd.', 'd.', ''
         ],
-         //TODO CAMBIAR CANCION
+        //TODO CAMBIAR CANCION
         music: "sevensixseven2Song",
         aura: 10,
         health: 10,
