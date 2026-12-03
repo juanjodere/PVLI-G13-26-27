@@ -19,7 +19,7 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
         //Variables del texto (primer nodo y texto)
         this.node = dialogs[dialogNode];
         this.maxIndex = this.node.text.length;
-        this.text = scene.add.text(x, y, this.node.text[this.index],{
+        this.text = scene.add.text(x, y,"",{
              wordWrap: {
                 width: 400,
                 height:200

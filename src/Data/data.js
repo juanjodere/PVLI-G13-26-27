@@ -28,9 +28,6 @@ export const dialogs = {
 
     },
 
-
-
-
     //Dialogos Callejón //DONE
     alleyDial01: {
         choice: false,
@@ -107,40 +104,37 @@ export const dialogs = {
         action: (option) => { }
     },
 
-
-
     //Dialogos Arcade //Done
-     arcadeDial01: {
+    arcadeDial01: {
         choice: false,
         name: "npcKFC",
-        text: ["Buenas","!Bienvenido al arcade¡","Consejo del día, en tu ordenador 'Doors' presiona ctrl + shift + alt + door + L"],
+        text: ["Buenas", "!Bienvenido al arcade¡", "Consejo del día, en tu ordenador 'Doors' presiona ctrl + shift + alt + door + L"],
         nextNode: [null],
-        action: (option) => {}
+        action: (option) => { }
     },
     arcadeDial04: {
         choice: false,
         name: "npcKFC",
-        text: ["Pues mira, es tu día de suerte","[Perdiste 'Caja vacia']","[Recibiste 'Disco de pollo]","¡Disfrutalo!"],
+        text: ["Pues mira, es tu día de suerte", "[Perdiste 'Caja vacia']", "[Recibiste 'Disco de pollo]", "¡Disfrutalo!"],
         nextNode: [null],
-        action: (option) => {}
+        action: (option) => { }
     },
-     arcadeDial03: {
+    arcadeDial03: {
         //PONER ERROR DE OBJETO NULO
         choice: true,
         name: "npcKFC",
-        text: ["¿Kojima?","Buah, ese tio es un crack","Es un fiel defensor del formato físico ", 
+        text: ["¿Kojima?", "Buah, ese tio es un crack", "Es un fiel defensor del formato físico ",
             "De hecho hicimos un post en la empresa",
-            "¿Qué empresa?","Phoenix Fried Chicken",
+            "¿Qué empresa?", "Phoenix Fried Chicken",
             "Hicimos un post de broma mostrando un CD de pollo",
             "Mira que chulo",
             "A:Anda pues justo tengo aquí una caja vacía      B:Qué chulo, bueno me voy que me cierran el estanco"],
         nextNode: [null, "arcadeDial04"],
         action: (option) => {
-            if(option){
+            if (option) {
                 return 1;
             }
-            else
-            {
+            else {
                 return 0;
             }
         }
@@ -149,14 +143,13 @@ export const dialogs = {
     arcadeDial02: {
         choice: true,
         name: "npcKFC",
-        text: ["¡Esa es la actitud!","Te gustan los videojuegos,¿verdad?","Si no porque estarías aquí", "A:Pues claro, SOY SUPER FAN DE KOJIMA    B:Si, me voy a jugar"],
+        text: ["¡Esa es la actitud!", "Te gustan los videojuegos,¿verdad?", "Si no porque estarías aquí", "A:Pues claro, SOY SUPER FAN DE KOJIMA    B:Si, me voy a jugar"],
         nextNode: [null, "arcadeDial03"],
         action: (option) => {
-             if(option){
+            if (option) {
                 return 1;
             }
-            else
-            {
+            else {
                 return 0;
             }
         }
@@ -176,7 +169,70 @@ export const dialogs = {
             }
         }
 
-    }
+    },
+
+    //Dialogos SevenSixSeven
+    sixSevenDial01: {
+        choice: false,
+        name: "Trabajador",
+        text: ["Bienvenido a SevenSixSeven", "¿O era SixSevenEleven", "ᵐᶦʳᵃ ᵘⁿᵃ ᵗᵒⁿᵗᵉʳᶦ́ᵃ ᵐᵃ́ˢ ʸ ᵈᵉʲᵒ ˡᵃ ᶜᵃʳʳᵉʳᵃ"],
+        nextNode: [null],
+        action: () => { }
+
+    },
+    sixSevenDial04mision: {
+        choice: false,
+        name: "Trabajador",
+        text: ["Oh,muchas gracias", "toma esto en agradecimiento", "[Recibiste Sushi Kawaii]"],
+        nextNode: [null],
+        action: () => { }
+
+    },
+    sixSevenDial03mision: {
+        //PONER ERROR DE OBJETO NULO
+        choice: true,
+        name: "Trabajador",
+        text: ["Si, estoy bastante cansado",
+            "tengo mucha carga de trabajo por la universidad",
+            "ᵗᵒᵈᵒ ᵖᵃʳᵃ ᵃᶜᵃᵇᵃʳ ᵉⁿ ˡᵃ ᶜᵒˡᵃ ᵈᵉˡ ᵖᵃʳᵒ ...",
+            "Aunque bueno, espero que mientras todos están distraidos con las batallas de aura, pueda descansar un poco", "A:[Ofrecer Café]      B:Oh, bueno espero que puedas descansar"],
+        nextNode: [null, "sixSevenDial04mision"],
+        action: (option) => {
+            if (option) {
+                return 1;
+            }
+            else {
+                return 0;
+            }
+        }
+
+    },
+    sixSevenDial02mision: {
+        choice: true,
+        name: "Jugador",
+        text: ["A:Pareces cansado      b:Nada"],
+        nextNode: [null, "sixSevenDial03mision"],
+        action: (option) => {
+            if (option) {
+                return 1;
+            }
+            else {
+                return 0;
+            }
+        }
+
+    },
+    sixSevenDial01mision: {
+        choice: false,
+        name: "Trabajador",
+        text: ["oh,hola", "¿necesitas algo?"],
+        nextNode: ["sixSevenDial02mision"],
+        action: () => { }
+
+    },
+
+
+
 }
 export const misionCondition = {
 
