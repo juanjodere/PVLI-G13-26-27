@@ -46,9 +46,10 @@ export class dialogScene extends Phaser.Scene {
             }); 
         });
         this.SceneBackGround = this.add.image(0, 0, this.background).setOrigin(0, 0);
+     
         this.SceneBackGround.setDepth(-10);
 
-        this.dialogManager = new dialogManager(this,400,400,'textBox',this.startingDialog+this.condition);
+        this.dialogManager = new dialogManager(this,400,400,'textBox',this.startingDialog+this.condition,this.professor);
        
     }
 

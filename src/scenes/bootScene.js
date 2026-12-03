@@ -95,6 +95,9 @@ export class bootScene extends Phaser.Scene {
         this.load.image('npcKFC', './assets/ObjectAssets/npcs/npc-mr-kfc.png');
         // falta trakatrá
         this.load.image('npcThief', './assets/ObjectAssets/npcs/npc-thief.png');
+         this.load.image('PabloNPC', './assets/ObjectAssets/npcs/npc-sevensixseven-worker.png');
+        this.load.image('IsmaNPC', './assets/ObjectAssets/player/isma-default-idle.png');
+         this.load.image('ToniNPC', './assets/ObjectAssets/player/toni-default-idle.png');
         }
         // objetos de misión
         {

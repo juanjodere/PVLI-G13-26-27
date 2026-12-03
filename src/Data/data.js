@@ -2,7 +2,7 @@ export const dialogs = {
     //Dialogos shibuya //DONE
     shibuyaDial01: {
         choice: false,
-        name: "Shibuyense",
+        name: "Jugador",
         text: ["Madre mía", "Sí que hay ambiente en Shibuya"],
         nextNode: [null],
         action: () => { }
@@ -17,7 +17,7 @@ export const dialogs = {
     shibuyaDial01mision: {
         //PONER ERROR DE OBJETO NULO
         choice: true,
-        name: "Ladron",
+        name: "npcThief",
         text: ["Booohoo", "TURBO PAPEADO", "Dame la cartera anda", "[A:Dar    B:Negarse]"],
         nextNode: ["shibuyaDial02mision"],
         action: (option) => {
@@ -112,14 +112,14 @@ export const dialogs = {
     //Dialogos Arcade //Done
      arcadeDial01: {
         choice: false,
-        name: "Empleado",
+        name: "npcKFC",
         text: ["Buenas","!Bienvenido al arcade¡","Consejo del día, en tu ordenador 'Doors' presiona ctrl + shift + alt + door + L"],
         nextNode: [null],
         action: (option) => {}
     },
     arcadeDial04: {
         choice: false,
-        name: "Empleado",
+        name: "npcKFC",
         text: ["Pues mira, es tu día de suerte","[Perdiste 'Caja vacia']","[Recibiste 'Disco de pollo]","¡Disfrutalo!"],
         nextNode: [null],
         action: (option) => {}
@@ -127,7 +127,7 @@ export const dialogs = {
      arcadeDial03: {
         //PONER ERROR DE OBJETO NULO
         choice: true,
-        name: "Empleado",
+        name: "npcKFC",
         text: ["¿Kojima?","Buah, ese tio es un crack","Es un fiel defensor del formato físico ", 
             "De hecho hicimos un post en la empresa",
             "¿Qué empresa?","Phoenix Fried Chicken",
@@ -148,7 +148,7 @@ export const dialogs = {
     },
     arcadeDial02: {
         choice: true,
-        name: "Empleado",
+        name: "npcKFC",
         text: ["¡Esa es la actitud!","Te gustan los videojuegos,¿verdad?","Si no porque estarías aquí", "A:Pues claro, SOY SUPER FAN DE KOJIMA    B:Si, me voy a jugar"],
         nextNode: [null, "arcadeDial03"],
         action: (option) => {
@@ -164,7 +164,7 @@ export const dialogs = {
     },
     arcadeDial01mision: {
         choice: true,
-        name: "Empleado",
+        name: "npcKFC",
         text: ["Buenas Buenas", "¿Has venido a las batallas de aura?", "A:Sipirili :3     B:Noporolo UnU"],
         nextNode: [null, "arcadeDial02"],
         action: (option) => {
