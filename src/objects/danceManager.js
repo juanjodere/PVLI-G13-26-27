@@ -188,13 +188,11 @@ export default class danceManager extends Phaser.Physics.Arcade.Sprite {
     }
     
     readArray(time, deltaTime) {
-        //TODO ADD OUTSIDE SPAWN TIME OR SET IT CONSTANT (1000 ms)
         this.timer += deltaTime;
         if (this.timer > this.betweenArrowTime && this.songIndex < this.arrayLenght) {
             this.timer = 0;
-
             switch (this.moves[this.songIndex]) {
-                //Yellow Arrows
+                //amrillas/naranjas
                 case 'u':
                     this.spawnArrow('u', false);
                     break;
@@ -207,7 +205,7 @@ export default class danceManager extends Phaser.Physics.Arcade.Sprite {
                 case 'r':
                     this.spawnArrow('r', false);
                     break;
-                /////Purple ARROWS
+                //moradas
                 case 'u.':
                     this.spawnArrow('u', true);
                     break;
@@ -219,18 +217,19 @@ export default class danceManager extends Phaser.Physics.Arcade.Sprite {
                     break;
                 case 'r.':
                     this.spawnArrow('r', true);
-                    //Delay
                     break;
                 case '':
                     break;
-                ///DEFAULT
                 default:
                     console.log("Incorrect movement at " + this.songIndex);
                     break;
             }
-
             this.songIndex++;
 
+            // si es la ultima sonarán aplausos después
+            if (this.songIndex === this.arrayLenght) {
+                this.scene.onLastArrowReached();
+            }
         }
 
     }

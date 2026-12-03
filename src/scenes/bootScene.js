@@ -58,11 +58,16 @@ export class bootScene extends Phaser.Scene {
         this.load.audio('sevensixseven2Song', './assets/LevelSongs/7sixseven-2.mp3');
         this.load.audio('TestSong','./assets/LevelSongs/TestSong.mp3');
         }
+        // bgm
+        {
+            //tba
+        }
         // efectos de sonido
         {
             // nivel
             this.load.audio('hitSound','./assets/LevelSongs/sfx-correct.wav');
             this.load.audio('missSound','./assets/LevelSongs/sfx-fail.wav');
+            this.load.audio('applauseSound','./assets/LevelSongs/sfx-applause.mp3');
             //botones
             //tba
         }
@@ -107,6 +112,7 @@ export class bootScene extends Phaser.Scene {
             //default
             {
             this.load.image('IsmaDefaultIcon','./assets/ObjectAssets/player/isma-default-icon.png');
+            this.load.image('ToniDefaultIcon','./assets/ObjectAssets/player/toni-default-icon.png');
             }
             //maid
             //neko
@@ -118,6 +124,7 @@ export class bootScene extends Phaser.Scene {
             //default
             {
             this.load.image('IsmaDefaultIdle', './assets/ObjectAssets/player/isma-default-idle.png');
+            this.load.image('ToniDefaultIdle', './assets/ObjectAssets/player/toni-default-idle.png');
             }
             //maid
             //neko
@@ -148,6 +155,24 @@ export class bootScene extends Phaser.Scene {
                 this.load.image('IsmaDefaultDKFail', './assets/ObjectAssets/player/isma-default-dk-fail.png');
                 }
                 //toni
+                {
+                this.load.image('ToniDefaultWJ', './assets/ObjectAssets/player/toni-default-wj.png');
+                this.load.image('ToniDefaultWJFail', './assets/ObjectAssets/player/toni-default-wj-fail.png');
+                this.load.image('ToniDefaultWK', './assets/ObjectAssets/player/toni-default-wk.png');
+                this.load.image('ToniDefaultWKFail', './assets/ObjectAssets/player/toni-default-wk-fail.png');
+                this.load.image('ToniDefaultSJ', './assets/ObjectAssets/player/toni-default-sj.png');
+                this.load.image('ToniDefaultSJFail', './assets/ObjectAssets/player/toni-default-sj-fail.png');
+                this.load.image('ToniDefaultSK', './assets/ObjectAssets/player/toni-default-sk.png');
+                this.load.image('ToniDefaultSKFail', './assets/ObjectAssets/player/toni-default-sk-fail.png');
+                this.load.image('ToniDefaultAJ', './assets/ObjectAssets/player/toni-default-aj.png');
+                this.load.image('ToniDefaultAJFail', './assets/ObjectAssets/player/toni-default-aj-fail.png');
+                this.load.image('ToniDefaultAK', './assets/ObjectAssets/player/toni-default-ak.png');
+                this.load.image('ToniDefaultAKFail', './assets/ObjectAssets/player/toni-default-ak-fail.png');
+                this.load.image('ToniDefaultDJ', './assets/ObjectAssets/player/toni-default-dj.png');
+                this.load.image('ToniDefaultDJFail', './assets/ObjectAssets/player/toni-default-dj-fail.png');
+                this.load.image('ToniDefaultDK', './assets/ObjectAssets/player/toni-default-dk.png');
+                this.load.image('ToniDefaultDKFail', './assets/ObjectAssets/player/toni-default-dk-fail.png');
+                }
                 //pablo
             }
             //maid
