@@ -41,10 +41,10 @@ export class japanLevelSelector extends Phaser.Scene {
 
         // Creamos los nodos sin conectar
         this.alley = new mapNode(this, 734, 544, 'alleyIco', ()=>{this.enterLevel("locationBackgrAlley",this.selectedNode, "alleyDial01", "alley01","mision")}).setOrigin(0.5, 0.5);
-        this.donQuijote = new mapNode(this, 400, 67, 'donQuijoteIco',()=>{this.goToShop(this.selectedNode, "")}).setOrigin(0.5, 0.5);
-        this.trainStation = new mapNode(this, 925, 434, 'trainStationIco', ()=>{this.enterLevel("",this.selectedNode)}).setOrigin(0.5, 0.5);
+        this.donQuijote = new mapNode(this, 367, 167, 'donQuijoteIco',()=>{this.goToShop(this.selectedNode, "")}).setOrigin(0.5, 0.5);
+        this.trainStation = new mapNode(this, 975, 434, 'trainStationIco', ()=>{this.enterLevel("",this.selectedNode)}).setOrigin(0.5, 0.5);
         this.shibuyaCrossing = new mapNode(this, 777, 200, 'shibuyaCrossIco', ()=>{this.enterLevel('locationBackgrCrossing',this.selectedNode, "shibuyaDial01", "crossing01","")}).setOrigin(0.5, 0.5);
-        this.arcade = new mapNode(this, 345, 245, 'arcadeIco',()=>{this.enterLevel('locationBackgrArcade',this.selectedNode, "arcadeDial01", "arcade02","arcadeMision")}).setOrigin(0.5, 0.5);
+        this.arcade = new mapNode(this, 175, 275, 'arcadeIco',()=>{this.enterLevel('locationBackgrArcade',this.selectedNode, "arcadeDial01", "arcade02","arcadeMision")}).setOrigin(0.5, 0.5);
         this.sixSevenStore = new mapNode(this, 365, 475, '67elevenIco',()=>{this.enterLevel('locationBackgrSixSeven',this.selectedNode,"dialog","sixseven02","shibuyaMision")}).setOrigin(0.5, 0.5);
 
         /* // Asignamos la variable del nodo seleccionado en función de 

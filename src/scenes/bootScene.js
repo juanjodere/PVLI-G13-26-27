@@ -208,8 +208,8 @@ export class bootScene extends Phaser.Scene {
         this.load.image('interrogacion', 'assets/woodenInventoryUI/normal100_/altered/interrogacion.png')
         
        //Iconos Misiones
-       this.load.image('completedLevel','assets/ObjectAssets/indicators/star filled.png');
-       this.load.image('uncompletedLevel','assets/ObjectAssets/indicators/star empty.png');
+       this.load.image('completedLevel','assets/ObjectAssets/indicators/star-filled.png');
+       this.load.image('uncompletedLevel','assets/ObjectAssets/indicators/star-empty.png');
 
        
         // Crear elementos visuales de la barra de carga
