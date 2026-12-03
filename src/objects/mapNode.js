@@ -43,35 +43,31 @@ export default class mapNode extends Phaser.GameObjects.Sprite
 
         if(this.selected)
         {
-
             // Movimiento entre nodos
-        if (Phaser.Input.Keyboard.JustDown(this.cursors.left) && this.nodeLeft != null) {
-
-            this.selected = false;
-            this.nodeLeft.selected = true;
-            this.scene.selectedNode = this.nodeLeft;
-
-        } else if (Phaser.Input.Keyboard.JustDown(this.cursors.right)&& this.nodeRight != null) {
-
-            this.selected = false;
-            this.nodeRight.selected = true;
-            this.scene.selectedNode = this.nodeRight;
-
-        }
-        if (Phaser.Input.Keyboard.JustDown(this.cursors.up) && this.nodeUp != null) {
-
-            this.selected = false;
-            this.nodeUp.selected = true;
-            this.scene.selectedNode = this.nodeUp;
-
-        } else if (Phaser.Input.Keyboard.JustDown(this.cursors.down)&& this.nodeDown != null) {
-
-            this.selected = false;
-            this.nodeDown.selected = true;
-            this.scene.selectedNode = this.nodeDown;
-
-        }
-
+            if (Phaser.Input.Keyboard.JustDown(this.cursors.left) && this.nodeLeft != null) {
+                this.selected = false;
+                this.nodeLeft.selected = true;
+                this.scene.selectedNode = this.nodeLeft;
+                this.scene.sound.play('moveSound', { volume: 0.5 });
+            }
+            else if (Phaser.Input.Keyboard.JustDown(this.cursors.right)&& this.nodeRight != null) {
+                this.selected = false;
+                this.nodeRight.selected = true;
+                this.scene.selectedNode = this.nodeRight;
+                this.scene.sound.play('moveSound', { volume: 0.5 });
+            }
+            if (Phaser.Input.Keyboard.JustDown(this.cursors.up) && this.nodeUp != null) {
+                this.selected = false;
+                this.nodeUp.selected = true;
+                this.scene.selectedNode = this.nodeUp;
+                this.scene.sound.play('moveSound', { volume: 0.5 });
+            } 
+            else if (Phaser.Input.Keyboard.JustDown(this.cursors.down)&& this.nodeDown != null) {
+                this.selected = false;
+                this.nodeDown.selected = true;
+                this.scene.selectedNode = this.nodeDown;
+                this.scene.sound.play('moveSound', { volume: 0.5 });
+            }
         }
     }
 
@@ -84,8 +80,9 @@ export default class mapNode extends Phaser.GameObjects.Sprite
              //Comprobamos que es valida this.behavior
             if(this.behavior)
             {
+                this.scene.sound.play('enterSound', { volume: 0.5 });
                 //Ejecutamos behavior ( una función que le hemos pasado como parámetro)
-            this.behavior();
+                this.behavior();
             }
         }
     }

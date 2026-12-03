@@ -26,6 +26,7 @@ export class locationScene extends Phaser.Scene {
         this.level = data.level;
         this.mision = data.mision;
 
+        this.isOngoingExit = false;
 
         // // Definir el aura que da 
         // if(this.locationNode == 'arcade') this.auraToGive = auraArcade;
@@ -35,8 +36,15 @@ export class locationScene extends Phaser.Scene {
     }
 
     create() {
-    this.input.keyboard.on('keydown-ESC', () => {
-            this.backToMap()
+        this.input.keyboard.on('keydown-ESC', () => {
+            if(this.isOngoingExit) return;
+            this.isOngoingExit = true;
+
+            this.sound.play('backSound', { volume: 0.5 });
+            // delay para el sfx
+            this.time.delayedCall(200, () => {
+                this.backToMap();
+            });
         });
 
         this.Background = this.add.image(0, 0, this.locationBackground).setOrigin(0, 0);

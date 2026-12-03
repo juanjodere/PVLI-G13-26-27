@@ -21,6 +21,13 @@ export class CharacterSelectorScene extends Phaser.Scene {
 
     create() {
        
+        // musica de fondo
+        this.selectSong = this.sound.add('charSelectorSong', {
+            loop: true,
+            volume: 0.7
+        });
+        this.selectSong.play();
+
         //Las funciones las pasamos con ()=> porque si no javascript evalua la funcion en lugar de "Guardarla"
         this.Toni = new mapNode(this, 150, 276, 'ToniDefaultIdle',()=>{selectCharacter(this,"Toni","Default")}).setOrigin(0.5, 0.5);
         this.Pablo = new mapNode(this, 350, 300, 'donQuijoteIco',()=>{selectCharacter(this,"Pablo","Default")}).setOrigin(0.5, 0.5);
@@ -40,11 +47,15 @@ export class CharacterSelectorScene extends Phaser.Scene {
    
 }
 
-function selectCharacter(thisScene,name,skin)
-    {         
-         thisScene.scene.start('japanLevelSelector', {
-            character: name, skin: skin, levelsCompleted:thisScene.levelsCompleted, inventory: thisScene.inventory,
-            locationNode: null, globalAura: 0
-        })
-        
+function selectCharacter(thisScene,name,skin){   
+    // se para la música de fondo
+    if(thisScene.selectSong){
+        thisScene.selectSong.stop();
     }
+    
+    thisScene.scene.start('japanLevelSelector', {
+        character: name, skin: skin, levelsCompleted:thisScene.levelsCompleted, inventory: thisScene.inventory,
+        locationNode: null, globalAura: 0
+    })
+        
+}

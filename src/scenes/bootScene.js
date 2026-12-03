@@ -60,7 +60,8 @@ export class bootScene extends Phaser.Scene {
         }
         // bgm
         {
-            //tba
+        this.load.audio('mainMenuSong', './assets/LevelSongs/main-menu.mp3');
+        this.load.audio('charSelectorSong', './assets/LevelSongs/select-menu.mp3');
         }
         // efectos de sonido
         {
@@ -69,7 +70,9 @@ export class bootScene extends Phaser.Scene {
             this.load.audio('missSound','./assets/LevelSongs/sfx-fail.wav');
             this.load.audio('applauseSound','./assets/LevelSongs/sfx-applause.mp3');
             //botones
-            //tba
+            this.load.audio('moveSound','./assets/LevelSongs/sfx-move.mp3');
+            this.load.audio('enterSound','./assets/LevelSongs/sfx-enter.mp3');
+            this.load.audio('backSound','./assets/LevelSongs/sfx-back.mp3');
         }
         // Credits images
         this.load.image('Credits','./assets/CreditsSceneAssets/Credits.png');

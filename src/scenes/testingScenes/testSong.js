@@ -23,6 +23,8 @@ export class testSong extends Phaser.Scene {
         this.level = data.level;
         this.startingDialog = data.startingDialog;
         this.mision = data.mision;
+
+        this.isOngoingExit = false;
     }
 
 
@@ -100,7 +102,14 @@ export class testSong extends Phaser.Scene {
 
         // al darle a escape puedes salir del nivel
         this.input.keyboard.on('keydown-ESC', () => {
-            this.backToLocation();
+            if(this.isOngoingExit) return;
+            this.isOngoingExit = true;
+
+            this.sound.play('backSound', { volume: 0.5 });
+            //delay para el sfx
+            this.time.delayedCall(200, () => {
+                this.backToLocation();
+            });
         });
     }
 
