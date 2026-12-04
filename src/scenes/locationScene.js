@@ -113,8 +113,8 @@ export class locationScene extends Phaser.Scene {
         //Creamos los nodos de los niveles
         for(let i = 0 ; i<this.nLevels;i++)
         {
-            BattleButton.push(new mapNode(this,450+200*i,200,'lvl'+ (i+1) + 'Button',()=>{this.goToLevel(this.auxLevelName+(i+1))}, 3.67)); 
-            new misionIndicator(this,500+200*i,150,'completedLevel','uncompletedLevel',()=>{return this.levelsCompleted.returnIfLevelCompletedOnLocation(auxLevel.levelZone, i)}).setOrigin(0.5).setScale(0.35);   
+            BattleButton.push(new mapNode(this,450,300+100*i,'lvl'+ (i+1) + 'Button',()=>{this.goToLevel(this.auxLevelName+(i+1))}, 3.67)); 
+            new misionIndicator(this,600,300+100*i,'completedLevel','uncompletedLevel',()=>{return this.levelsCompleted.returnIfLevelCompletedOnLocation(auxLevel.levelZone, i)}).setOrigin(0.5).setScale(0.35);   
         }
         //Ajustamos el primer nodo de batalla (lo hacemos aparte porque necesita conectarse con text)
         if (BattleButton.length > 0) {
@@ -125,14 +125,14 @@ export class locationScene extends Phaser.Scene {
        
         //Conectamos el resto de nodos de batalla conectando ese al anterior, al siguiente y al backbutton
         for (let i = 0; i < this.nLevels; i++) {
-            BattleButton[i].nodeUp = this.BackButton;
+            BattleButton[i].nodeLeft = this.TextButton;
             // si hay un nodo anterior, lo conectamos hacia arriba
             if (i > 0) {
-                BattleButton[i].nodeLeft = BattleButton[i - 1];
+                BattleButton[i].nodeUp = BattleButton[i - 1];
             }
             // si hay un nodo siguiente, lo conectamos hacia abajo
             if (i < this.nLevels - 1) {
-                BattleButton[i].nodeRight = BattleButton[i + 1];
+                BattleButton[i].nodeDown = BattleButton[i + 1];
             }
         }
       
