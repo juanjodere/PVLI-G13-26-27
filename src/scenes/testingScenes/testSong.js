@@ -150,7 +150,10 @@ export class testSong extends Phaser.Scene {
     // si se llega a la última flecha de la canción, se reproducen aplausos
     onLastArrowReached() {
         this.applause = this.sound.add('applauseSound', { volume: 1.1, loop:true });
-        this.applause.play();
+        // pequeño delay
+        this.time.delayedCall(670, () => {
+            this.applause.play();
+        });
     }
 
     // cuando termina la canción
