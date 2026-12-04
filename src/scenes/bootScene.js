@@ -94,7 +94,7 @@ export class bootScene extends Phaser.Scene {
         {
         this.load.image('npcWorker', './assets/ObjectAssets/npcs/npc-sevensixseven-worker.png');
         this.load.image('npcKFC', './assets/ObjectAssets/npcs/npc-mr-kfc.png');
-        // falta trakatrá
+        this.load.image('npcTrakatra', './assets/ObjectAssets/npcs/npc-trakatra.png');
         this.load.image('npcThief', './assets/ObjectAssets/npcs/npc-thief.png');
         this.load.image('PabloNPC', './assets/ObjectAssets/npcs/npc-sevensixseven-worker.png');
         this.load.image('IsmaNPC', './assets/ObjectAssets/player/isma-default-idle.png');
