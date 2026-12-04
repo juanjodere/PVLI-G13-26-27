@@ -36,6 +36,7 @@ export class locationScene extends Phaser.Scene {
     }
 
     create() {
+        // salir con el escape
         this.input.keyboard.on('keydown-ESC', () => {
             if(this.isOngoingExit) return;
             this.isOngoingExit = true;
@@ -47,11 +48,18 @@ export class locationScene extends Phaser.Scene {
             });
         });
 
+        // la musica se reanuda si estaba pausada
+        let generalBGM = this.registry.get('generalBGM');
+        if (generalBGM && !generalBGM.isPlaying) {
+            generalBGM.resume();
+        }
+        // fondo :3
         this.Background = this.add.image(0, 0, this.locationBackground).setOrigin(0, 0);
         // el fondo del callejón tiene que ser redimensiodado pero no quiero afectar al resto
         if (this.locationBackground === 'locationBackgrAlley') {
             this.Background.setScale(0.2);
         }
+
         //Configuramos el sufijo para elagir el dialogo que sea según si se cumple la mision o no
         if(this.levelsCompleted.checkMisionCondition(this.mision)){
         this.condition = "mision";
@@ -91,16 +99,13 @@ export class locationScene extends Phaser.Scene {
         //Este nombre lo usaremso para decirle al nodo de batalla a que batalla debe ir
         this.auxLevelName += '0';
 
-      
-        
         //Creamos un array de nodos
         const BattleButton=[];
         //Creamos los nodos de los niveles
         for(let i = 0 ; i<this.nLevels;i++)
         {
-            BattleButton.push(new mapNode(this,300,350+150*i,'lvl'+ (i+1) + 'Button',()=>{this.goToLevel(this.auxLevelName+(i+1))}, 3.67));
-            new misionIndicator(this,450,350+150*i,'completedLevel','uncompletedLevel',()=>{return this.levelsCompleted.returnIfLevelCompletedOnLocation(auxLevel.levelZone, i)}).setOrigin(0.5).setScale(0.35);
-            
+            BattleButton.push(new mapNode(this,300,350+150*i,'lvl'+ (i+1) + 'Button',()=>{this.goToLevel(this.auxLevelName+(i+1))}, 3.67)); 
+            new misionIndicator(this,450,350+150*i,'completedLevel','uncompletedLevel',()=>{return this.levelsCompleted.returnIfLevelCompletedOnLocation(auxLevel.levelZone, i)}).setOrigin(0.5).setScale(0.35);   
         }
         //Ajustamos el primer nodo de batalla (lo hacemos aparte porque necesita conectarse con text)
         if (BattleButton.length > 0) {
@@ -124,6 +129,12 @@ export class locationScene extends Phaser.Scene {
       
     }
     goToLevel(level) {
+        // se pausa la música del mapa si está sonando
+        let generalBGM = this.registry.get('generalBGM');
+        if (generalBGM) {
+            generalBGM.pause();
+        }
+        // se carga la escena pasando los datos necesarios
         this.scene.start('testSong', {
             character: this.professor, skin: this.skin,
             locationBackground: this.locationBackground,

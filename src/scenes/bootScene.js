@@ -62,6 +62,7 @@ export class bootScene extends Phaser.Scene {
         {
         this.load.audio('mainMenuSong', './assets/LevelSongs/main-menu.mp3');
         this.load.audio('charSelectorSong', './assets/LevelSongs/select-menu.mp3');
+        this.load.audio('generalSong', './assets/LevelSongs/general-bgm.mp3');
         }
         // efectos de sonido
         {
@@ -95,9 +96,9 @@ export class bootScene extends Phaser.Scene {
         this.load.image('npcKFC', './assets/ObjectAssets/npcs/npc-mr-kfc.png');
         // falta trakatrá
         this.load.image('npcThief', './assets/ObjectAssets/npcs/npc-thief.png');
-         this.load.image('PabloNPC', './assets/ObjectAssets/npcs/npc-sevensixseven-worker.png');
+        this.load.image('PabloNPC', './assets/ObjectAssets/npcs/npc-sevensixseven-worker.png');
         this.load.image('IsmaNPC', './assets/ObjectAssets/player/isma-default-idle.png');
-         this.load.image('ToniNPC', './assets/ObjectAssets/player/toni-default-idle.png');
+        this.load.image('ToniNPC', './assets/ObjectAssets/player/toni-default-idle.png');
         }
         // objetos de misión
         {
@@ -206,16 +207,19 @@ export class bootScene extends Phaser.Scene {
                 //pablo
             }
         }
-        // Test
+
         // Inventory
         this.load.image('inventorySlotClear', 'assets/woodenInventoryUI/normal100_/altered/inventoryTile1.png')
         this.load.image('inventorySlotMid', 'assets/woodenInventoryUI/normal100_/altered/inventoryTile2.png')
         this.load.image('inventorySlotDark', 'assets/woodenInventoryUI/normal100_/altered/inventoryTile3.png')
         this.load.image('interrogacion', 'assets/woodenInventoryUI/normal100_/altered/interrogacion.png')
         
-       //Iconos Misiones
-       this.load.image('completedLevel','assets/ObjectAssets/indicators/star-filled.png');
-       this.load.image('uncompletedLevel','assets/ObjectAssets/indicators/star-empty.png');
+        // Otros iconos
+        this.load.image('bag', './assets/ObjectAssets/indicators/backpack.png');
+
+        //Iconos Misiones
+        this.load.image('completedLevel','assets/ObjectAssets/indicators/star-filled.png');
+        this.load.image('uncompletedLevel','assets/ObjectAssets/indicators/star-empty.png');
 
        
         // Crear elementos visuales de la barra de carga
