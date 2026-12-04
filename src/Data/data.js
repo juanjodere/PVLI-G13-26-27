@@ -38,7 +38,7 @@ export const dialogs = {
     },
     alleyDial05mision: {
         choice: false,
-        name: "Trakatrá",
+        name: "npcTrakatra",
         text: ["[Diste 'Taca Taca' a Trakatrá]",
             "Uhh que cosa mas rara pa' llevar encima",
             "Pero bueno cada quien con lo suyo",
@@ -51,7 +51,7 @@ export const dialogs = {
     alleyDial04mision: {
         //PONER ERROR DE OBJETO NULO
         choice: true,
-        name: "Trakatrá",
+        name: "npcTrakatra",
         text: ["¡SÍ,ESA!", "Coge y me dice que si necesito mis piernas", "Y yo en plan, po' si tía", "Aunque me sentí un poco mal por ella", "A:[Ofrecer TacaTaca]    B:Menuda locura"],
         nextNode: [null, "alleyDial05mision"],
         action: (option) => {
@@ -67,7 +67,7 @@ export const dialogs = {
     },
     alleyDial03mision: {
         choice: true,
-        name: "Trakatrá",
+        name: "npcTrakatra",
         text: ["Pues mira amor",
             "Yo es que había venido aquí a ver el nuevo boyberry de Shibuya",
             "Pero en la estación me encontré a una chica",
@@ -84,7 +84,7 @@ export const dialogs = {
     },
     alleyDial02mision: {
         choice: true,
-        name: "Trakatrá",
+        name: "npcTrakatra",
         text: ["[A:Continua       B:No me interesa"],
         nextNode: [null, "alleyDial03mision"],
         action: (option) => {
@@ -98,8 +98,8 @@ export const dialogs = {
     },
     alleyDial01mision: {
         choice: false,
-        name: "Trakatrá",
-        text: ["Holiwiiiis", "Hostia si es Trakatrá", "La mismísima,BUAH TIO TENGO UN PROBLEMÓN"],
+        name: "npcTrakatra",
+        text: ["Holiwiiiis", "Hostia si es Trakatrá", "El mismísimo,BUAH TIO TENGO UN PROBLEMÓN"],
         nextNode: ["alleyDial02mision"],
         action: (option) => { }
     },
@@ -174,7 +174,7 @@ export const dialogs = {
     //Dialogos SevenSixSeven
     sixSevenDial01: {
         choice: false,
-        name: "Trabajador",
+        name: "npcWorker",
         text: ["Bienvenido a SevenSixSeven", "¿O era SixSevenEleven", "ᵐᶦʳᵃ ᵘⁿᵃ ᵗᵒⁿᵗᵉʳᶦ́ᵃ ᵐᵃ́ˢ ʸ ᵈᵉʲᵒ ˡᵃ ᶜᵃʳʳᵉʳᵃ"],
         nextNode: [null],
         action: () => { }
@@ -182,7 +182,7 @@ export const dialogs = {
     },
     sixSevenDial04mision: {
         choice: false,
-        name: "Trabajador",
+        name: "npcWorker",
         text: ["Oh,muchas gracias", "toma esto en agradecimiento", "[Recibiste Sushi Kawaii]"],
         nextNode: [null],
         action: () => { }
@@ -191,7 +191,7 @@ export const dialogs = {
     sixSevenDial03mision: {
         //PONER ERROR DE OBJETO NULO
         choice: true,
-        name: "Trabajador",
+        name: "npcWorker",
         text: ["Si, estoy bastante cansado",
             "tengo mucha carga de trabajo por la universidad",
             "ᵗᵒᵈᵒ ᵖᵃʳᵃ ᵃᶜᵃᵇᵃʳ ᵉⁿ ˡᵃ ᶜᵒˡᵃ ᵈᵉˡ ᵖᵃʳᵒ ...",
@@ -224,7 +224,7 @@ export const dialogs = {
     },
     sixSevenDial01mision: {
         choice: false,
-        name: "Trabajador",
+        name: "npcWorker",
         text: ["oh,hola", "¿necesitas algo?"],
         nextNode: ["sixSevenDial02mision"],
         action: () => { }
