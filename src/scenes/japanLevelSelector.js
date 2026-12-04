@@ -151,36 +151,6 @@ export class japanLevelSelector extends Phaser.Scene {
 
     }
 
-    /*addZoneStars(locationName, startX, startY){
-        // se matine siempre actualizado el estado de las estrellas
-        if (this.zoneStars){
-            this.zoneStars.clear(true, true);
-        } 
-        else{
-            this.zoneStars = this.add.group();
-        }
-        // vemos cuántos niveles hay para poner el número de estrellas
-        let nLevels = this.levelsCompleted.returnNumberOfLevels(locationName);
-        let starSpacing = 30; // espacio entre estrellas
-        // se hacen las estrellas
-        for (let i = 0; i < nLevels; i++) {
-            let isCompleted = this.levelsCompleted.returnIfLevelCompletedOnLocation(locationName, i);
-            let starTexture = isCompleted ? 'completedLevel' : 'uncompletedLevel';
-            let star = this.add.image(startX + i * starSpacing, startY, starTexture).setScale(0.25);
-            // tween to guapo
-            this.tweens.add({
-                targets: star,
-                scaleX: -0.25,
-                duration: 800,
-                yoyo: true,
-                repeat: -1,
-                ease: 'Sine.easeInOut',
-                delay: i * 150
-            });
-            // se añade la estrella al grupo
-            this.zoneStars.add(star);
-        }
-    }*/
     addAllZoneStars(){
         // se matine siempre actualizado el estado de las estrellas
         if (this.allStars){
