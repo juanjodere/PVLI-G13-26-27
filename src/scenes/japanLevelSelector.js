@@ -24,6 +24,7 @@ export class japanLevelSelector extends Phaser.Scene {
 
     create() {
         // Creamos el fondo
+<<<<<<< HEAD
         //Hacemmos un evento en on wake ( ya que vamso a dormir la escena) que haga lo mismo que el init
         this.events.on('wake',(sys,data)=>{
             
@@ -40,15 +41,50 @@ export class japanLevelSelector extends Phaser.Scene {
         updateAuraBar();
 
         })
+=======
+>>>>>>> 50633b244ef3501fd7e0e3575f785a0cc0e5b48c
         this.Background = this.add.image(0, 0, 'levelSelectorBG').setOrigin(0, 0);
 
+        // creamos la musica de fondo
+        let generalBGM = this.registry.get('generalBGM'); // si existe la pillamos
+        if(!generalBGM){ // si no existe la creamos y la guardamos en el registro
+            generalBGM = this.sound.add('generalSong', { loop: true, volume: 0.5 });
+            generalBGM.play();
+            this.registry.set('generalBGM', generalBGM);
+        }
+        else if(!generalBGM.isPlaying){
+            generalBGM.resume();
+        }
+
+        //Hacemmos un evento en on wake ( ya que vamso a dormir la escena) que haga lo mismo que el init
+        this.events.on('wake',(sys,data)=>{
+            // Estas variables se usarán en esta escena
+            this.professor = data.character;
+            this.skin = data.skin;
+            this.inventory = data.inventory;
+            this.globalAura = data.globalAura;
+            this.initialNode = data.locationNode;
+            // Estas se necesitan solo para pasar esta información a otra escena.
+            this.levelsCompleted = data.levelsCompleted;
+            // se actualizan las estrellas de la zonas
+            this.addAllZoneStars();
+            // la musicaaaaa eeeeo
+            let generalBGM = this.registry.get('generalBGM');
+            if (generalBGM && !generalBGM.isPlaying) {
+                generalBGM.resume();
+            }
+        })
+
         // Creamos los nodos sin conectar
-        this.alley = new mapNode(this, 734, 544, 'alleyIco', ()=>{this.enterLevel("locationBackgrAlley",this.selectedNode, "alleyDial01", "alley01","mision")}).setOrigin(0.5, 0.5);
-        this.donQuijote = new mapNode(this, 400, 67, 'donQuijoteIco',()=>{this.goToShop(this.selectedNode, "")}).setOrigin(0.5, 0.5);
-        this.trainStation = new mapNode(this, 925, 434, 'trainStationIco', ()=>{this.enterLevel("",this.selectedNode)}).setOrigin(0.5, 0.5);
+        this.alley = new mapNode(this, 734, 544, 'alleyIco', ()=>{this.enterLevel("locationBackgrAlley",this.selectedNode, "alleyDial01", "alley01","mision")}).setOrigin(0.5, 0.5); 
+        this.donQuijote = new mapNode(this, 367, 167, 'donQuijoteIco',()=>{this.goToShop(this.selectedNode, "")}).setOrigin(0.5, 0.5);
+        this.trainStation = new mapNode(this, 975, 434, 'trainStationIco', ()=>{});
         this.shibuyaCrossing = new mapNode(this, 777, 200, 'shibuyaCrossIco', ()=>{this.enterLevel('locationBackgrCrossing',this.selectedNode, "shibuyaDial01", "crossing01","")}).setOrigin(0.5, 0.5);
-        this.arcade = new mapNode(this, 345, 245, 'arcadeIco',()=>{this.enterLevel('locationBackgrArcade',this.selectedNode, "arcadeDial01", "arcade02","arcadeMision")}).setOrigin(0.5, 0.5);
-        this.sixSevenStore = new mapNode(this, 365, 475, '67elevenIco',()=>{this.enterLevel('locationBackgrSixSeven',this.selectedNode,"dialog","sixseven02","shibuyaMision")}).setOrigin(0.5, 0.5);
+        this.arcade = new mapNode(this, 175, 275, 'arcadeIco',()=>{this.enterLevel('locationBackgrArcade',this.selectedNode, "arcadeDial01", "arcade02","arcadeMision")}).setOrigin(0.5, 0.5);
+        this.sixSevenStore = new mapNode(this, 365, 475, '67elevenIco',()=>{this.enterLevel('locationBackgrSixSeven',this.selectedNode,"sixSevenDial01","sixseven02","shibuyaMision")}).setOrigin(0.5, 0.5);
+
+        // se añaden las estrellas de las zonas
+        this.addAllZoneStars();
 
         /* // Asignamos la variable del nodo seleccionado en función de 
         if(this.initialNode == "don_quijote") this.selectedNode = this.donQuijote;
@@ -101,17 +137,18 @@ export class japanLevelSelector extends Phaser.Scene {
         this.arcade.nodeRight = this.donQuijote;
         this.arcade.nodeUp = this.donQuijote;
         this.arcade.nodeDown = this.sixSevenStore;
-        this.nodeLeft = this.sixSevenStore;
+        this.arcade.nodeLeft = this.sixSevenStore;
 
         //Creamos el iconito del jugador;
         //TODO CAMBIAR PARA QUE SE AJSUTE SEGÚN SKIN ELEGIDA
-        this.cursor = new mapCursor(this, this.selectedNode.x, this.selectedNode.y,this.professor+this.skin+"Icon").setOrigin(0.5, 0.5).setScale(0.2, 0.2);
+        this.cursor = new mapCursor(this, this.selectedNode.x, this.selectedNode.y,this.professor+this.skin+"Icon").setOrigin(0.5, 0.5).setScale(0.1367, 0.1367);
         this.cameras.main.startFollow(this.cursor);
         this.cameras.main.setBounds(0, 0, 1358, 802);
 
         //this.Background.setScale(2,2);
 
         const UIBOX_HEIGHT = this.cameras.main.height / 10;
+        const progressBox = this.add.graphics().setDepth(1);
 
         const AURA_BAR_X = 50;
         const AURA_BAR_Y = 15;
@@ -125,9 +162,18 @@ export class japanLevelSelector extends Phaser.Scene {
         UIBox.fillStyle(0xFFC5DC, 1);
         UIBox.fillRect(0, 0, this.cameras.main.width, this.cameras.main.height / 10);
 
-        const exitButton = this.add.image(this.cameras.main.width - 75, 3, 'exitButton').setOrigin(0,0).setInteractive();
-
-        exitButton.on('pointerdown',()=>{this.openInventory()});
+        const inventoryButton = this.add.image(this.cameras.main.width - 40, 30, 'bag').setOrigin(0.5,0.5 ).setScale(0.042).setDepth(2).setInteractive();
+        inventoryButton.on('pointerdown',()=>{
+            this.sound.play('enterSound', { volume: 0.5 });
+            this.openInventory();
+        });
+        inventoryButton.on('pointerover',()=>{
+            this.sound.play('moveSound', { volume: 0.5 });
+            inventoryButton.setScale(0.05);
+        });
+        inventoryButton.on('pointerout',()=>{
+            inventoryButton.setScale(0.042);
+        });
 
         const auraBox = this.add.graphics();
         auraBox.fillStyle(0xffcf90, 0.9);
@@ -146,7 +192,51 @@ export class japanLevelSelector extends Phaser.Scene {
         exitButton.setScrollFactor(0);
         auraBox.setScrollFactor(0);
         auraBar.setScrollFactor(0);
+        progressBox.setScrollFactor(0);
+        inventoryButton.setScrollFactor(0);
 
+    }
+
+    addAllZoneStars(){
+        // se matine siempre actualizado el estado de las estrellas
+        if (this.allStars){
+            this.allStars.clear(true, true);
+        } 
+        else{
+            this.allStars = this.add.group();
+        }
+
+        // lista de zonas y posiciones de las estrellas
+        const zones = [
+            { name: "Alley", x: 734, y: 544 + 75 },
+            { name: "Crossing", x: 777, y: 200 + 75 },
+            { name: "Arcade", x: 175 - 20 , y: 275 + 75 },
+            { name: "SevenSixSeven", x: 365 - 20, y: 475 + 75 }
+        ];
+
+        // se hacen las estrellas para cada zona
+        zones.forEach(zone=>{
+            // vemos cuántos niveles hay para poner el número de estrellas
+            let nLevels = this.levelsCompleted.returnNumberOfLevels(zone.name);
+            let starSpacing = 50; // espacio entre estrellas
+            // estrellas como tal
+            for (let i = 0; i < nLevels; i++) {
+                let isCompleted = this.levelsCompleted.returnIfLevelCompletedOnLocation(zone.name, i);
+                let starTexture = isCompleted ? 'completedLevel' : 'uncompletedLevel';
+                let star = this.add.image(zone.x + i * starSpacing, zone.y, starTexture).setScale(0.25);
+                // tween to guapo
+                this.tweens.add({
+                    targets: star,
+                    scaleX: -0.25,
+                    duration: 800,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: 'Sine.easeInOut',
+                });
+            // se añade la estrella al grupo
+            this.allStars.add(star);
+            }
+        })
     }
 
     enterLevel(image, nodeName,startingDialog,levelsList,mision){

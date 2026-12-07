@@ -12,6 +12,11 @@ export class MainMenuScene extends Phaser.Scene
    }
 
    create(){
+      //musica de fondo
+      if(!this.sound.get('mainMenuSong')){
+         this.sound.play('mainMenuSong', { volume: 0.5, loop: true });
+      }
+
       //Añadimos la imagen del fondo
       const mainMenuBg = this.add.image(400,300,'menuBG');
       mainMenuBg.setScale(0.4);
@@ -21,13 +26,23 @@ export class MainMenuScene extends Phaser.Scene
       CreditsButton.setScale(1.5);
 
       //Manejo del botón de los creditos
-      CreditsButton.on('pointerdown',()=>{this.scene.start('CreditsScene')})
-      CreditsButton.on('pointerover',()=>{CreditsButton.setScale(1.7)});
+      CreditsButton.on('pointerdown',()=>{
+         this.sound.play('enterSound', { volume: 0.5 });
+         this.scene.start('CreditsScene');
+      })
+      CreditsButton.on('pointerover',()=>{
+         this.sound.play('moveSound', { volume: 0.5 });
+         CreditsButton.setScale(1.7);
+      });
       CreditsButton.on('pointerout',()=>{CreditsButton.setScale(1.5)});
        //Manejo del botón de start
      
       StartButton.on('pointerdown',() => {
-
+         this.sound.play('enterSound', { volume: 0.5 });
+         // se para la música de fondo
+         if(this.sound.get('mainMenuSong')){
+            this.sound.get('mainMenuSong').stop();
+         }
          const lvls = new locationsRegister();
 
          // Añadimos las localizaciones con sus niveles.
@@ -39,7 +54,10 @@ export class MainMenuScene extends Phaser.Scene
          this.scene.start('charSelScene', {character: null, skin: null, levelsCompleted: lvls, inventory: new Inventory(),
             locationNode: null, globalAura: 0})
       })
-      StartButton.on('pointerover',()=>{StartButton.setScale(1.7)});
+      StartButton.on('pointerover',()=>{
+         this.sound.play('moveSound', { volume: 0.5 });
+         StartButton.setScale(1.7);
+      });
       StartButton.on('pointerout',()=>{StartButton.setScale(1.5)});
     }
     update()

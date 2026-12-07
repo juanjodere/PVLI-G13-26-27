@@ -2,7 +2,7 @@ export const dialogs = {
     //Dialogos shibuya //DONE
     shibuyaDial01: {
         choice: false,
-        name: "Shibuyense",
+        name: "Jugador",
         text: ["Madre mía", "Sí que hay ambiente en Shibuya"],
         nextNode: [null],
         action: () => { }
@@ -17,7 +17,7 @@ export const dialogs = {
     shibuyaDial01mision: {
         //PONER ERROR DE OBJETO NULO
         choice: true,
-        name: "Ladron",
+        name: "npcThief",
         text: ["Booohoo", "TURBO PAPEADO", "Dame la cartera anda", "[A:Dar    B:Negarse]"],
         nextNode: ["shibuyaDial02mision"],
         action: (option) => {
@@ -27,9 +27,6 @@ export const dialogs = {
         }
 
     },
-
-
-
 
     //Dialogos Callejón //DONE
     alleyDial01: {
@@ -41,7 +38,7 @@ export const dialogs = {
     },
     alleyDial05mision: {
         choice: false,
-        name: "Trakatrá",
+        name: "npcTrakatra",
         text: ["[Diste 'Taca Taca' a Trakatrá]",
             "Uhh que cosa mas rara pa' llevar encima",
             "Pero bueno cada quien con lo suyo",
@@ -54,7 +51,7 @@ export const dialogs = {
     alleyDial04mision: {
         //PONER ERROR DE OBJETO NULO
         choice: true,
-        name: "Trakatrá",
+        name: "npcTrakatra",
         text: ["¡SÍ,ESA!", "Coge y me dice que si necesito mis piernas", "Y yo en plan, po' si tía", "Aunque me sentí un poco mal por ella", "A:[Ofrecer TacaTaca]    B:Menuda locura"],
         nextNode: [null, "alleyDial05mision"],
         action: (option) => {
@@ -70,7 +67,7 @@ export const dialogs = {
     },
     alleyDial03mision: {
         choice: true,
-        name: "Trakatrá",
+        name: "npcTrakatra",
         text: ["Pues mira amor",
             "Yo es que había venido aquí a ver el nuevo boyberry de Shibuya",
             "Pero en la estación me encontré a una chica",
@@ -87,7 +84,7 @@ export const dialogs = {
     },
     alleyDial02mision: {
         choice: true,
-        name: "Trakatrá",
+        name: "npcTrakatra",
         text: ["[A:Continua       B:No me interesa"],
         nextNode: [null, "alleyDial03mision"],
         action: (option) => {
@@ -101,46 +98,43 @@ export const dialogs = {
     },
     alleyDial01mision: {
         choice: false,
-        name: "Trakatrá",
-        text: ["Holiwiiiis", "Hostia si es Trakatrá", "La mismísima,BUAH TIO TENGO UN PROBLEMÓN"],
+        name: "npcTrakatra",
+        text: ["Holiwiiiis", "Hostia si es Trakatrá", "El mismísimo,BUAH TIO TENGO UN PROBLEMÓN"],
         nextNode: ["alleyDial02mision"],
         action: (option) => { }
     },
 
-
-
     //Dialogos Arcade //Done
-     arcadeDial01: {
+    arcadeDial01: {
         choice: false,
-        name: "Empleado",
-        text: ["Buenas","!Bienvenido al arcade¡","Consejo del día, en tu ordenador 'Doors' presiona ctrl + shift + alt + door + L"],
+        name: "npcKFC",
+        text: ["Buenas", "!Bienvenido al arcade¡", "Consejo del día, en tu ordenador 'Doors' presiona ctrl + shift + alt + door + L"],
         nextNode: [null],
-        action: (option) => {}
+        action: (option) => { }
     },
     arcadeDial04: {
         choice: false,
-        name: "Empleado",
-        text: ["Pues mira, es tu día de suerte","[Perdiste 'Caja vacia']","[Recibiste 'Disco de pollo]","¡Disfrutalo!"],
+        name: "npcKFC",
+        text: ["Pues mira, es tu día de suerte", "[Perdiste 'Caja vacia']", "[Recibiste 'Disco de pollo]", "¡Disfrutalo!"],
         nextNode: [null],
-        action: (option) => {}
+        action: (option) => { }
     },
-     arcadeDial03: {
+    arcadeDial03: {
         //PONER ERROR DE OBJETO NULO
         choice: true,
-        name: "Empleado",
-        text: ["¿Kojima?","Buah, ese tio es un crack","Es un fiel defensor del formato físico ", 
+        name: "npcKFC",
+        text: ["¿Kojima?", "Buah, ese tio es un crack", "Es un fiel defensor del formato físico ",
             "De hecho hicimos un post en la empresa",
-            "¿Qué empresa?","Phoenix Fried Chicken",
+            "¿Qué empresa?", "Phoenix Fried Chicken",
             "Hicimos un post de broma mostrando un CD de pollo",
             "Mira que chulo",
             "A:Anda pues justo tengo aquí una caja vacía      B:Qué chulo, bueno me voy que me cierran el estanco"],
         nextNode: [null, "arcadeDial04"],
         action: (option) => {
-            if(option){
+            if (option) {
                 return 1;
             }
-            else
-            {
+            else {
                 return 0;
             }
         }
@@ -148,15 +142,14 @@ export const dialogs = {
     },
     arcadeDial02: {
         choice: true,
-        name: "Empleado",
-        text: ["¡Esa es la actitud!","Te gustan los videojuegos,¿verdad?","Si no porque estarías aquí", "A:Pues claro, SOY SUPER FAN DE KOJIMA    B:Si, me voy a jugar"],
+        name: "npcKFC",
+        text: ["¡Esa es la actitud!", "Te gustan los videojuegos,¿verdad?", "Si no porque estarías aquí", "A:Pues claro, SOY SUPER FAN DE KOJIMA    B:Si, me voy a jugar"],
         nextNode: [null, "arcadeDial03"],
         action: (option) => {
-             if(option){
+            if (option) {
                 return 1;
             }
-            else
-            {
+            else {
                 return 0;
             }
         }
@@ -164,7 +157,7 @@ export const dialogs = {
     },
     arcadeDial01mision: {
         choice: true,
-        name: "Empleado",
+        name: "npcKFC",
         text: ["Buenas Buenas", "¿Has venido a las batallas de aura?", "A:Sipirili :3     B:Noporolo UnU"],
         nextNode: [null, "arcadeDial02"],
         action: (option) => {
@@ -176,7 +169,70 @@ export const dialogs = {
             }
         }
 
-    }
+    },
+
+    //Dialogos SevenSixSeven
+    sixSevenDial01: {
+        choice: false,
+        name: "npcWorker",
+        text: ["Bienvenido a SevenSixSeven", "¿O era SixSevenEleven", "ᵐᶦʳᵃ ᵘⁿᵃ ᵗᵒⁿᵗᵉʳᶦ́ᵃ ᵐᵃ́ˢ ʸ ᵈᵉʲᵒ ˡᵃ ᶜᵃʳʳᵉʳᵃ"],
+        nextNode: [null],
+        action: () => { }
+
+    },
+    sixSevenDial04mision: {
+        choice: false,
+        name: "npcWorker",
+        text: ["Oh,muchas gracias", "toma esto en agradecimiento", "[Recibiste Sushi Kawaii]"],
+        nextNode: [null],
+        action: () => { }
+
+    },
+    sixSevenDial03mision: {
+        //PONER ERROR DE OBJETO NULO
+        choice: true,
+        name: "npcWorker",
+        text: ["Si, estoy bastante cansado",
+            "tengo mucha carga de trabajo por la universidad",
+            "ᵗᵒᵈᵒ ᵖᵃʳᵃ ᵃᶜᵃᵇᵃʳ ᵉⁿ ˡᵃ ᶜᵒˡᵃ ᵈᵉˡ ᵖᵃʳᵒ ...",
+            "Aunque bueno, espero que mientras todos están distraidos con las batallas de aura, pueda descansar un poco", "A:[Ofrecer Café]      B:Oh, bueno espero que puedas descansar"],
+        nextNode: [null, "sixSevenDial04mision"],
+        action: (option) => {
+            if (option) {
+                return 1;
+            }
+            else {
+                return 0;
+            }
+        }
+
+    },
+    sixSevenDial02mision: {
+        choice: true,
+        name: "Jugador",
+        text: ["A:Pareces cansado      b:Nada"],
+        nextNode: [null, "sixSevenDial03mision"],
+        action: (option) => {
+            if (option) {
+                return 1;
+            }
+            else {
+                return 0;
+            }
+        }
+
+    },
+    sixSevenDial01mision: {
+        choice: false,
+        name: "npcWorker",
+        text: ["oh,hola", "¿necesitas algo?"],
+        nextNode: ["sixSevenDial02mision"],
+        action: () => { }
+
+    },
+
+
+
 }
 export const misionCondition = {
 
@@ -219,7 +275,27 @@ export const levels = {
         judgeLineSize: 67,
 
         movesArray: [
-            '', 'u', '', 'd.', '', '', 'd.', '', '', '', ''
+            'u','u','u','u','u',
+            // 2s
+            '', 'r.', '', 'l.', '', 'r', 'l', '', 'u', 'd.', '','r','l', '', 'd.','u.','','d', // type1
+            '', 'r.', '', 'l.', '', 'r', 'l', '', 'u', 'd.', '','r','l', '', 'd.','u.','','u','',
+            '', 'r.', '', 'l.', '', 'r', 'l', '', 'u', 'd.', '','r','l', '', 'd.','u.','','d',
+            '', 'r.', '', 'l.', '', 'r', 'l', '', 'u', 'd.', '','r','l', '', 'd.','u.','','u','',
+            // 25s
+            'u.','','r.','d.','l.','u.','',
+            'r','','l','','r.','','l.','','u','u','', // type2
+            'u.','','r.','d.','l.','u.','',
+            'r','','l','','r.','','l.','','u','u','',
+            'u.','','r.','d.','l.','u.','',
+            'r','','l','','r.','','l.','','u','u','',
+            'u.','','r.','d.','l.','u.','',
+            'r','','l','','r.','','l.','','u','u','',
+            'd.','d.','d.','',
+            // 48s
+            '', 'r.', '', 'l.', '', 'r', 'l', '', 'u', 'd.', '','r','l', '', 'd.','u.','','d',
+            '', 'r.', '', 'l.', '', 'r', 'l', '', 'u', 'd.', '','r','l', '', 'd.','u.','','u','',
+            '', 'r.', '', 'l.', '', 'r', 'l', '', 'u', 'd.', '','r','l', '', 'd.','u.','','d',
+            '', 'r.', '', 'l.', '', 'r', 'l', '', 'u', 'd.', '','r','l', '', 'd.','u.','','u','u'
         ],
         music: "arcade1Song",
         aura: 10,
@@ -253,7 +329,49 @@ export const levels = {
         judgeLineSize: 67,
 
         movesArray: [
-            '', 'u', '', 'd.', '', '', 'd.', '', '', '', ''
+            'd.','d.','d.','d.','d.','u.','',
+
+            'r','l','','r.','l.','','r','l','','r.','l.','',
+            'r','l','','r.','l.','','r','l','','r.','l.','',
+            //10s
+            '','d.','','u','r','l',
+            '','d.','','u','l','r',
+            '','d.','','u','r','l',
+            '','d.','','u','l','r',
+
+            'd.','d.','d.',
+            //18s
+            'l','r','l','r','u.','',
+            'l','r','l','r','d','',
+            'l','r','l','r','u','',
+            '',
+            'u.','','u','','',
+
+            'r.','d.','l.','u.',
+            'r.','d.','l.','u.',
+            'r.','d.','l.','u.',
+            'r.','d.','l.','u.',
+            'r.','d.','l.','u.',
+            '','','',
+            'r.','d.','l.','u.',
+            'r.','d.','l.','u.',
+            'r.','d.','l.','u.',
+            'r.','d.','l.','u.',
+            'r.','d.','l.','u.',
+            // 38s
+            '','',
+            '','d.','','u','r','l',
+            '','d.','','u','l','r',
+            '','d.','','u','r','l',
+            '','d.','','u','l','',
+            // 47s
+            'd.','d.','','r.','l.','','r','l','','r.','l.','',
+            'u','u','','r.','l.','','r','l','','r.','l.','',
+            'd.','d.','','r.','l.','','r','l','','r.','l.','',
+            'u','u','','r.','l.','','r','l','','r.','l.','',
+            'd.','d.','',
+            'u','',
+            // 1m 3s
         ],
         music: "crossingSong",
         aura: 10,
@@ -297,8 +415,21 @@ export const levels = {
 
             'l', '', 'r', '', 'd.', '', 'u', '', 'l', '', 'r', '', 'u.', '', 'r.', '', 'l.', '', 'd.', '',
             'l', '', 'r', '', 'd.', '', 'u', '', 'l', '', 'r', '', 'u.', '', 'r.', '', 'l.', '', 'd.', '',
-            '', 'u', 'u'
+            '', 'u', 'u', '',
             // 1m 8s
+            'l', '', 'r', '', 'd.', '', 'u', '', 'l', '', 'r', '', 'u.', '', 'r.', '', 'l.', '', 'd.', '',
+            'l', '', 'r', '', 'd.', '', 'u', '', 'l', '', 'r', '', 'u.', '', 'r.', '', 'l.', '', 'd.', '',
+            'l', '', 'r', '',
+
+            '', 'l', '', 'r', '', 'l', '', 'r', '', 'l.', 'd.', 'r.', 'u.', '', 'r', 'u', 'l', 'd', '', 'u.',
+            '', 'l', '', 'r', '', 'l', '', 'r', '', 'l.', 'd.', 'r.', 'u.', '', 'r', 'u', 'l', 'd', '', 'u.',
+            '', 'd.', 'd.', 'd.', '',
+            
+            'l', '', 'r', '', 'd.', '', 'u', '', 'l', '', 'r', '', 'u.', '', 'r.', '', 'l.', '', 'd.', '',
+            'l', '', 'r', '', 'd.', '', 'u', '', 'l', '', 'r', '', 'u.', '', 'r.', '', 'l.', '', 'd.', '',
+            '', 'u', 'u', '',
+
+            ''
         ],
         music: "alleySong",
         aura: 10,

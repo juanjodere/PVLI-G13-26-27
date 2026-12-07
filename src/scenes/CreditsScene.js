@@ -6,6 +6,7 @@ export class CreditsScene extends Phaser.Scene
  }
   create()
   {
+      this.isOngoingExit = false;
       const creditsBg = this.add.image(400,450,'creditsBG')
       creditsBg.setScale(0.3);
       //this.add.image(400,300,'Credits');
@@ -33,13 +34,36 @@ export class CreditsScene extends Phaser.Scene
          strokeThickness: 4
       });
 
-      exitButton.on('pointerdown',()=>{this.scene.start('MainMenuScene')});
-      exitButton.on('pointerover',()=>{exitButton.setScale(1.1)});
+      exitButton.on('pointerdown',()=>{this.triggerExit1()});
+      exitButton.on('pointerover',()=>{
+         this.sound.play('moveSound', { volume: 0.5 });
+         exitButton.setScale(1.1);
+      });
       exitButton.on('pointerout',()=>{exitButton.setScale(1)});
 
       // tmb se puede salir con el escape
       this.input.keyboard.on('keydown-ESC', () => {
-         this.scene.start('MainMenuScene');
+         this.triggerExit2();
       });
   }
+
+  // salida click
+  triggerExit1(){
+      if(this.isOngoingExit) return;
+      this.isOngoingExit = true;
+
+      this.sound.play('enterSound', { volume: 0.5 });
+      this.scene.start('MainMenuScene');
+  }
+  // salida escape
+   triggerExit2(){
+      if(this.isOngoingExit) return;
+      this.isOngoingExit = true;
+
+      this.sound.play('backSound', { volume: 0.5 });
+      // delay para el sfx
+      this.time.delayedCall(200, () => {
+         this.scene.start('MainMenuScene');
+      });
+   }
 }

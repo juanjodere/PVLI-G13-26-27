@@ -30,17 +30,26 @@ export class dialogScene extends Phaser.Scene {
         this.levelsCompleted = data.levelsCompleted;
         this.mision = data.mision;
         
+        this.isOngoingExit = false;
     }
 
     create()
     {
         this.input.keyboard.on('keydown-ESC', () => {
-            this.backToLocationScene() 
+            if(this.isOngoingExit) return;
+            this.isOngoingExit = true;
+
+            this.sound.play('backSound', { volume: 0.5 });
+            // delay para el sfx
+            this.time.delayedCall(200, () => {
+                this.backToLocationScene();
+            }); 
         });
         this.SceneBackGround = this.add.image(0, 0, this.background).setOrigin(0, 0);
+     
         this.SceneBackGround.setDepth(-10);
 
-        this.dialogManager = new dialogManager(this,400,400,'textBox',this.startingDialog+this.condition);
+        this.dialogManager = new dialogManager(this,400,400,'textBox',this.startingDialog+this.condition,this.professor);
        
     }
 

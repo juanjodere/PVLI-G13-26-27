@@ -5,6 +5,7 @@ import locationsRegister from "../objects/levelsRegister.js";
 import { misionCondition } from "../Data/data.js";
 import mapNode from "../objects/mapNode.js"
 import misionIndicator from "../objects/misionIndicator.js";
+import { dialogs } from "../Data/data.js";
 
 export class locationScene extends Phaser.Scene {
 
@@ -26,6 +27,7 @@ export class locationScene extends Phaser.Scene {
         this.level = data.level;
         this.mision = data.mision;
 
+        this.isOngoingExit = false;
 
         // // Definir el aura que da 
         // if(this.locationNode == 'arcade') this.auraToGive = auraArcade;
@@ -35,15 +37,30 @@ export class locationScene extends Phaser.Scene {
     }
 
     create() {
-    this.input.keyboard.on('keydown-ESC', () => {
-            this.backToMap()
+        // salir con el escape
+        this.input.keyboard.on('keydown-ESC', () => {
+            if(this.isOngoingExit) return;
+            this.isOngoingExit = true;
+
+            this.sound.play('backSound', { volume: 0.5 });
+            // delay para el sfx
+            this.time.delayedCall(200, () => {
+                this.backToMap();
+            });
         });
 
+        // la musica se reanuda si estaba pausada
+        let generalBGM = this.registry.get('generalBGM');
+        if (generalBGM && !generalBGM.isPlaying) {
+            generalBGM.resume();
+        }
+        // fondo :3
         this.Background = this.add.image(0, 0, this.locationBackground).setOrigin(0, 0);
         // el fondo del callejón tiene que ser redimensiodado pero no quiero afectar al resto
         if (this.locationBackground === 'locationBackgrAlley') {
             this.Background.setScale(0.2);
         }
+
         //Configuramos el sufijo para elagir el dialogo que sea según si se cumple la mision o no
         if(this.levelsCompleted.checkMisionCondition(this.mision)){
         this.condition = "mision";
@@ -55,14 +72,22 @@ export class locationScene extends Phaser.Scene {
         this.BackButton = new mapNode(this,35,35,'exitButton',()=>{this.backToMap()}, 2)
         //this.add.image(0, 0, 'BackButton').setOrigin(0, 0).setInteractive();
 
-        /*BackButton.on('pointerdown', () => { this.backToMap() });
-        BackButton.on('pointerover', () => { BackButton.setScale(1.1) });
-        BackButton.on('pointerout', () => { BackButton.setScale(1) });*/
-        this.TextButton =new mapNode(this,300,200,'BackButton',()=>{this.loadTextScene()}) //this.add.image(200, 200, 'BackButton').setOrigin(0, 0).setInteractive();
-        this.misionIndicator = new misionIndicator(this,450,200,'alert','',()=>{return this.levelsCompleted.checkMisionCondition(this.mision)})
+        this.node = dialogs[this.startingDialog];
+        if(this.node.name == "Jugador")
+        {
+         this.auxname = this.professor+"NPC"
+        }
+        else
+        {
+            this.auxname = this.node.name;
+            
+        }
+        this.TextButton =new mapNode(this,250,350,this.auxname,()=>{this.loadTextScene()}) //this.add.image(200, 200, 'BackButton').setOrigin(0, 0).setInteractive();
+        this.misionIndicator = new misionIndicator(this,400,200,'alert','',()=>{return this.levelsCompleted.checkMisionCondition(this.mision)})
     
         this.selectedNode = this.TextButton;
         this.BackButton.nodeDown = this.TextButton;
+        this.BackButton.nodeRight = this.TextButton;
         this.TextButton.nodeUp = this.BackButton;
         //this.TextButton.nodeDown = BattleButton[0];
         this.TextButton.nodeLeft = this.BackButton;
@@ -83,27 +108,24 @@ export class locationScene extends Phaser.Scene {
         //Este nombre lo usaremso para decirle al nodo de batalla a que batalla debe ir
         this.auxLevelName += '0';
 
-      
-        
         //Creamos un array de nodos
         const BattleButton=[];
         //Creamos los nodos de los niveles
         for(let i = 0 ; i<this.nLevels;i++)
         {
-            BattleButton.push(new mapNode(this,300,350+150*i,'lvl'+ (i+1) + 'Button',()=>{this.goToLevel(this.auxLevelName+(i+1))}, 3.67));
-            new misionIndicator(this,450,350+150*i,'completedLevel','uncompletedLevel',()=>{return this.levelsCompleted.returnIfLevelCompletedOnLocation(auxLevel.levelZone, i)}).setOrigin(0.5).setScale(0.35);
-            
+            BattleButton.push(new mapNode(this,450,300+100*i,'lvl'+ (i+1) + 'Button',()=>{this.goToLevel(this.auxLevelName+(i+1))}, 3.67)); 
+            new misionIndicator(this,600,300+100*i,'completedLevel','uncompletedLevel',()=>{return this.levelsCompleted.returnIfLevelCompletedOnLocation(auxLevel.levelZone, i)}).setOrigin(0.5).setScale(0.35);   
         }
         //Ajustamos el primer nodo de batalla (lo hacemos aparte porque necesita conectarse con text)
         if (BattleButton.length > 0) {
-            this.TextButton.nodeDown = BattleButton[0];
-            BattleButton[0].nodeUp = this.TextButton;
-            BattleButton[0].nodeLeft = this.BackButton;
+            this.TextButton.nodeRight = BattleButton[0];
+            BattleButton[0].nodeLeft = this.TextButton;
+            BattleButton[0].nodeUp = this.BackButton;
         }
        
         //Conectamos el resto de nodos de batalla conectando ese al anterior, al siguiente y al backbutton
         for (let i = 0; i < this.nLevels; i++) {
-            BattleButton[i].nodeLeft = this.BackButton;
+            BattleButton[i].nodeLeft = this.TextButton;
             // si hay un nodo anterior, lo conectamos hacia arriba
             if (i > 0) {
                 BattleButton[i].nodeUp = BattleButton[i - 1];
@@ -116,6 +138,12 @@ export class locationScene extends Phaser.Scene {
       
     }
     goToLevel(level) {
+        // se pausa la música del mapa si está sonando
+        let generalBGM = this.registry.get('generalBGM');
+        if (generalBGM) {
+            generalBGM.pause();
+        }
+        // se carga la escena pasando los datos necesarios
         this.scene.start('testSong', {
             character: this.professor, skin: this.skin,
             locationBackground: this.locationBackground,

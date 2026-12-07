@@ -23,6 +23,8 @@ export class testSong extends Phaser.Scene {
         this.level = data.level;
         this.startingDialog = data.startingDialog;
         this.mision = data.mision;
+
+        this.isOngoingExit = false;
     }
 
 
@@ -68,7 +70,12 @@ export class testSong extends Phaser.Scene {
         });
 
         // Creamos al Jugador
-        this.player = new player(this, 400, 400, {name: this.professor, skin:this.skin });
+        if(this.professor === "Isma" && this.skin === "Default"){
+            this.player = new player(this, 400, 400, {name: this.professor, skin: this.skin});
+        }
+        else{
+            this.player = new player(this, 400, 376, {name: this.professor, skin:this.skin });
+        }
         this.player.setScale(0.4);
         
         //Leemos la salud del archivo (Para la barra)
@@ -95,7 +102,14 @@ export class testSong extends Phaser.Scene {
 
         // al darle a escape puedes salir del nivel
         this.input.keyboard.on('keydown-ESC', () => {
-            this.backToLocation();
+            if(this.isOngoingExit) return;
+            this.isOngoingExit = true;
+
+            this.sound.play('backSound', { volume: 0.5 });
+            //delay para el sfx
+            this.time.delayedCall(200, () => {
+                this.backToLocation();
+            });
         });
     }
 
@@ -133,6 +147,15 @@ export class testSong extends Phaser.Scene {
         }
     }
 
+    // si se llega a la última flecha de la canción, se reproducen aplausos
+    onLastArrowReached() {
+        this.applause = this.sound.add('applauseSound', { volume: 1.1, loop:true });
+        // pequeño delay
+        this.time.delayedCall(670, () => {
+            this.applause.play();
+        });
+    }
+
     // cuando termina la canción
     onSongFinished() {
         
@@ -148,6 +171,10 @@ export class testSong extends Phaser.Scene {
         //se para la música
         if(this.song){
             this.song.stop();
+        }
+        // se paran los aplausos si estaban sonando
+        if(this.applause){
+            this.applause.stop();
         }
 
         this.scene.start('locationScene', {

@@ -1,7 +1,7 @@
 import { dialogs } from "../Data/data.js";
 
 export default class dialogManager extends Phaser.GameObjects.Sprite {
-    constructor(scene, x, y, dialogBox, dialogNode) {
+    constructor(scene, x, y, dialogBox, dialogNode,teacher) {
         super(scene, x, y, dialogBox);
 
         this.scene = scene;
@@ -19,7 +19,7 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
         //Variables del texto (primer nodo y texto)
         this.node = dialogs[dialogNode];
         this.maxIndex = this.node.text.length;
-        this.text = scene.add.text(x, y, this.node.text[this.index],{
+        this.text = scene.add.text(x, y,"",{
              wordWrap: {
                 width: 400,
                 height:200
@@ -29,6 +29,18 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
         //Controles
         this.enter = scene.input.keyboard.addKey('ENTER');
         this.cursors = scene.input.keyboard.createCursorKeys();
+        if(this.node.name == "Jugador")
+        {
+         
+         this.npc = scene.add.image(400,270,teacher+"NPC").setScale(0.3);
+            this.npc.setDepth(-9);
+        }
+        else
+        {
+            this.npc = scene.add.image(400,210,this.node.name).setScale(0.5);
+            this.npc.setDepth(-9);
+            
+        }
 
         scene.add.existing(this);
     }
