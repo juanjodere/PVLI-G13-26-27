@@ -24,7 +24,6 @@ export class japanLevelSelector extends Phaser.Scene {
 
     create() {
         // Creamos el fondo
-<<<<<<< HEAD
         //Hacemmos un evento en on wake ( ya que vamso a dormir la escena) que haga lo mismo que el init
         this.events.on('wake',(sys,data)=>{
             
@@ -41,8 +40,6 @@ export class japanLevelSelector extends Phaser.Scene {
         updateAuraBar();
 
         })
-=======
->>>>>>> 50633b244ef3501fd7e0e3575f785a0cc0e5b48c
         this.Background = this.add.image(0, 0, 'levelSelectorBG').setOrigin(0, 0);
 
         // creamos la musica de fondo
