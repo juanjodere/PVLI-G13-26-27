@@ -183,6 +183,7 @@ export class bootScene extends Phaser.Scene {
         this.load.image('interrogacion', 'assets/woodenInventoryUI/normal100_/altered/interrogacion.png')
         
        //Iconos Misiones
+       this.load.image('fire','assets/ObjectAssets/indicators/fireEmoji.png');
        this.load.image('completedLevel','assets/ObjectAssets/indicators/star filled.png');
        this.load.image('uncompletedLevel','assets/ObjectAssets/indicators/star empty.png');
 
