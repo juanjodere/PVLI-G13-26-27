@@ -36,6 +36,9 @@ export class japanLevelSelector extends Phaser.Scene {
 
         // Estas se necesitan solo para pasar esta información a otra escena.
         this.levelsCompleted = data.levelsCompleted;
+
+        updateAuraBar();
+
         })
         this.Background = this.add.image(0, 0, 'levelSelectorBG').setOrigin(0, 0);
 
@@ -108,17 +111,41 @@ export class japanLevelSelector extends Phaser.Scene {
 
         //this.Background.setScale(2,2);
 
-        const progressBox = this.add.graphics();
+        const UIBOX_HEIGHT = this.cameras.main.height / 10;
 
-        progressBox.fillStyle(0xFFC5DC, 1);
-        progressBox.fillRect(0, 0, this.cameras.main.width, this.cameras.main.height / 10);
+        const AURA_BAR_X = 50;
+        const AURA_BAR_Y = 15;
+        const TOTAL_AURA_BAR_LENGHT = this.cameras.main.width / 2;
+        const INI_BAR_LENGHT = TOTAL_AURA_BAR_LENGHT / 20;
+        const MIN_AURA_BAR_LENGHT = (TOTAL_AURA_BAR_LENGHT - INI_BAR_LENGHT * 2) / 100;
+        const AURA_BAR_HEIGHT = UIBOX_HEIGHT - AURA_BAR_Y * 2;
+
+        const UIBox = this.add.graphics();
+
+        UIBox.fillStyle(0xFFC5DC, 1);
+        UIBox.fillRect(0, 0, this.cameras.main.width, this.cameras.main.height / 10);
 
         const exitButton = this.add.image(this.cameras.main.width - 75, 3, 'exitButton').setOrigin(0,0).setInteractive();
 
         exitButton.on('pointerdown',()=>{this.openInventory()});
 
-        progressBox.setScrollFactor(0);
+        const auraBox = this.add.graphics();
+        auraBox.fillStyle(0xffcf90, 0.9);
+        auraBox.setDepth(0);
+        auraBox.fillRect(AURA_BAR_X, AURA_BAR_Y, TOTAL_AURA_BAR_LENGHT, AURA_BAR_HEIGHT);
+
+        const auraBar = this.add.graphics();
+        auraBar.fillStyle(0xffe6c3, 0.9);
+        auraBar.setDepth(0.1);
+        auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT, AURA_BAR_HEIGHT - 2 * 8);
+
+        const fire = this.add.image(20, 5, 'fire').setOrigin(0,0).setScale(0.055).setDepth(0.2);
+
+        fire.setScrollFactor(0);
+        UIBox.setScrollFactor(0);
         exitButton.setScrollFactor(0);
+        auraBox.setScrollFactor(0);
+        auraBar.setScrollFactor(0);
 
     }
 
@@ -159,6 +186,10 @@ export class japanLevelSelector extends Phaser.Scene {
             inventory: this.inventory, 
             globalAura: this.globalAura})
 
+    }
+
+    updateAuraBar(){
+        if(this.globalAura <= 100) auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT + MIN_AURA_BAR_LENGHT * this.globalAura, AURA_BAR_HEIGHT - 2 * 8);
     }
 
 };
