@@ -37,7 +37,8 @@ export class japanLevelSelector extends Phaser.Scene {
         // Estas se necesitan solo para pasar esta información a otra escena.
         this.levelsCompleted = data.levelsCompleted;
 
-        updateAuraBar();
+        //updateAuraBar();
+         if(this.globalAura <= 100) auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT + MIN_AURA_BAR_LENGHT * this.globalAura, AURA_BAR_HEIGHT - 2 * 8);
 
         })
         this.Background = this.add.image(0, 0, 'levelSelectorBG').setOrigin(0, 0);
@@ -186,7 +187,7 @@ export class japanLevelSelector extends Phaser.Scene {
 
         fire.setScrollFactor(0);
         UIBox.setScrollFactor(0);
-        exitButton.setScrollFactor(0);
+       // exitButton.setScrollFactor(0);
         auraBox.setScrollFactor(0);
         auraBar.setScrollFactor(0);
         progressBox.setScrollFactor(0);

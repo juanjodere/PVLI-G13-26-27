@@ -111,6 +111,10 @@ export class testSong extends Phaser.Scene {
                 this.backToLocation();
             });
         });
+
+        this.input.keyboard.on('keydown-P', () => {
+            this.onSongFinished();
+        });
     }
 
 
