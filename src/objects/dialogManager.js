@@ -67,7 +67,7 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
                 //Leemos la función que nos devuelve un index
                 let index = 0;
                 if (this.node.choice) {
-                      index = this.node.action(this.choosenOption);
+                      index = this.node.action(this.choosenOption,this.scene.inventory,this.scene.misionCompleted);
                 }
             
 

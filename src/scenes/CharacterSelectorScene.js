@@ -52,10 +52,9 @@ function selectCharacter(thisScene,name,skin){
     if(thisScene.selectSong){
         thisScene.selectSong.stop();
     }
-    
     thisScene.scene.start('japanLevelSelector', {
         character: name, skin: skin, levelsCompleted:thisScene.levelsCompleted, inventory: thisScene.inventory,
-        locationNode: null, globalAura: 0
+        locationNode: null, globalAura: 0,misionCompleted:[false,false,false,false]
     })
         
 }

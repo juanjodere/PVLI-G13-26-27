@@ -26,6 +26,7 @@ export class locationScene extends Phaser.Scene {
         this.startingDialog = data.startingDialog;
         this.level = data.level;
         this.mision = data.mision;
+        this.misionCompleted = data.misionCompleted;
 
         this.isOngoingExit = false;
 
@@ -61,8 +62,9 @@ export class locationScene extends Phaser.Scene {
             this.Background.setScale(0.2);
         }
 
+        let auxmision = misionCondition[this.mision];
         //Configuramos el sufijo para elagir el dialogo que sea según si se cumple la mision o no
-        if(this.levelsCompleted.checkMisionCondition(this.mision)){
+        if(this.levelsCompleted.checkMisionCondition(this.mision) && !this.misionCompleted[auxmision.index]){
         this.condition = "mision";
         }
         else{
@@ -80,10 +82,9 @@ export class locationScene extends Phaser.Scene {
         else
         {
             this.auxname = this.node.name;
-            
         }
         this.TextButton =new mapNode(this,250,350,this.auxname,()=>{this.loadTextScene()}) //this.add.image(200, 200, 'BackButton').setOrigin(0, 0).setInteractive();
-        this.misionIndicator = new misionIndicator(this,400,200,'alert','',()=>{return this.levelsCompleted.checkMisionCondition(this.mision)})
+        this.misionIndicator = new misionIndicator(this,400,200,'alert','',()=>{return this.levelsCompleted.checkMisionCondition(this.mision) && !this.misionCompleted[auxmision.index] })
     
         this.selectedNode = this.TextButton;
         this.BackButton.nodeDown = this.TextButton;
@@ -144,13 +145,14 @@ export class locationScene extends Phaser.Scene {
             generalBGM.pause();
         }
         // se carga la escena pasando los datos necesarios
-        this.scene.start('testSong', {
+        this.scene.start('songScene', {
             character: this.professor, skin: this.skin,
             locationBackground: this.locationBackground,
             inventory: this.inventory, locationNode: this.locationNode, globalAura: this.globalAura,
             levelsCompleted: this.levelsCompleted,
             level: level,startingDialog:this.startingDialog,
-            mision:this.mision
+            mision:this.mision,
+            misionCompleted:this.misionCompleted
         });
     }
     backToMap() {
@@ -161,7 +163,8 @@ export class locationScene extends Phaser.Scene {
             inventory: this.inventory,
             globalAura: this.globalAura,
             locationNode: this.locationNode,
-            levelsCompleted: this.levelsCompleted
+            levelsCompleted: this.levelsCompleted,
+            misionCompleted: this.misionCompleted
         });
     }
     loadTextScene() {
@@ -176,7 +179,8 @@ export class locationScene extends Phaser.Scene {
             startingDialog: this.startingDialog,
             condition:this.condition,
             level: this.level,
-            mision:this.mision
+            mision:this.mision,
+            misionCompleted:this.misionCompleted
         });
     }
 }

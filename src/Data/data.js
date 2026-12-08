@@ -1,4 +1,13 @@
+import Inventory from "../objects/inventory.js";
+
 export const dialogs = {
+    error:{
+        choice: false,
+        name: "Jugador",
+        text: ["[No tienes el objeto necesario"],
+        nextNode: [null],
+        action: () => { }
+    },
     //Dialogos shibuya //DONE
     shibuyaDial01: {
         choice: false,
@@ -19,11 +28,22 @@ export const dialogs = {
         choice: true,
         name: "npcThief",
         text: ["Booohoo", "TURBO PAPEADO", "Dame la cartera anda", "[A:Dar    B:Negarse]"],
-        nextNode: ["shibuyaDial02mision"],
-        action: (option) => {
+        nextNode: ["shibuyaDial02mision","error"],
+        action: (option,inventory,misionCondition) => {
             //Quitar Cartera
             //Añadir Job Aplication
-            return 0;
+            misionCondition[0] = true;
+            if(inventory.haveObject()){
+                inventory.removeObject(obj);
+                 inventory.addObject(obj);
+                misionCondition[0] = true;
+                return 0;
+            }
+            else
+            {
+                return 1;
+            }
+            
         }
 
     },
@@ -53,11 +73,20 @@ export const dialogs = {
         choice: true,
         name: "npcTrakatra",
         text: ["¡SÍ,ESA!", "Coge y me dice que si necesito mis piernas", "Y yo en plan, po' si tía", "Aunque me sentí un poco mal por ella", "A:[Ofrecer TacaTaca]    B:Menuda locura"],
-        nextNode: [null, "alleyDial05mision"],
-        action: (option) => {
+        nextNode: [null, "alleyDial05mision","error"],
+        action: (option,inventory) => {
             if (option) {
-                //Quitar tacataca y dar ds
+                if(inventory.haveObject()){
+                inventory.removeObject(obj);
+                inventory.addObject(obj);
+                misionCondition[1] = true;
                 return 1;
+                
+                }
+                //Quitar tacataca y dar ds
+                else{
+                return 2;
+                }
             }
             else {
                 return 0;
@@ -129,10 +158,20 @@ export const dialogs = {
             "Hicimos un post de broma mostrando un CD de pollo",
             "Mira que chulo",
             "A:Anda pues justo tengo aquí una caja vacía      B:Qué chulo, bueno me voy que me cierran el estanco"],
-        nextNode: [null, "arcadeDial04"],
-        action: (option) => {
+        nextNode: [null, "arcadeDial04","error"],
+        action: (option,inventory) => {
             if (option) {
+                 if(inventory.haveObject()){
+                inventory.removeObject(obj);
+                inventory.addObject(obj);
+                misionCondition[2] = true;
                 return 1;
+                
+                }
+                //Quitar tacataca y dar ds
+                else{
+                return 2;
+                }
             }
             else {
                 return 0;
@@ -196,10 +235,20 @@ export const dialogs = {
             "tengo mucha carga de trabajo por la universidad",
             "ᵗᵒᵈᵒ ᵖᵃʳᵃ ᵃᶜᵃᵇᵃʳ ᵉⁿ ˡᵃ ᶜᵒˡᵃ ᵈᵉˡ ᵖᵃʳᵒ ...",
             "Aunque bueno, espero que mientras todos están distraidos con las batallas de aura, pueda descansar un poco", "A:[Ofrecer Café]      B:Oh, bueno espero que puedas descansar"],
-        nextNode: [null, "sixSevenDial04mision"],
-        action: (option) => {
+        nextNode: [null, "sixSevenDial04mision","error"],
+        action: (option,inventory) => {
             if (option) {
+                 if(inventory.haveObject()){
+                inventory.removeObject(obj);
+                inventory.addObject(obj);
+                misionCondition[3] = true;
                 return 1;
+                
+                }
+                //Quitar tacataca y dar ds
+                else{
+                return 2;
+                }
             }
             else {
                 return 0;
@@ -238,30 +287,34 @@ export const misionCondition = {
 
     shibuyaMision: {
         //Nombre de las localizaciones que revisar para ver si se cumplen los niveles
-        LocationsToCheck: ['Arcade', 'Crossing', 'Allay', 'SevenSixSeven'],
+        LocationsToCheck: ['Arcade', 'Crossing', 'Alley', 'SevenSixSeven'],
         //Niveles de las localizaciones y el valor que deben tener
-        LocationLevel: [[false, false], [false], [false], [false, false]]
+        LocationLevel: [[false, false], [false], [false], [false, false]],
+        index:0
 
     },
     alleyMision: {
         //Nombre de las localizaciones que revisar para ver si se cumplen los niveles
-        LocationsToCheck: ['Arcade', 'Crossing', 'Allay', 'SevenSixSeven'],
+        LocationsToCheck: ['Arcade', 'Crossing', 'Alley', 'SevenSixSeven'],
         //Niveles de las localizaciones y el valor que deben tener
-        LocationLevel: [[false, false], [true], [true], [false, false]]
+        LocationLevel: [[false, false], [true], [true], [false, false]],
+        index:1
 
     },
     sixsevenMision: {
         //Nombre de las localizaciones que revisar para ver si se cumplen los niveles
-        LocationsToCheck: ['Arcade', 'Crossing', 'Allay', 'SevenSixSeven'],
+        LocationsToCheck: ['Arcade', 'Crossing', 'Alley', 'SevenSixSeven'],
         //Niveles de las localizaciones y el valor que deben tener
-        LocationLevel: [[true, true], [false], [false], [false, false]]
+        LocationLevel: [[true, true], [false], [false], [false, false]],
+        index:3
 
     },
     arcadeMision: {
         //Nombre de las localizaciones que revisar para ver si se cumplen los niveles
-        LocationsToCheck: ['Arcade', 'Crossing', 'Allay', 'SevenSixSeven'],
+        LocationsToCheck: ['Arcade', 'Crossing', 'Allewy', 'SevenSixSeven'],
         //Niveles de las localizaciones y el valor que deben tener
-        LocationLevel: [[true, true], [false], [false], [true, true]]
+        LocationLevel: [[true, true], [false], [false], [true, true]],
+        index:2
 
     }
 }

@@ -1,12 +1,12 @@
-import danceManager from "../../objects/danceManager.js";
-import player from "../../objects/player.js";
-import locationsRegister from "../../objects/levelsRegister.js";
-import { levels } from "../../Data/data.js";
+import danceManager from "../objects/danceManager.js";
+import player from "../objects/player.js";
+import locationsRegister from "../objects/levelsRegister.js";
+import { levels } from "../Data/data.js";
 
-export class testSong extends Phaser.Scene {
+export class songScene extends Phaser.Scene {
 
     constructor() {
-        super({ key: 'testSong' });
+        super({ key: 'songScene' });
     }
 
     init(data) {
@@ -23,6 +23,7 @@ export class testSong extends Phaser.Scene {
         this.level = data.level;
         this.startingDialog = data.startingDialog;
         this.mision = data.mision;
+        this.misionCompleted = data.misionCompleted;
 
         this.isOngoingExit = false;
     }
@@ -187,7 +188,8 @@ export class testSong extends Phaser.Scene {
             globalAura: this.globalAura,
             level:this.level,
             startingDialog: this.startingDialog,
-            mision:this.mision
+            mision:this.mision,
+            misionCompleted:this.misionCompleted
         });
 
     }

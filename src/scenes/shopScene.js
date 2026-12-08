@@ -19,6 +19,7 @@ export class shopScene extends Phaser.Scene {
         this.locationNode = data.locationNode;
         this.globalAura = data.globalAura;
         this.dialog = data.startingDialog;
+        this.misionCompleted = data.misionCompleted;
 
     }
 
@@ -50,7 +51,7 @@ export class shopScene extends Phaser.Scene {
     backToMap(){
         this.scene.stop();
         this.scene.wake('japanLevelSelector', {character: this.professor, skin: this.skin, inventory: this.inventory, 
-            globalAura: this.globalAura, locationNode: this.locationNode, levelsCompleted: this.levelsCompleted
+            globalAura: this.globalAura, locationNode: this.locationNode, levelsCompleted: this.levelsCompleted,misionCompleted:this.misionCompleted
         });
     }
 
@@ -90,7 +91,8 @@ export class shopScene extends Phaser.Scene {
             globalAura: this.globalAura,
             initialNode: this.initialNode, text: "",
             background: this.locationBackground,
-            startingDialog: this.startingDialog
+            startingDialog: this.startingDialog,
+            misionCompleted: this.misionCompleted
 
         });
         

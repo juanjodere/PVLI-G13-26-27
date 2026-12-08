@@ -1,6 +1,7 @@
 import mapNode from "../objects/mapNode.js";
 import mapCursor from "../objects/mapCursor.js";
 import locationsRegister from "../objects/levelsRegister.js";
+import { misionCondition } from "../Data/data.js";
 
 export class japanLevelSelector extends Phaser.Scene {
 
@@ -20,6 +21,7 @@ export class japanLevelSelector extends Phaser.Scene {
 
         // Estas se necesitan solo para pasar esta información a otra escena.
         this.levelsCompleted = data.levelsCompleted;
+        this.misionCompleted = data.misionCompleted;
     }
 
     create() {
@@ -33,6 +35,7 @@ export class japanLevelSelector extends Phaser.Scene {
         this.inventory = data.inventory;
         this.globalAura = data.globalAura;
         this.initialNode = data.locationNode;
+        this.misionCompleted = data.misionCompleted;
 
         // Estas se necesitan solo para pasar esta información a otra escena.
         this.levelsCompleted = data.levelsCompleted;
@@ -56,6 +59,7 @@ export class japanLevelSelector extends Phaser.Scene {
 
         //Hacemmos un evento en on wake ( ya que vamso a dormir la escena) que haga lo mismo que el init
         this.events.on('wake',(sys,data)=>{
+            
             // Estas variables se usarán en esta escena
             this.professor = data.character;
             this.skin = data.skin;
@@ -64,6 +68,9 @@ export class japanLevelSelector extends Phaser.Scene {
             this.initialNode = data.locationNode;
             // Estas se necesitan solo para pasar esta información a otra escena.
             this.levelsCompleted = data.levelsCompleted;
+            this.misionCompleted = data.misionCompleted;
+
+            console.log(this.misionCompleted)
             // se actualizan las estrellas de la zonas
             this.addAllZoneStars();
             // la musicaaaaa eeeeo
@@ -74,12 +81,12 @@ export class japanLevelSelector extends Phaser.Scene {
         })
 
         // Creamos los nodos sin conectar
-        this.alley = new mapNode(this, 734, 544, 'alleyIco', ()=>{this.enterLevel("locationBackgrAlley",this.selectedNode, "alleyDial01", "alley01","mision")}).setOrigin(0.5, 0.5); 
+        this.alley = new mapNode(this, 734, 544, 'alleyIco', ()=>{this.enterLevel("locationBackgrAlley",this.selectedNode, "alleyDial01", "alley01","alleyMision")}).setOrigin(0.5, 0.5); 
         this.donQuijote = new mapNode(this, 367, 167, 'donQuijoteIco',()=>{this.goToShop(this.selectedNode, "")}).setOrigin(0.5, 0.5);
         this.trainStation = new mapNode(this, 975, 434, 'trainStationIco', ()=>{});
-        this.shibuyaCrossing = new mapNode(this, 777, 200, 'shibuyaCrossIco', ()=>{this.enterLevel('locationBackgrCrossing',this.selectedNode, "shibuyaDial01", "crossing01","")}).setOrigin(0.5, 0.5);
+        this.shibuyaCrossing = new mapNode(this, 777, 200, 'shibuyaCrossIco', ()=>{this.enterLevel('locationBackgrCrossing',this.selectedNode, "shibuyaDial01", "crossing01","shibuyaMision")}).setOrigin(0.5, 0.5);
         this.arcade = new mapNode(this, 175, 275, 'arcadeIco',()=>{this.enterLevel('locationBackgrArcade',this.selectedNode, "arcadeDial01", "arcade02","arcadeMision")}).setOrigin(0.5, 0.5);
-        this.sixSevenStore = new mapNode(this, 365, 475, '67elevenIco',()=>{this.enterLevel('locationBackgrSixSeven',this.selectedNode,"sixSevenDial01","sixseven02","shibuyaMision")}).setOrigin(0.5, 0.5);
+        this.sixSevenStore = new mapNode(this, 365, 475, '67elevenIco',()=>{this.enterLevel('locationBackgrSixSeven',this.selectedNode,"sixSevenDial01","sixseven02","sixsevenMision")}).setOrigin(0.5, 0.5);
 
         // se añaden las estrellas de las zonas
         this.addAllZoneStars();
@@ -249,7 +256,8 @@ export class japanLevelSelector extends Phaser.Scene {
             globalAura: this.globalAura,
             startingDialog: startingDialog,
             level: levelsList,
-            mision:mision})
+            mision:mision,
+        misionCompleted:this.misionCompleted})
     }
 
     goToShop(nodeName, startingDialog){
@@ -262,7 +270,8 @@ export class japanLevelSelector extends Phaser.Scene {
             inventory: this.inventory, 
             locationNode: nodeName, 
             globalAura: this.globalAura,
-            startingDialog: startingDialog})
+            startingDialog: startingDialog,
+        misionCompleted:this.misionCompleted})
     }
 
     openInventory(){
@@ -272,7 +281,8 @@ export class japanLevelSelector extends Phaser.Scene {
             skin: this.skin, 
             levelsCompleted: this.levelsCompleted,
             inventory: this.inventory, 
-            globalAura: this.globalAura})
+            globalAura: this.globalAura,
+        misionCompleted:this.misionCompleted})
 
     }
 

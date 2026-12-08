@@ -4,7 +4,7 @@ import { CreditsScene } from "./scenes/CreditsScene.js";
 import { MainGameScene } from "./scenes/testingScenes/MainGameScene.js";
 import { bootScene } from "./scenes/bootScene.js";
 import { japanLevelSelector } from "./scenes/japanLevelSelector.js";
-import { testSong } from "./scenes/testingScenes/testSong.js";
+import { songScene } from "./scenes/songScene.js";
 import { CharacterSelectorScene } from "./scenes/CharacterSelectorScene.js";
 import { locationScene } from "./scenes/locationScene.js";
 import { dialogScene } from "./scenes/dialogScene.js"
@@ -23,7 +23,7 @@ let config = {
 	scale: {
 		autoCenter: Phaser.Scale.CENTER_BOTH
 	},
-	scene: [bootScene,MainMenuScene,CharacterSelectorScene,MainGameScene,CreditsScene,japanLevelSelector,testSong,locationScene,dialogScene,shopScene,inventoryScene],	// Decimos a Phaser cual es nuestra escena, en este caso la escena es un 
+	scene: [bootScene,MainMenuScene,CharacterSelectorScene,MainGameScene,CreditsScene,japanLevelSelector,songScene,locationScene,dialogScene,shopScene,inventoryScene],	// Decimos a Phaser cual es nuestra escena, en este caso la escena es un 
 												//objeto formado por el método preload y create definidos más abajo en 
 												//este mismo archivo
 	physics: { 

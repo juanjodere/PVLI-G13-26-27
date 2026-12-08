@@ -36,6 +36,7 @@ export default class locationsRegister{
     checkMisionCondition(mision)
     {
         let this_mision = misionCondition[mision];
+        console.log(this_mision);
         let valid = true;
         if(this_mision == null){console.warn("Mision no encontrada: "+ mision);valid = false; return valid}
         
@@ -46,8 +47,9 @@ export default class locationsRegister{
             j = 0;
             while(j<this_mision.LocationLevel[i].length && valid)
             {
-
+                 
                 valid = this.returnIfLevelCompletedOnLocation(this_mision.LocationsToCheck[i],j) == this_mision.LocationLevel[i][j];
+                   console.log(valid + "JODER");
                 j++;
             }
             i++;
