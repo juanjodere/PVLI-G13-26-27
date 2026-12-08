@@ -70,12 +70,7 @@ export class testSong extends Phaser.Scene {
         });
 
         // Creamos al Jugador
-        if(this.professor === "Isma" && this.skin === "Default"){
-            this.player = new player(this, 400, 400, {name: this.professor, skin: this.skin});
-        }
-        else{
-            this.player = new player(this, 400, 376, {name: this.professor, skin:this.skin });
-        }
+        this.player = new player(this, 400, 376, {name: this.professor, skin:this.skin });
         this.player.setScale(0.4);
         
         //Leemos la salud del archivo (Para la barra)
@@ -113,7 +108,7 @@ export class testSong extends Phaser.Scene {
         });
 
         this.input.keyboard.on('keydown-P', () => {
-            this.onSongFinished();
+            this.onFinished();
         });
     }
 
@@ -161,7 +156,7 @@ export class testSong extends Phaser.Scene {
     }
 
     // cuando termina la canción
-    onSongFinished() {
+    onFinished() {
         
         if (!this.danceManager.levelIsCompleted) {
             this.globalAura += this.danceManager.auraToGive;
