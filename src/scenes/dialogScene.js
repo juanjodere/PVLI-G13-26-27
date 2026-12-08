@@ -29,6 +29,7 @@ export class dialogScene extends Phaser.Scene {
         // Estas se necesitan solo para pasar esta información a otra escena.
         this.levelsCompleted = data.levelsCompleted;
         this.mision = data.mision;
+        this.misionCompleted = data.misionCompleted;
         
         this.isOngoingExit = false;
     }
@@ -63,6 +64,7 @@ export class dialogScene extends Phaser.Scene {
             level:this.level,
             startingDialog:this.startingDialog,
             mision:this.mision,
+            misionCompleted:this.misionCompleted
         });
     }
 }

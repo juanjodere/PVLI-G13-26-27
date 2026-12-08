@@ -21,6 +21,7 @@ export class inventoryScene extends Phaser.Scene {
         this.levelsCompleted = data.levelsCompleted;
         this.professor = data.character;
         this.globalAura = data.globalAura;
+        this.misionCompleted = data.misionCompleted;
 
     }
 
@@ -115,7 +116,8 @@ export class inventoryScene extends Phaser.Scene {
             inventory: this.inventory,
             globalAura: this.globalAura,
             locationNode: this.locationNode,
-            levelsCompleted: this.levelsCompleted})
+            levelsCompleted: this.levelsCompleted,
+            misionCompleted : this.misionCompleted})
 
     }
 
