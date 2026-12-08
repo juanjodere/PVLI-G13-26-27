@@ -60,6 +60,13 @@ export class songScene extends Phaser.Scene {
         this.progressBar.setDepth(1);
         this.progressBar.fillRect(this.lifeBarLeftCornerX + this.lifeBarOffset, this.lifeBarLeftCornerY + this.lifeBarOffset,
         this.lifeBarWidth - 2 * this.lifeBarOffset, this.lifeBarHeight - 2 * this.lifeBarOffset);
+        const maxInnerHeight = this.lifeBarHeight - 2 * this.lifeBarOffset;
+        const innerY = this.lifeBarLeftCornerY + this.lifeBarOffset;
+
+        this.lifeBarState = {
+            height: maxInnerHeight,
+            y: innerY
+        };
 
         // pintado del combo
         this.comboText = this.add.text(50, 510, 'Combo x0', {
@@ -115,16 +122,63 @@ export class songScene extends Phaser.Scene {
 
 
     changeLifeBar(newLife) {
+        const clampedLife = Phaser.Math.Clamp(newLife, 0, this.health);
+        const maxInnerHeight = this.lifeBarHeight - 2 * this.lifeBarOffset;
+        const innerX = this.lifeBarLeftCornerX + this.lifeBarOffset;
+        const innerY = this.lifeBarLeftCornerY + this.lifeBarOffset;
+        const innerWidth = this.lifeBarWidth - 2 * this.lifeBarOffset;
 
-        let oneLifePortion = (this.lifeBarHeight - 2 * this.lifeBarOffset) / this.health;
+        const oneLifePortion = maxInnerHeight / this.health;
+        const targetHeight = oneLifePortion * clampedLife;
+        const targetY = innerY + (maxInnerHeight - targetHeight);
 
-        let updatedHeight = (oneLifePortion * newLife)
+        if (!this.lifeBarState) {
+            this.lifeBarState = { height: maxInnerHeight, y: innerY };
+        }
 
-        let updatedYCorner = this.lifeBarLeftCornerY + this.lifeBarOffset + ((this.lifeBarHeight - 2 * this.lifeBarOffset) - updatedHeight);
+        // si hay tween, se cancela para q nno haya conflictos
+        if (this.lifeBarTween) {
+            this.lifeBarTween.stop();
+        }
 
-        this.progressBar.clear();
-        this.progressBar.fillStyle(0x12fcdd, 1);
-        this.progressBar.fillRect(this.lifeBarLeftCornerX + this.lifeBarOffset, updatedYCorner, this.lifeBarWidth - 2 * this.lifeBarOffset, updatedHeight)
+        // colores distintos en base a la vida
+        const highColor = Phaser.Display.Color.ValueToColor(0x12fcdd);
+        const midColor = Phaser.Display.Color.ValueToColor(0xffd000);
+        const lowColor = Phaser.Display.Color.ValueToColor(0xff3b30);
+
+        this.lifeBarTween = this.tweens.add({
+            targets: this.lifeBarState,
+            height: targetHeight,
+            y: targetY,
+            duration: 180,
+            ease: 'Power2',
+            onUpdate: () => {
+                const currentHeight = Math.max(0, this.lifeBarState.height);
+                const lifeRatio = maxInnerHeight > 0 ? currentHeight / maxInnerHeight : 0;
+
+                let newColor; // color interpolado entre rojo, amarillo y turquesa según la vida
+                if (lifeRatio > 0.5) {
+                    // de amarillo a turquesa 
+                    const t = (lifeRatio - 0.5) * 2;
+                    newColor = Phaser.Display.Color.Interpolate.ColorWithColor(midColor, highColor, 100, t * 100);
+                } else {
+                    // de rojo a amarillo
+                    const t = lifeRatio * 2;
+                    newColor = Phaser.Display.Color.Interpolate.ColorWithColor(lowColor, midColor, 100, t * 100);
+                }
+
+                const hexColor = Phaser.Display.Color.GetColor(newColor.r, newColor.g, newColor.b);
+
+                this.progressBar.clear();
+                this.progressBar.fillStyle(hexColor, 1);
+                this.progressBar.fillRect(
+                    innerX,
+                    this.lifeBarState.y,
+                    innerWidth,
+                    currentHeight
+                );
+            }
+        });
     }
 
     // para actualizar el pintado del combo
