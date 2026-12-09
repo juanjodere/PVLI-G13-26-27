@@ -14,7 +14,7 @@ export default class arrow extends Phaser.Physics.Arcade.Sprite
         scene.physics.add.existing(this);
         
         //DEBUG
-         this.body.showBody = true;
+         this.body.showBody = false;
         //añadri a la escena
         scene.add.existing(this);
         scene.sys.updateList.add(this);

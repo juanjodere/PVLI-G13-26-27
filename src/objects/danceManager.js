@@ -63,7 +63,7 @@ export default class danceManager extends Phaser.Physics.Arcade.Sprite {
         //Ponemos el tamaño del collider, no nos importa la altura
 
         this.body.setSize(this.level.judgeLineSize,this.level.judgeLineSize);
-        this.body.showBody = true;
+        this.body.showBody = false;
 
         this.CreateCollisionDetector();
     }
