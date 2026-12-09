@@ -47,6 +47,7 @@ export class bootScene extends Phaser.Scene {
         this.load.image('locationBackgrCrossing', './assets/ScenesBackgrounds/ShibuyaCrossing/shibuyaCrossingMenu.jpg');
         this.load.image('battleBackgrAlley', './assets/ScenesBackgrounds/Alley/alleyInside.jpg');
         this.load.image('locationBackgrAlley', './assets/ScenesBackgrounds/Alley/alleyMenu.jpg');
+        this.load.image('AuraBG', './assets/ScenesBackgrounds/AuraBG.jpg');
         }
         // canciones
         {
@@ -99,6 +100,8 @@ export class bootScene extends Phaser.Scene {
         this.load.image('PabloNPC', './assets/ObjectAssets/npcs/npc-sevensixseven-worker.png');
         this.load.image('IsmaNPC', './assets/ObjectAssets/player/isma-default-idle.png');
         this.load.image('ToniNPC', './assets/ObjectAssets/player/toni-default-idle.png');
+          this.load.image('Kojima', './assets/ObjectAssets/npcs/kojima.png');
+        
         }
         // objetos de misión
         {

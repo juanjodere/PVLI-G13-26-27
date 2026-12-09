@@ -69,7 +69,17 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
                 if (this.node.choice) {
                       index = this.node.action(this.choosenOption,this.scene.inventory,this.scene.misionCompleted);
                 }
-            
+                
+                //Comprobación para ver que no se haya llamado al final del juego (es un 67 porque le da aura)
+                if(index == 67)
+                {
+                    this.scene.scene.start('endScene',{
+                        levelsCompleted:this.scene.levelsCompleted,
+                        inventory:this.scene.inventory,
+                        globalAura:this.scene.globalAura
+                    })
+                    return;
+                }
 
                 //Vemos cual es el siguiente nodo según el indice y comprobames que no sea nulo, si es nulo volvemos
                 if(this.node.nextNode[index] == null)

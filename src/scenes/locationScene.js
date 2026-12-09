@@ -83,6 +83,7 @@ export class locationScene extends Phaser.Scene {
         {
             this.auxname = this.node.name;
         }
+        console.log(this.auxname);
         this.TextButton =new mapNode(this,250,350,this.auxname,()=>{this.loadTextScene()}) //this.add.image(200, 200, 'BackButton').setOrigin(0, 0).setInteractive();
         this.misionIndicator = new misionIndicator(this,400,200,'alert','',()=>{return this.levelsCompleted.checkMisionCondition(this.mision) && !this.misionCompleted[auxmision.index] })
     
@@ -93,11 +94,13 @@ export class locationScene extends Phaser.Scene {
         //this.TextButton.nodeDown = BattleButton[0];
         this.TextButton.nodeLeft = this.BackButton;
 
+        if(this.level != null){
          //Vamos a leer el nivel que metamos (da igual cual sea ya que todos comparten zona)
         let auxLevel = levels[this.level];
         //Vemos cuantos niveles tiene la zona especificada
+        
         this.nLevels = this.levelsCompleted.returnNumberOfLevels(auxLevel.levelZone);
-
+       
         //Creamos un nombre auxiliar, (este será igual al que hemos metido pero sin el ultimo número)
         let i = 0;
         //Vamos leyendo el nombre del nivel de entrada hasta tener nuestro auxiliar
@@ -136,7 +139,12 @@ export class locationScene extends Phaser.Scene {
                 BattleButton[i].nodeDown = BattleButton[i + 1];
             }
         }
-      
+       }
+        else
+        {
+            this.nLevels = 0;
+        }
+
     }
     goToLevel(level) {
         // se pausa la música del mapa si está sonando

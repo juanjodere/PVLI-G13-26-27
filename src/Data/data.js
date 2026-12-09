@@ -8,6 +8,22 @@ export const dialogs = {
         nextNode: [null],
         action: () => { }
     },
+
+    'continue?':{
+        choice: true,
+        name:"Kojima",
+        text: ["Ya has reunido el suficiente aura para ir con kojima","Pero,¿será suficiente para impresionarle?","Si decides continuar y encontrarte con kojima no podrás volver",
+            "¿Deseas continuar?","[A:SI      B:NO]"
+        ],
+        nextNode: [null],
+        action: (option) => {
+            if(option){
+                return 67;
+            }
+            else
+            return 0;
+         }
+    },
     //Dialogos shibuya //DONE
     shibuyaDial01: {
         choice: false,
