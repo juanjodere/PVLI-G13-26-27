@@ -50,6 +50,7 @@ export class songScene extends Phaser.Scene {
         this.lifeBarOffset = 10;
 
         // Creamos la barra de vida
+        {
         this.progressBar = this.add.graphics();
         const progressBox = this.add.graphics();
         progressBox.fillStyle(0x5c5c5c, 0.9);
@@ -60,6 +61,14 @@ export class songScene extends Phaser.Scene {
         this.progressBar.setDepth(1);
         this.progressBar.fillRect(this.lifeBarLeftCornerX + this.lifeBarOffset, this.lifeBarLeftCornerY + this.lifeBarOffset,
         this.lifeBarWidth - 2 * this.lifeBarOffset, this.lifeBarHeight - 2 * this.lifeBarOffset);
+        }
+        const maxInnerHeight = this.lifeBarHeight - 2 * this.lifeBarOffset;
+        const innerY = this.lifeBarLeftCornerY + this.lifeBarOffset;
+
+        this.lifeBarState = {
+            height: maxInnerHeight,
+            y: innerY
+        };
 
         // pintado del combo
         this.comboText = this.add.text(50, 510, 'Combo x0', {
@@ -71,12 +80,7 @@ export class songScene extends Phaser.Scene {
         });
 
         // Creamos al Jugador
-        if(this.professor === "Isma" && this.skin === "Default"){
-            this.player = new player(this, 400, 400, {name: this.professor, skin: this.skin});
-        }
-        else{
-            this.player = new player(this, 400, 376, {name: this.professor, skin:this.skin });
-        }
+        this.player = new player(this, 400, 376, {name: this.professor, skin:this.skin });
         this.player.setScale(0.4);
         
         //Leemos la salud del archivo (Para la barra)
@@ -97,7 +101,7 @@ export class songScene extends Phaser.Scene {
         
             // listener para que se complete el nivel cuando la canción termine
             this.song.once('complete', () => {
-            this.onSongFinished();
+            this.onFinished();
             });
         }
 
@@ -114,22 +118,69 @@ export class songScene extends Phaser.Scene {
         });
 
         this.input.keyboard.on('keydown-P', () => {
-            this.onSongFinished();
+            this.onFinished();
         });
     }
 
 
     changeLifeBar(newLife) {
+        const clampedLife = Phaser.Math.Clamp(newLife, 0, this.health);
+        const maxInnerHeight = this.lifeBarHeight - 2 * this.lifeBarOffset;
+        const innerX = this.lifeBarLeftCornerX + this.lifeBarOffset;
+        const innerY = this.lifeBarLeftCornerY + this.lifeBarOffset;
+        const innerWidth = this.lifeBarWidth - 2 * this.lifeBarOffset;
 
-        let oneLifePortion = (this.lifeBarHeight - 2 * this.lifeBarOffset) / this.health;
+        const oneLifePortion = maxInnerHeight / this.health;
+        const targetHeight = oneLifePortion * clampedLife;
+        const targetY = innerY + (maxInnerHeight - targetHeight);
 
-        let updatedHeight = (oneLifePortion * newLife)
+        if (!this.lifeBarState) {
+            this.lifeBarState = { height: maxInnerHeight, y: innerY };
+        }
 
-        let updatedYCorner = this.lifeBarLeftCornerY + this.lifeBarOffset + ((this.lifeBarHeight - 2 * this.lifeBarOffset) - updatedHeight);
+        // si hay tween, se cancela para q nno haya conflictos
+        if (this.lifeBarTween) {
+            this.lifeBarTween.stop();
+        }
 
-        this.progressBar.clear();
-        this.progressBar.fillStyle(0x12fcdd, 1);
-        this.progressBar.fillRect(this.lifeBarLeftCornerX + this.lifeBarOffset, updatedYCorner, this.lifeBarWidth - 2 * this.lifeBarOffset, updatedHeight)
+        // colores distintos en base a la vida
+        const highColor = Phaser.Display.Color.ValueToColor(0x12fcdd);
+        const midColor = Phaser.Display.Color.ValueToColor(0xffd000);
+        const lowColor = Phaser.Display.Color.ValueToColor(0xff3b30);
+
+        this.lifeBarTween = this.tweens.add({
+            targets: this.lifeBarState,
+            height: targetHeight,
+            y: targetY,
+            duration: 180,
+            ease: 'Power2',
+            onUpdate: () => {
+                const currentHeight = Math.max(0, this.lifeBarState.height);
+                const lifeRatio = maxInnerHeight > 0 ? currentHeight / maxInnerHeight : 0;
+
+                let newColor; // color interpolado entre rojo, amarillo y turquesa según la vida
+                if (lifeRatio > 0.5) {
+                    // de amarillo a turquesa 
+                    const t = (lifeRatio - 0.5) * 2;
+                    newColor = Phaser.Display.Color.Interpolate.ColorWithColor(midColor, highColor, 100, t * 100);
+                } else {
+                    // de rojo a amarillo
+                    const t = lifeRatio * 2;
+                    newColor = Phaser.Display.Color.Interpolate.ColorWithColor(lowColor, midColor, 100, t * 100);
+                }
+
+                const hexColor = Phaser.Display.Color.GetColor(newColor.r, newColor.g, newColor.b);
+
+                this.progressBar.clear();
+                this.progressBar.fillStyle(hexColor, 1);
+                this.progressBar.fillRect(
+                    innerX,
+                    this.lifeBarState.y,
+                    innerWidth,
+                    currentHeight
+                );
+            }
+        });
     }
 
     // para actualizar el pintado del combo
@@ -152,6 +203,66 @@ export class songScene extends Phaser.Scene {
         }
     }
 
+    // efecto en la línea de juicio al pulsar
+    pressJudgementLine(judgeSprite, baseScale = 0.6) {
+        if (!judgeSprite) return;
+
+        if (judgeSprite.pressTween) {
+            judgeSprite.pressTween.stop();
+        }
+
+        judgeSprite.pressTween = this.tweens.add({
+            targets: judgeSprite,
+            scale: baseScale * 0.85,
+            alpha: 0.65,
+            duration: 65,
+            ease: 'Quad.easeOut',
+            yoyo: true
+        });
+    }
+
+    // feedback de hit/miss
+    showFeedback(judgeSprite, isHit) {
+        if (!judgeSprite) return;
+
+        const label = isHit ? 'Great' : 'Wrong';
+        const color = isHit ? '#2eeaff' : '#f93737';
+
+        // el anterior se quita
+        if (judgeSprite.feedbackText) {
+            judgeSprite.feedbackText.destroy();
+        }
+
+        // se calcula la posición del texto
+        const offsetY = (judgeSprite.displayHeight ? judgeSprite.displayHeight / 2 : 25) + 16;
+        // se crea el texto
+        const textObj = this.add.text(judgeSprite.x, judgeSprite.y + offsetY, label, {
+            fontFamily: 'Comic Sans MS',
+            fontSize: '22px',
+            fontStyle: 'bold',
+            color: color,
+            stroke: '#000000',
+            strokeThickness: 4
+        }).setOrigin(0.5).setDepth(10);
+
+        judgeSprite.feedbackText = textObj;
+
+        this.tweens.add({
+            targets: textObj,
+            y: textObj.y + 10,
+            alpha: { from: 1, to: 0 },
+            scale: { from: 1.15, to: 0.95 },
+            duration: 550,
+            ease: 'Cubic.easeOut',
+            onComplete: () => {
+                textObj.destroy();
+                if (judgeSprite.feedbackText === textObj) {
+                    judgeSprite.feedbackText = null;
+                }
+            }
+        });
+    }
+
     // si se llega a la última flecha de la canción, se reproducen aplausos
     onLastArrowReached() {
         this.applause = this.sound.add('applauseSound', { volume: 1.1, loop:true });
@@ -162,7 +273,7 @@ export class songScene extends Phaser.Scene {
     }
 
     // cuando termina la canción
-    onSongFinished() {
+    onFinished() {
         
         if (!this.danceManager.levelIsCompleted) {
             this.globalAura += this.danceManager.auraToGive;

@@ -24,7 +24,7 @@ export class endScene extends Phaser.Scene{
          this.Background = this.add.image(0, 0, this.locationBackground).setOrigin(0, 0);
          
          this.mapNode = new mapNode(this,400,500,'startButton',()=>{
-           // this.scene.stop('JapanLevelSelector');
+           this.scene.stop('japanLevelSelector');
             this.scene.start('MainMenuScene');
          });
          this.selectedNode = this.mapNode;

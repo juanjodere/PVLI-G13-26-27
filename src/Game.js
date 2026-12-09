@@ -31,7 +31,7 @@ let config = {
 		default: 'arcade', 
 		arcade: { 
 			gravity: { y: 200 }, 
-			debug: true
+			debug: false
 		} 
 	}
 };

@@ -44,6 +44,7 @@ export class japanLevelSelector extends Phaser.Scene {
             if (this.globalAura <= 100) auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT + MIN_AURA_BAR_LENGHT * this.globalAura, AURA_BAR_HEIGHT - 2 * 8);
 
         })
+         this.allStars = this.add.group();
         this.Background = this.add.image(0, 0, 'levelSelectorBG').setOrigin(0, 0);
 
         // creamos la musica de fondo

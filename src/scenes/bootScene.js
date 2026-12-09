@@ -123,6 +123,7 @@ export class bootScene extends Phaser.Scene {
             {
             this.load.image('IsmaDefaultIcon','./assets/ObjectAssets/player/isma-default-icon.png');
             this.load.image('ToniDefaultIcon','./assets/ObjectAssets/player/toni-default-icon.png');
+            this.load.image('PabloDefaultIcon','./assets/ObjectAssets/player/pablo-default-icon.png');
             }
             //maid
             //neko
@@ -135,6 +136,7 @@ export class bootScene extends Phaser.Scene {
             {
             this.load.image('IsmaDefaultIdle', './assets/ObjectAssets/player/isma-default-idle.png');
             this.load.image('ToniDefaultIdle', './assets/ObjectAssets/player/toni-default-idle.png');
+            this.load.image('PabloDefaultIdle', './assets/ObjectAssets/player/pablo-default-idle.png');
             }
             //maid
             //neko
@@ -184,6 +186,24 @@ export class bootScene extends Phaser.Scene {
                 this.load.image('ToniDefaultDKFail', './assets/ObjectAssets/player/toni-default-dk-fail.png');
                 }
                 //pablo
+                {
+                this.load.image('PabloDefaultWJ', './assets/ObjectAssets/player/pablo-default-wj.png');
+                this.load.image('PabloDefaultWJFail', './assets/ObjectAssets/player/pablo-default-wj-fail.png');
+                this.load.image('PabloDefaultWK', './assets/ObjectAssets/player/pablo-default-wk.png');
+                this.load.image('PabloDefaultWKFail', './assets/ObjectAssets/player/pablo-default-wk-fail.png');
+                this.load.image('PabloDefaultSJ', './assets/ObjectAssets/player/pablo-default-sj.png');
+                this.load.image('PabloDefaultSJFail', './assets/ObjectAssets/player/pablo-default-sj-fail.png');
+                this.load.image('PabloDefaultSK', './assets/ObjectAssets/player/pablo-default-sk.png');
+                this.load.image('PabloDefaultSKFail', './assets/ObjectAssets/player/pablo-default-sk-fail.png');
+                this.load.image('PabloDefaultAJ', './assets/ObjectAssets/player/pablo-default-aj.png');
+                this.load.image('PabloDefaultAJFail', './assets/ObjectAssets/player/pablo-default-aj-fail.png');
+                this.load.image('PabloDefaultAK', './assets/ObjectAssets/player/pablo-default-ak.png');
+                this.load.image('PabloDefaultAKFail', './assets/ObjectAssets/player/pablo-default-ak-fail.png');
+                this.load.image('PabloDefaultDJ', './assets/ObjectAssets/player/pablo-default-dj.png');
+                this.load.image('PabloDefaultDJFail', './assets/ObjectAssets/player/pablo-default-dj-fail.png');
+                this.load.image('PabloDefaultDK', './assets/ObjectAssets/player/pablo-default-dk.png');
+                this.load.image('PabloDefaultDKFail', './assets/ObjectAssets/player/pablo-default-dk-fail.png');
+                }
             }
             //maid
             {
