@@ -50,6 +50,7 @@ export class songScene extends Phaser.Scene {
         this.lifeBarOffset = 10;
 
         // Creamos la barra de vida
+        {
         this.progressBar = this.add.graphics();
         const progressBox = this.add.graphics();
         progressBox.fillStyle(0x5c5c5c, 0.9);
@@ -60,6 +61,7 @@ export class songScene extends Phaser.Scene {
         this.progressBar.setDepth(1);
         this.progressBar.fillRect(this.lifeBarLeftCornerX + this.lifeBarOffset, this.lifeBarLeftCornerY + this.lifeBarOffset,
         this.lifeBarWidth - 2 * this.lifeBarOffset, this.lifeBarHeight - 2 * this.lifeBarOffset);
+        }
         const maxInnerHeight = this.lifeBarHeight - 2 * this.lifeBarOffset;
         const innerY = this.lifeBarLeftCornerY + this.lifeBarOffset;
 
@@ -99,7 +101,7 @@ export class songScene extends Phaser.Scene {
         
             // listener para que se complete el nivel cuando la canción termine
             this.song.once('complete', () => {
-            this.onSongFinished();
+            this.onFinished();
             });
         }
 
@@ -199,6 +201,66 @@ export class songScene extends Phaser.Scene {
                 this.comboText.setText('');
             }
         }
+    }
+
+    // efecto en la línea de juicio al pulsar
+    pressJudgementLine(judgeSprite, baseScale = 0.6) {
+        if (!judgeSprite) return;
+
+        if (judgeSprite.pressTween) {
+            judgeSprite.pressTween.stop();
+        }
+
+        judgeSprite.pressTween = this.tweens.add({
+            targets: judgeSprite,
+            scale: baseScale * 0.85,
+            alpha: 0.65,
+            duration: 65,
+            ease: 'Quad.easeOut',
+            yoyo: true
+        });
+    }
+
+    // feedback de hit/miss
+    showFeedback(judgeSprite, isHit) {
+        if (!judgeSprite) return;
+
+        const label = isHit ? 'Great' : 'Wrong';
+        const color = isHit ? '#2eeaff' : '#f93737';
+
+        // el anterior se quita
+        if (judgeSprite.feedbackText) {
+            judgeSprite.feedbackText.destroy();
+        }
+
+        // se calcula la posición del texto
+        const offsetY = (judgeSprite.displayHeight ? judgeSprite.displayHeight / 2 : 25) + 16;
+        // se crea el texto
+        const textObj = this.add.text(judgeSprite.x, judgeSprite.y + offsetY, label, {
+            fontFamily: 'Comic Sans MS',
+            fontSize: '22px',
+            fontStyle: 'bold',
+            color: color,
+            stroke: '#000000',
+            strokeThickness: 4
+        }).setOrigin(0.5).setDepth(10);
+
+        judgeSprite.feedbackText = textObj;
+
+        this.tweens.add({
+            targets: textObj,
+            y: textObj.y + 10,
+            alpha: { from: 1, to: 0 },
+            scale: { from: 1.15, to: 0.95 },
+            duration: 550,
+            ease: 'Cubic.easeOut',
+            onComplete: () => {
+                textObj.destroy();
+                if (judgeSprite.feedbackText === textObj) {
+                    judgeSprite.feedbackText = null;
+                }
+            }
+        });
     }
 
     // si se llega a la última flecha de la canción, se reproducen aplausos

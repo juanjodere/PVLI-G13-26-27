@@ -92,6 +92,8 @@ export default class danceManager extends Phaser.Physics.Arcade.Sprite {
         if (!this.WKey.isDown && !this.AKey.isDown && !this.SKey.isDown && !this.DKey.isDown) {
             return;
         }
+        // efecto al pulsar
+        this.scene.pressJudgementLine(this, 0.6);
         // mapeo de las flechas a las teclas (WASD)
         const arrowDirMap = { 'u': 'W', 'l': 'A', 'd': 'S', 'r': 'D' };
         let dirLetter = arrowDirMap[hitObject.arrowType];
@@ -133,6 +135,8 @@ export default class danceManager extends Phaser.Physics.Arcade.Sprite {
     }
 
     onMistake(hitObject) {
+        // feedback de fallo
+        this.scene.showFeedback(this, false);
 
         hitObject.setActive(false);
         hitObject.setVisible(false);
@@ -157,6 +161,9 @@ export default class danceManager extends Phaser.Physics.Arcade.Sprite {
         };
     }
     onHit(hitObject) {
+        // feedback de acierto
+        this.scene.showFeedback(this, true);
+
         hitObject.setActive(false);
         hitObject.setVisible(false);
         hitObject.y = 999;
