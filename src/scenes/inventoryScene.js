@@ -1,5 +1,6 @@
 // Clase creada por Juan José de Reyna Godoy.
 
+import player from "../objects/player.js";
 import Item from "../objects/item.js"
 import Inventory from "../objects/inventory.js";
 
@@ -32,78 +33,106 @@ export class inventoryScene extends Phaser.Scene {
         let text_name;
         let item;
 
-        for(let i = 0; i < 2; ++i){
+        // Se renderizan los Slots y se renderizan items o interrogaciones.
+        {
 
-            this.add.image(i * 125, 5, 'inventorySlotClear').setScale(2).setOrigin(0,0);
-            if(this.inventory.haveObject(item = new Item('IsmaDefaultIcon', 'skin'))){text_name = item.sprite}
-            else text_name = 'interrogacion'
-            this.add.image(i * 125 + 48, 5 + 47, text_name).setScale(4).setOrigin(0,0);
+            // Skins
+            {
+                this.add.image(125 + 250, 7 + 5, 'inventorySlotClear').setScale(2).setOrigin(0,0);
+                if(this.inventory.haveObject(new Item('IsmaDefaultIcon', 'skin'))) {text_name = item.sprite}
+                else text_name = 'interrogacion'
+                this.add.image(125 + 250 + 48, 5 + 52, text_name).setScale(4).setOrigin(0,0);
 
-            this.add.image(i * 125, 5 + 125, 'inventorySlotClear').setScale(2).setOrigin(0,0);
-            if(this.inventory.haveObject(item = new Item('IsmaDefaultIcon', 'skin'))) {text_name = item.sprite}
-            else text_name = 'interrogacion'
-            this.add.image(i * 125 + 48, 5 + 125 + 47, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(125 + 250, 7 + 5 + 125, 'inventorySlotClear').setScale(2).setOrigin(0,0);
+                if(this.inventory.haveObject(new Item('IsmaDefaultIcon', 'skin'))) {text_name = item.sprite}
+                else text_name = 'interrogacion'
+                this.add.image(125 + 250 + 48, 5 + 125 + 52, text_name).setScale(4).setOrigin(0,0);
 
-            this.add.image(i * 125, 5 + 250, 'inventorySlotClear').setScale(2).setOrigin(0,0);
-            if(this.inventory.haveObject(item = new Item('IsmaDefaultIcon', 'skin'))) {text_name = item.sprite}
-            else text_name = 'interrogacion'
-            this.add.image(i * 125 + 48, 5 + 250 + 47, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(125 + 250, 7 + 5 + 250, 'inventorySlotClear').setScale(2).setOrigin(0,0);
+                if(this.inventory.haveObject(new Item('IsmaDefaultIcon', 'skin'))) {text_name = item.sprite}
+                else text_name = 'interrogacion'
+                this.add.image(125 + 250 + 48, 5 + 250 + 52, text_name).setScale(4).setOrigin(0,0);
 
-        }
-        
-        for(let i = 0; i < 2; ++i){
+                this.add.image(125 + 250, 7 + 5 + 375, 'inventorySlotClear').setScale(2).setOrigin(0,0);
+                if(this.inventory.haveObject(new Item('IsmaDefaultIcon', 'skin'))) {text_name = item.sprite}
+                else text_name = 'interrogacion'
+                this.add.image(125 + 250 + 48, 5 + 375 + 52, text_name).setScale(4).setOrigin(0,0);
+            }
+            
+            // Mission
+            {
+                this.add.image(500, 5 + 16, 'inventorySlotMid').setScale(2).setOrigin(0,0);
+                if(this.inventory.haveObject(new Item('useCoffee', 'mission'))) {text_name = item.sprite}
+                else text_name = 'interrogacion'
+                this.add.image(500 + 48, 5 + 52, text_name).setScale(4).setOrigin(0,0);
 
-            this.add.image(i * 125 + 250, 7 + 5, 'inventorySlotMid').setScale(2).setOrigin(0,0);
-            if(this.inventory.haveObject(item = new Item('IsmaDefaultIcon', 'mission'))) {text_name = item.sprite}
-            else text_name = 'interrogacion'
-            this.add.image(i * 125 + 250 + 48, 5 + 47, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(500, 16 + 5 + 125, 'inventorySlotMid').setScale(2).setOrigin(0,0);
+                if(this.inventory.haveObject(new Item('useCase', 'mission'))) {text_name = item.sprite}
+                else text_name = 'interrogacion'
+                this.add.image(500 + 48, 5 + 125 + 52, text_name).setScale(4).setOrigin(0,0);
 
-            this.add.image(i * 125 + 250, 7 + 5 + 125, 'inventorySlotMid').setScale(2).setOrigin(0,0);
-            if(this.inventory.haveObject(item = new Item('IsmaDefaultIcon', 'mission'))) {text_name = item.sprite}
-            else text_name = 'interrogacion'
-            this.add.image(i * 125 + 250 + 48, 5 + 125 + 47, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(500, 5 + 16 + 250, 'inventorySlotMid').setScale(2).setOrigin(0,0);
+                if(this.inventory.haveObject(new Item('useTacaTaca', 'mission'))) {text_name = item.sprite}
+                else text_name = 'interrogacion'
+                this.add.image(500 + 48, 5 + 250 + 52, text_name).setScale(4).setOrigin(0,0);
 
-            this.add.image(i * 125 + 250, 7 + 5 + 250, 'inventorySlotMid').setScale(2).setOrigin(0,0);
-            if(this.inventory.haveObject(item = new Item('IsmaDefaultIcon', 'mission'))) {text_name = item.sprite}
-            else text_name = 'interrogacion'
-            this.add.image(i * 125 + 250 + 48, 5 + 250 + 47, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(500, 5 + 16 + 375, 'inventorySlotMid').setScale(2).setOrigin(0,0);
+                if(this.inventory.haveObject(new Item('useWallet', 'mission'))) {text_name = item.sprite}
+                else text_name = 'interrogacion'
+                this.add.image(500 + 48, 5 + 375 + 52, text_name).setScale(4).setOrigin(0,0);
+            }
 
-            this.add.image(i * 125 + 250, 7 + 5 + 375, 'inventorySlotMid').setScale(2).setOrigin(0,0);
-            if(this.inventory.haveObject(item = new Item('IsmaDefaultIcon', 'mission'))) {text_name = item.sprite}
-            else text_name = 'interrogacion'
-            this.add.image(i * 125 + 250 + 48, 5 + 375 + 47, text_name).setScale(4).setOrigin(0,0);
+            // Collectables
+            {
+                this.add.image(125 + 500, 5 + 25, 'inventorySlotDark').setScale(2).setOrigin(0,0);
+                if(this.inventory.haveObject(new Item('collectSushi', 'collectable'))) {text_name = item.sprite}
+                else text_name = 'interrogacion'
+                this.add.image(125 + 500 + 48, 5 + 52, text_name).setScale(4).setOrigin(0,0);
 
-        }
+                this.add.image(125 + 500, 25 + 5 + 125, 'inventorySlotDark').setScale(2).setOrigin(0,0);
+                if(this.inventory.haveObject(new Item('collectKFC', 'collectable'))) {text_name = item.sprite}
+                else text_name = 'interrogacion'
+                this.add.image(125 + 500 + 48, 5 + 125 + 52, text_name).setScale(4).setOrigin(0,0);
 
-        for(let i = 0; i < 2; ++i){
+                this.add.image(125 + 500, 5 + 25 + 250, 'inventorySlotDark').setScale(2).setOrigin(0,0);
+                if(this.inventory.haveObject(new Item('collectTrakatra', 'collectable'))) {text_name = item.sprite}
+                else text_name = 'interrogacion'
+                this.add.image(125 + 500 + 48, 5 + 250 + 52, text_name).setScale(4).setOrigin(0,0);
 
-            this.add.image(i * 125 + 500, 5 + 17, 'inventorySlotDark').setScale(2).setOrigin(0,0);
-            if(this.inventory.haveObject(item = new Item('IsmaDefaultIcon', 'collectable'))) {text_name = item.sprite}
-            else text_name = 'interrogacion'
-            this.add.image(i * 125 + 500 + 48, 5 + 47, text_name).setScale(4).setOrigin(0,0);
-
-            this.add.image(i * 125 + 500, 17 + 5 + 125, 'inventorySlotDark').setScale(2).setOrigin(0,0);
-            if(this.inventory.haveObject(item = new Item('IsmaDefaultIcon', 'collectable'))) {text_name = item.sprite}
-            else text_name = 'interrogacion'
-            this.add.image(i * 125 + 500 + 48, 5 + 125 + 47, text_name).setScale(4).setOrigin(0,0);
-
-            this.add.image(i * 125 + 500, 5 + 17 + 250, 'inventorySlotDark').setScale(2).setOrigin(0,0);
-            if(this.inventory.haveObject(item = new Item('IsmaDefaultIcon', 'collectable'))) {text_name = item.sprite}
-            else text_name = 'interrogacion'
-            this.add.image(i * 125 + 500 + 48, 5 + 250 + 47, text_name).setScale(4).setOrigin(0,0);
-
-            this.add.image(i * 125 + 500, 5 + 17 + 375, 'inventorySlotDark').setScale(2).setOrigin(0,0);
-            if(this.inventory.haveObject(item = new Item('IsmaDefaultIcon', 'collectable'))) {text_name = item.sprite}
-            else text_name = 'interrogacion'
-            this.add.image(i * 125 + 500 + 48, 5 + 375 + 47, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(125 + 500, 5 + 25 + 375, 'inventorySlotDark').setScale(2).setOrigin(0,0);
+                if(this.inventory.haveObject(new Item('collectJob', 'collectable'))) {text_name = item.sprite}
+                else text_name = 'interrogacion'
+                this.add.image(125 + 500 + 48, 5 + 375 + 52, text_name).setScale(4).setOrigin(0,0);
+            }
             
         }
 
-        const exitButton = this.add.image(117, 427, 'exitButton').setOrigin(0,0).setInteractive();
+        // Se crea el botón de salir con su funcionalidad.
+        {
+
+        const exitButton = this.add.image(5, 25, 'exitButton').setOrigin(0,0).setInteractive();
 
         exitButton.on('pointerdown',()=>{this.backToMap()});
         exitButton.on('pointerover',()=>{exitButton.setScale(1.1)});
         exitButton.on('pointerout',()=>{exitButton.setScale(1)});
+
+        }
+
+        // Renderiza al profe
+        {
+
+            if (this.professor != "Pablo"){
+                
+                this.player = new player(this, this.game.config.width / 4, this.game.config.height / 2 - 50, {name: this.professor, skin:this.skin }).setOrigin(0.5, 0.5).setScale(0.6);
+    
+            }    
+            else{
+                
+                this.player = new player(this, this.game.config.width / 4, this.game.config.height / 2 - 8, {name: this.professor, skin:this.skin }).setOrigin(0.5, 0.5).setScale(0.51);
+        
+            }
+
+        }
 
     }
 
