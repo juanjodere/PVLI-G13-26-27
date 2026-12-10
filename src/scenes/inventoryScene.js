@@ -86,7 +86,7 @@ export class inventoryScene extends Phaser.Scene {
             // Collectables
             {
                 this.add.image(125 + 500, 5 + 25, 'inventorySlotDark').setScale(2).setOrigin(0,0);
-                if(this.inventory.haveObject(objects["jobAplication"])) {text_name = objects["jobApplication"].sprite}
+                if(this.inventory.haveObject(objects["jobAplication"])) {text_name = objects["jobAplication"].sprite}
                 else text_name = 'interrogacion'
                 this.add.image(125 + 500 + 80, 5 + 85, text_name).setOrigin(0.5,0.5).setDepth(0.5).setScale(0.15);
 
