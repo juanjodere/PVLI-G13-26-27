@@ -27,9 +27,6 @@ export class japanLevelSelector extends Phaser.Scene {
 
     create() {
 
-        // Creamos el fondo
-        this.inventory.addObject(objects["wallet"]);
-
         // Hacemos un evento en on wake ( ya que vamos a dormir la escena) que haga lo mismo que el init
         this.events.on('wake', (sys, data) => {
 
