@@ -214,8 +214,20 @@ body{
         align-items: center;
         justify-content: center;
         gap: 5px;
-        width: 500px;
-        margin-bottom: 10px;
+        width: 70%;
+        margin-bottom: 20px;
+
+        .controls-group{
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: center;
+          gap: 15px;
+
+          .control{
+            width: 300px;
+          }
+        }
       }
     }
 
@@ -246,6 +258,9 @@ body{
   }
 }
 
+.info-note{
+  width: 70%;
+}
 .control{
   display: flex;
   flex-direction: row;
