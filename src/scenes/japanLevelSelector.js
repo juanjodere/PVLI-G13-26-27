@@ -1,5 +1,6 @@
 import mapNode from "../objects/mapNode.js";
 import mapCursor from "../objects/mapCursor.js";
+import {objects} from "../Data/data.js";
 import locationsRegister from "../objects/levelsRegister.js";
 import { misionCondition } from "../Data/data.js";
 
@@ -26,6 +27,7 @@ export class japanLevelSelector extends Phaser.Scene {
 
     create() {
         // Creamos el fondo
+        this.inventory.addObject(objects["wallet"]);
         //Hacemmos un evento en on wake ( ya que vamso a dormir la escena) que haga lo mismo que el init
         this.events.on('wake', (sys, data) => {
 
@@ -39,6 +41,7 @@ export class japanLevelSelector extends Phaser.Scene {
 
             // Estas se necesitan solo para pasar esta información a otra escena.
             this.levelsCompleted = data.levelsCompleted;
+             console.log(this.inventory);
 
             //updateAuraBar();
             if (this.globalAura <= 100) auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT + MIN_AURA_BAR_LENGHT * this.globalAura, AURA_BAR_HEIGHT - 2 * 8);

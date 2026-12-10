@@ -80,7 +80,7 @@ export default class Inventory{
         }
         else if (obj.type == "mission"){
 
-            this.missionObjects.removeThingFromList(missObj);
+            this.missionObjects.removeThingFromList(obj);
         
         }
         else if (obj.type == "collectable"){
@@ -150,16 +150,19 @@ class subInventory{
 
     removeThingFromList(thing){ // Elimina el objeto de la lista, si está.
 
-        if (isThingOnList(thing)){
+        if ( this.isThingOnList(thing)){
             
-            for (i = this.list.findIndex(thing); i < this.list.length - 1; --i){
+            
+                let i = 0;
+                while(i<this.list.length && this.list[i] != thing)
+                {
+                        i++;
+                }
 
-                let temp = this.list[i];
-                this.list[i] = this.list[i + 1];
-                this.list[i + 1] = temp;
+                this.list.splice(i,1);
 
-            }
 
+            
             this.list.pop();
             this.length = this.list.length;
 

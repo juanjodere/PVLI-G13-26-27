@@ -1,4 +1,4 @@
-import Inventory from "../objects/inventory.js";
+import item from "../objects/item.js";
 
 export const dialogs = {
     error:{
@@ -49,9 +49,11 @@ export const dialogs = {
             //Quitar Cartera
             //Añadir Job Aplication
             misionCondition[0] = true;
-            if(inventory.haveObject()){
-                inventory.removeObject(obj);
-                 inventory.addObject(obj);
+            let jobAplication =  new item('collectJob','collectable',67);
+
+            if(inventory.haveObject(objects["wallet"])){
+                inventory.removeObject(objects["wallet"]);
+                inventory.addObject(jobAplication);
                 misionCondition[0] = true;
                 return 0;
             }
@@ -600,4 +602,8 @@ export const levels = {
         bgScale: 0.2
     }
 
+}
+export const objects = {
+    wallet:new item('useWallet','mission',67)
+    
 }
