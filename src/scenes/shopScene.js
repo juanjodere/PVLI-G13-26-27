@@ -33,8 +33,6 @@ export class shopScene extends Phaser.Scene {
 
     create(){
 
-        this.inventory.addMoney(9999);
-
         // Background
         this.Background = this.add.image(0, 0, this.locationBackground).setOrigin(0, 0);
 
@@ -71,10 +69,10 @@ export class shopScene extends Phaser.Scene {
 
         // Crea los objetos de skins
         {
-            const DIST_ENTRE_SKINS_X = 100;
-            const DELT_ENTRE_SKINS_X = 100;
+            const DIST_ENTRE_SKINS_X = 150;
+            const DELT_ENTRE_SKINS_X = 150;
             const DIST_ENTRE_SKINS_Y = 0;
-            const DELT_ENTRE_SKIN_Y = 100;
+            const DELT_ENTRE_SKINS_Y = 480;
             const ESCALA_SKINS = 0.5;
 
             for(let i = 0; i < this.skinSprites.length; ++i){
@@ -89,10 +87,10 @@ export class shopScene extends Phaser.Scene {
         // Crea los objetos de misión
         {
             
-            const DIST_ENTRE_OBJETOS_X = 100;
-            const DELT_ENTRE_OBJETOS_X = 100;
+            const DIST_ENTRE_OBJETOS_X = 150;
+            const DELT_ENTRE_OBJETOS_X = 150;
             const DIST_ENTRE_OBJETOS_Y = 0;
-            const DELT_ENTRE_OBJETOS_Y = 100;
+            const DELT_ENTRE_OBJETOS_Y = 280;
             const ESCALA_OBJETOS = 0.5;
 
             for(let i = 0; i < this.missionSprites.length; ++i){
