@@ -90,13 +90,17 @@ export default class mapNode extends Phaser.GameObjects.Sprite
 
     resize()
     {
+        const normalScale = this.baseScale * 0.35;
+        const selectMulti = 1.15;
+        
         if (this.selected)
         {
-            this.setScale(this.baseScale*0.5,this.baseScale*0.5);
+            const activeScale = normalScale * selectMulti;
+            this.setScale(activeScale, activeScale);
         }
         else
         {
-            this.setScale(this.baseScale*0.35,this.baseScale*0.35);
+            this.setScale(normalScale,);normalScale
         }
     }
 
