@@ -49,11 +49,11 @@ export const dialogs = {
             //Quitar Cartera
             //Añadir Job Aplication
             misionCondition[0] = true;
-            let jobAplication =  new item('collectJob','collectable',67);
+            
 
             if(inventory.haveObject(objects["wallet"])){
                 inventory.removeObject(objects["wallet"]);
-                inventory.addObject(jobAplication);
+                inventory.addObject(objects["jobAplication"]);
                 misionCondition[0] = true;
                 return 0;
             }
@@ -94,9 +94,9 @@ export const dialogs = {
         nextNode: [null, "alleyDial05mision","error"],
         action: (option,inventory) => {
             if (option) {
-                if(inventory.haveObject()){
-                inventory.removeObject(obj);
-                inventory.addObject(obj);
+                if(inventory.haveObject(objects["tacataca"])){
+                 inventory.removeObject(objects["tacataca"]);
+                inventory.addObject(objects["trakatra"]);
                 misionCondition[1] = true;
                 return 1;
                 
@@ -179,9 +179,9 @@ export const dialogs = {
         nextNode: [null, "arcadeDial04","error"],
         action: (option,inventory) => {
             if (option) {
-                 if(inventory.haveObject()){
-                inventory.removeObject(obj);
-                inventory.addObject(obj);
+                 if(inventory.haveObject(objects["cajaVacia"])){
+                inventory.removeObject(objects["cajaVacia"]);
+                inventory.addObject(objects["disco"]);
                 misionCondition[2] = true;
                 return 1;
                 
@@ -256,9 +256,9 @@ export const dialogs = {
         nextNode: [null, "sixSevenDial04mision","error"],
         action: (option,inventory) => {
             if (option) {
-                 if(inventory.haveObject()){
-                inventory.removeObject(obj);
-                inventory.addObject(obj);
+                 if(inventory.haveObject(objects["cafe"])){
+                inventory.removeObject(objects["cafe"]);
+                inventory.addObject(objects["onigiri"]);
                 misionCondition[3] = true;
                 return 1;
                 
@@ -609,6 +609,22 @@ export const levels = {
 
 }
 export const objects = {
-    wallet:new item('useWallet','mission',67)
+    //Items misiones
+    wallet:new item('useWallet','mission',67),
+    jobAplication:new item('collectJob','collectable',67),
+
+    cafe:new item('useCoffe','mission',67),
+    onigiri:new item('collectSushi','collectable',67),
+
+     tacataca:new item('useTacaTaca','mission',67),
+    trakatra:new item('collectTrakatra','collectable',67),
+
+     cajaVacia:new item('useCase','mission',67),
+    disco:new item('collectKFC','collectable',67),
     
+}
+export const SkinObjects = {
+    halloween:new item('halloween','collectable',67),
+    maid:new item('halloween','collectable',67),
+    pool:new item('halloween','collectable',67),
 }
