@@ -269,7 +269,7 @@ export class japanLevelSelector extends Phaser.Scene {
         this.scene.launch('shopScene', {
             character: this.professor,
             skin: this.skin,
-            background: "battleBackgrSixSeven",
+            background: "DonQuijoteMenu",
             levelsCompleted: this.levelsCompleted,
             inventory: this.inventory,
             locationNode: nodeName,
