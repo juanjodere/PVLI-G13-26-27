@@ -3,6 +3,7 @@
 import player from "../objects/player.js";
 import Item from "../objects/item.js"
 import Inventory from "../objects/inventory.js";
+import { objects } from "../Data/data.js";
 
 //const anims = {}
 
@@ -41,68 +42,68 @@ export class inventoryScene extends Phaser.Scene {
                 this.add.image(125 + 250, 7 + 5, 'inventorySlotClear').setScale(2).setOrigin(0,0);
                 if(this.inventory.haveObject(new Item('IsmaDefaultIcon', 'skin'))) {text_name = item.sprite}
                 else text_name = 'interrogacion'
-                this.add.image(125 + 250 + 48, 5 + 52, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(125 + 250 + 80, 5 + 85, text_name).setOrigin(0.5,0.5).setDepth(0.5).setScale(0.15);
 
                 this.add.image(125 + 250, 7 + 5 + 125, 'inventorySlotClear').setScale(2).setOrigin(0,0);
                 if(this.inventory.haveObject(new Item('IsmaDefaultIcon', 'skin'))) {text_name = item.sprite}
                 else text_name = 'interrogacion'
-                this.add.image(125 + 250 + 48, 5 + 125 + 52, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(125 + 250 + 80, 5 + 125 + 85, text_name).setOrigin(0.5,0.5).setDepth(0.5).setScale(0.15);
 
                 this.add.image(125 + 250, 7 + 5 + 250, 'inventorySlotClear').setScale(2).setOrigin(0,0);
                 if(this.inventory.haveObject(new Item('IsmaDefaultIcon', 'skin'))) {text_name = item.sprite}
                 else text_name = 'interrogacion'
-                this.add.image(125 + 250 + 48, 5 + 250 + 52, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(125 + 250 + 80, 5 + 250 + 85, text_name).setOrigin(0.5,0.5).setDepth(0.5).setScale(0.15);
 
                 this.add.image(125 + 250, 7 + 5 + 375, 'inventorySlotClear').setScale(2).setOrigin(0,0);
                 if(this.inventory.haveObject(new Item('IsmaDefaultIcon', 'skin'))) {text_name = item.sprite}
                 else text_name = 'interrogacion'
-                this.add.image(125 + 250 + 48, 5 + 375 + 52, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(125 + 250 + 80, 5 + 375 + 85, text_name).setOrigin(0.5,0.5).setDepth(0.5).setScale(0.15);
             }
             
             // Mission
             {
                 this.add.image(500, 5 + 16, 'inventorySlotMid').setScale(2).setOrigin(0,0);
-                if(this.inventory.haveObject(new Item('useCoffee', 'mission'))) {text_name = item.sprite}
+                if(this.inventory.haveObject(objects["cafe"])) {text_name = objects["cafe"].sprite}
                 else text_name = 'interrogacion'
-                this.add.image(500 + 48, 5 + 52, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(500 + 80, 5 + 85, text_name).setOrigin(0.5,0.5).setDepth(0.5).setScale(0.15);
 
                 this.add.image(500, 16 + 5 + 125, 'inventorySlotMid').setScale(2).setOrigin(0,0);
-                if(this.inventory.haveObject(new Item('useCase', 'mission'))) {text_name = item.sprite}
+                if(this.inventory.haveObject(objects["cajaVacia"])) {text_name = objects["cajaVacia"].sprite}
                 else text_name = 'interrogacion'
-                this.add.image(500 + 48, 5 + 125 + 52, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(500 + 80, 5 + 125 + 85, text_name).setOrigin(0.5,0.5).setDepth(0.5).setScale(0.15);
 
                 this.add.image(500, 5 + 16 + 250, 'inventorySlotMid').setScale(2).setOrigin(0,0);
-                if(this.inventory.haveObject(new Item('useTacaTaca', 'mission'))) {text_name = item.sprite}
+                if(this.inventory.haveObject(objects["wallet"])) {text_name = objects["wallet"].sprite}
                 else text_name = 'interrogacion'
-                this.add.image(500 + 48, 5 + 250 + 52, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(500 + 80, 5 + 250 + 85, text_name).setOrigin(0.5,0.5).setDepth(0.5).setScale(0.15);
 
                 this.add.image(500, 5 + 16 + 375, 'inventorySlotMid').setScale(2).setOrigin(0,0);
-                if(this.inventory.haveObject(new Item('useWallet', 'mission'))) {text_name = item.sprite}
+                if(this.inventory.haveObject(objects["tacataca"])) {text_name = objects["tacataca"].sprite}
                 else text_name = 'interrogacion'
-                this.add.image(500 + 48, 5 + 375 + 52, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(500 + 80, 5 + 375 + 85, text_name).setOrigin(0.5,0.5).setDepth(0.5).setScale(0.15);
             }
-
+            
             // Collectables
             {
                 this.add.image(125 + 500, 5 + 25, 'inventorySlotDark').setScale(2).setOrigin(0,0);
-                if(this.inventory.haveObject(new Item('collectSushi', 'collectable'))) {text_name = item.sprite}
+                if(this.inventory.haveObject(objects["jobAplication"])) {text_name = objects["jobApplication"].sprite}
                 else text_name = 'interrogacion'
-                this.add.image(125 + 500 + 48, 5 + 52, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(125 + 500 + 80, 5 + 85, text_name).setOrigin(0.5,0.5).setDepth(0.5).setScale(0.15);
 
                 this.add.image(125 + 500, 25 + 5 + 125, 'inventorySlotDark').setScale(2).setOrigin(0,0);
-                if(this.inventory.haveObject(new Item('collectKFC', 'collectable'))) {text_name = item.sprite}
+                if(this.inventory.haveObject(objects["onigiri"])) {text_name = objects["onigiri"].sprite}
                 else text_name = 'interrogacion'
-                this.add.image(125 + 500 + 48, 5 + 125 + 52, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(125 + 500 + 80, 5 + 125 + 85, text_name).setOrigin(0.5,0.5).setDepth(0.5).setScale(0.15);
 
                 this.add.image(125 + 500, 5 + 25 + 250, 'inventorySlotDark').setScale(2).setOrigin(0,0);
-                if(this.inventory.haveObject(new Item('collectTrakatra', 'collectable'))) {text_name = item.sprite}
+                if(this.inventory.haveObject(objects["trakatra"])) {text_name = objects["trakatra"].sprite}
                 else text_name = 'interrogacion'
-                this.add.image(125 + 500 + 48, 5 + 250 + 52, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(125 + 500 + 80, 5 + 250 + 85, text_name).setOrigin(0.5,0.5).setDepth(0.5).setScale(0.15);
 
                 this.add.image(125 + 500, 5 + 25 + 375, 'inventorySlotDark').setScale(2).setOrigin(0,0);
-                if(this.inventory.haveObject(new Item('collectJob', 'collectable'))) {text_name = item.sprite}
+                if(this.inventory.haveObject(objects["disco"])) {text_name = objects["disco"].sprite}
                 else text_name = 'interrogacion'
-                this.add.image(125 + 500 + 48, 5 + 375 + 52, text_name).setScale(4).setOrigin(0,0);
+                this.add.image(125 + 500 + 80, 5 + 375 + 85, text_name).setOrigin(0.5,0.5).setDepth(0.5).setScale(0.15);
             }
             
         }
@@ -110,7 +111,7 @@ export class inventoryScene extends Phaser.Scene {
         // Se crea el botón de salir con su funcionalidad.
         {
 
-        const exitButton = this.add.image(5, 25, 'exitButton').setOrigin(0,0).setInteractive();
+        const exitButton = this.add.image(35, 50, 'exitButton').setOrigin(0.5, 0.5).setInteractive();
 
         exitButton.on('pointerdown',()=>{this.backToMap()});
         exitButton.on('pointerover',()=>{exitButton.setScale(1.1)});

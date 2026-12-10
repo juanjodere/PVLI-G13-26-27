@@ -3,6 +3,7 @@
 import mapNode from "../objects/mapNode.js";
 import Item from "../objects/item.js"
 import Inventory from "../objects/inventory.js";
+import { objects } from "../Data/data.js";
 
 export class shopScene extends Phaser.Scene {
 
@@ -32,12 +33,15 @@ export class shopScene extends Phaser.Scene {
 
     create(){
 
+        this.inventory.addMoney(9999);
+
         // Background
         this.Background = this.add.image(0, 0, this.locationBackground).setOrigin(0, 0);
 
         // Arrays de sprites de los objetos, y constantes para las posiciones de los objetos en la tienda.
         {
             this.missionSprites = ['useCoffee', 'useCase', 'useTacaTaca', 'useWallet'];
+            this.missionDataIDs = ["cafe", "cajaVacia", "tacataca", "wallet"]
             this.missionObjects = [];
             this.skinSprites = [];
             this.skinObjects = [];
@@ -95,7 +99,26 @@ export class shopScene extends Phaser.Scene {
 
                 this.missionObjects.push(new mapNode(this, DIST_ENTRE_OBJETOS_X * i + DELT_ENTRE_OBJETOS_X,
                     DIST_ENTRE_OBJETOS_Y * i + DELT_ENTRE_OBJETOS_Y, this.missionSprites[i],
-                    ()=>{this.buyObject(new Item(this.missionSprites[i], "mission", 0))}, ESCALA_OBJETOS));
+                    ()=>{
+
+                        if(!this.inventory.haveObject(objects[this.missionDataIDs[i]])) {
+
+                            this.buyObject(objects[this.missionDataIDs[i]]);
+                            this.SetPurchased(objects[this.missionDataIDs[i]]);
+
+                        } 
+                        else{
+
+                            this.OnAlreadyPurchased(objects[this.missionDataIDs[i]]);
+
+                        }
+
+                    },
+                    ESCALA_OBJETOS));
+
+                if( this.inventory.haveObject( this.missionObjects[i] ) ){
+                    this.SetPurchased(objects[this.missionDataIDs[i]]);
+                }
 
             }
         
@@ -195,25 +218,40 @@ export class shopScene extends Phaser.Scene {
     buyObject(obj){
     
         if (obj.type == "skin"){
+
+            this.OnNoMoneyToBuy(obj);
+
             if (obj.price <= this.inventory.getMoney()){
                 this.inventory.addObject(obj);
                 this.inventory.removeMoney(obj.price);
+                
+                this.OnSuccesfullPurchase(obj)
             }
         }
         else if (obj.type == "mission"){
+
+            this.OnNoMoneyToBuy(obj);
+
             if (obj.price <= this.inventory.getMoney()){
+                
+                console.log("ahora si que he comprao");
                 this.inventory.addObject(obj);
                 this.inventory.removeMoney(obj.price);
+                
+                this.OnSuccesfullPurchase(obj)
             }
         }
         else if (obj.type == "collectable"){
+
+            this.OnNoMoneyToBuy(obj);
+
             if (obj.price <= this.inventory.getMoney()){
                 this.inventory.addObject(obj);
                 this.inventory.removeMoney(obj.price);
+
+                this.OnSuccesfullPurchase(obj);
             }
         }
-
-        console.log(this.inventory);
 
     }
 
@@ -233,6 +271,22 @@ export class shopScene extends Phaser.Scene {
 
         });
         
+    }
+
+    OnNoMoneyToBuy(obj){
+
+    }
+
+    OnSuccesfullPurchase(obj){
+        
+    }
+
+    OnAlreadyPurchased(obj){
+
+    }
+
+    SetPurchased(obj){
+
     }
 
 }
