@@ -613,7 +613,7 @@ export const objects = {
     wallet:new item('useWallet','mission',67),
     jobAplication:new item('collectJob','collectable',67),
 
-    cafe:new item('useCoffe','mission',67),
+    cafe:new item('useCoffee','mission',67),
     onigiri:new item('collectSushi','collectable',67),
 
      tacataca:new item('useTacaTaca','mission',67),
