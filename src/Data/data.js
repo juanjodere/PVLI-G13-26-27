@@ -623,8 +623,3 @@ export const objects = {
     disco:new item('collectKFC','collectable',67),
     
 }
-export const SkinObjects = {
-    halloween:new item('halloween','collectable',67),
-    maid:new item('halloween','collectable',67),
-    pool:new item('halloween','collectable',67),
-}
