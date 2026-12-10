@@ -329,7 +329,7 @@ export const misionCondition = {
     },
     arcadeMision: {
         //Nombre de las localizaciones que revisar para ver si se cumplen los niveles
-        LocationsToCheck: ['Arcade', 'Crossing', 'Allewy', 'SevenSixSeven'],
+        LocationsToCheck: ['Arcade', 'Crossing', 'Alley', 'SevenSixSeven'],
         //Niveles de las localizaciones y el valor que deben tener
         LocationLevel: [[true, true], [false], [false], [true, true]],
         index:2
@@ -443,6 +443,11 @@ export const levels = {
             'd.','d.','',
             'u','',
             // 1m 3s
+            '','','','u.',
+            '','','','',
+            'd.','u'
+
+            
         ],
         music: "crossingSong",
         aura: 10,

@@ -74,19 +74,50 @@ export class locationScene extends Phaser.Scene {
         this.BackButton = new mapNode(this,35,35,'exitButton',()=>{this.backToMap()}, 2)
         //this.add.image(0, 0, 'BackButton').setOrigin(0, 0).setInteractive();
 
-        this.node = dialogs[this.startingDialog];
-        if(this.node.name == "Jugador")
-        {
-         this.auxname = this.professor+"NPC"
+        const npcByLocation ={
+            locationBackgrAlley: 'npcTrakatra',
+            locationBackgrCrossing: 'npcThief',
+            locationBackgrSixSeven: 'npcWorker',
+            locationBackgrArcade: 'npcKFC'
         }
-        else
-        {
-            this.auxname = this.node.name;
+
+        if (npcByLocation[this.locationBackground]) {
+            this.auxname = npcByLocation[this.locationBackground];
+        } else {
+            this.node = dialogs[this.startingDialog];
+            this.auxname = (this.node.name === "Jugador") ? this.professor + "NPC" : this.node.name;
         }
-        console.log(this.auxname);
-        this.TextButton =new mapNode(this,250,350,this.auxname,()=>{this.loadTextScene()}) //this.add.image(200, 200, 'BackButton').setOrigin(0, 0).setInteractive();
-        this.misionIndicator = new misionIndicator(this,400,200,'alert','',()=>{return this.levelsCompleted.checkMisionCondition(this.mision) && !this.misionCompleted[auxmision.index] })
-    
+
+        this.TextButton = new mapNode(this,250,600,this.auxname,()=>{this.loadTextScene()}, 2.167) //this.add.image(200, 200, 'BackButton').setOrigin(0, 0).setInteractive();
+        this.TextButton.setOrigin(0.5,1)
+        //this.misionIndicator = new misionIndicator(this,400,200,'alert','',()=>{return this.levelsCompleted.checkMisionCondition(this.mision) && !this.misionCompleted[auxmision.index] })
+        
+        // se comprueba que haya misión
+        const isMisionAvailable = this.levelsCompleted.checkMisionCondition(this.mision) && !this.misionCompleted[auxmision.index];
+        // texto de misión
+        this.misionText = this.add.text(400, 100, 'Misión disponible!', {
+            fontFamily: 'Comic Sans MS',
+            fontSize: '28px',
+            fontStyle: 'bold',
+            color: '#fffbe6',
+            stroke: '#ff1e1e',
+            strokeThickness: 6
+        })
+        .setOrigin(0.5)
+        .setVisible(isMisionAvailable);
+        if (this.misionText.postFX) {
+            this.misionText.postFX.addGlow(0xff2a2a, 4, 0, false, 0.1, 12); // brillito :3
+        }
+        this.tweens.add({
+            targets: this.misionText,
+            scale: { from: 1.12, to: 0.88 },
+            alpha: { from: 1, to: 0.72 }, // para el brillo
+            duration: 650,
+            yoyo: true,
+            repeat: -1,
+            ease: 'Sine.easeInOut'
+        });
+
         this.selectedNode = this.TextButton;
         this.BackButton.nodeDown = this.TextButton;
         this.BackButton.nodeRight = this.TextButton;
@@ -117,8 +148,8 @@ export class locationScene extends Phaser.Scene {
         //Creamos los nodos de los niveles
         for(let i = 0 ; i<this.nLevels;i++)
         {
-            BattleButton.push(new mapNode(this,450,300+100*i,'lvl'+ (i+1) + 'Button',()=>{this.goToLevel(this.auxLevelName+(i+1))}, 3.67)); 
-            new misionIndicator(this,600,300+100*i,'completedLevel','uncompletedLevel',()=>{return this.levelsCompleted.returnIfLevelCompletedOnLocation(auxLevel.levelZone, i)}).setOrigin(0.5).setScale(0.35);   
+            BattleButton.push(new mapNode(this,550,300+100*i,'lvl'+ (i+1) + 'Button',()=>{this.goToLevel(this.auxLevelName+(i+1))}, 3.67)); 
+            new misionIndicator(this,700,300+100*i,'completedLevel','uncompletedLevel',()=>{return this.levelsCompleted.returnIfLevelCompletedOnLocation(auxLevel.levelZone, i)}).setOrigin(0.5).setScale(0.35);   
         }
         //Ajustamos el primer nodo de batalla (lo hacemos aparte porque necesita conectarse con text)
         if (BattleButton.length > 0) {
