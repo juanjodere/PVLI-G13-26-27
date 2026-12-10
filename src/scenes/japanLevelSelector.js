@@ -26,9 +26,11 @@ export class japanLevelSelector extends Phaser.Scene {
     }
 
     create() {
+
         // Creamos el fondo
         this.inventory.addObject(objects["wallet"]);
-        //Hacemmos un evento en on wake ( ya que vamso a dormir la escena) que haga lo mismo que el init
+
+        // Hacemos un evento en on wake ( ya que vamos a dormir la escena) que haga lo mismo que el init
         this.events.on('wake', (sys, data) => {
 
             // Estas variables se usarán en esta escena
@@ -95,15 +97,6 @@ export class japanLevelSelector extends Phaser.Scene {
         // se añaden las estrellas de las zonas
         this.addAllZoneStars();
 
-        /* // Asignamos la variable del nodo seleccionado en función de 
-        if(this.initialNode == "don_quijote") this.selectedNode = this.donQuijote;
-        else if(this.initialNode == "alley") this.selectedNode = this.alley;
-        else if(this.initialNode == "train_station") this.selectedNode = this.trainStation;
-        else if (this.initialNode == "crossing") this.selectedNode = this.shibuyaCrossing;
-        else if(this.initialNode == "arcade") this.selectedNode = this.arcade;
-        else if (this.initialNode == "seven_six_seven") this.selectedNode = this.sixSevenStore;
-        else this.selectedNode = this.donQuijote; */
-
         //Leemos el nodo inicial y si no lo encontramos ponemos el tren por defecto
         if (this.initialNode) {
             this.selectedNode = this.initialNode
@@ -111,49 +104,50 @@ export class japanLevelSelector extends Phaser.Scene {
         else {
             this.selectedNode = this.trainStation;
         }
+
         //Conectamos los nodos
-        //DonQuijote
-        this.donQuijote.nodeRight = this.shibuyaCrossing;
-        this.donQuijote.nodeLeft = this.arcade;
-        this.donQuijote.nodeDown = this.arcade;
+        {
+            //DonQuijote
+            this.donQuijote.nodeRight = this.shibuyaCrossing;
+            this.donQuijote.nodeLeft = this.arcade;
+            this.donQuijote.nodeDown = this.arcade;
 
-        //CruzeShibuya
-        this.shibuyaCrossing.nodeDown = this.trainStation;
-        this.shibuyaCrossing.nodeRight = this.trainStation;
-        this.shibuyaCrossing.nodeUp = this.donQuijote;
-        this.shibuyaCrossing.nodeLeft = this.donQuijote;
+            //CruzeShibuya
+            this.shibuyaCrossing.nodeDown = this.trainStation;
+            this.shibuyaCrossing.nodeRight = this.trainStation;
+            this.shibuyaCrossing.nodeUp = this.donQuijote;
+            this.shibuyaCrossing.nodeLeft = this.donQuijote;
 
-        //Estación trenes
-        this.trainStation.nodeLeft = this.alley;
-        this.trainStation.nodeDown = this.alley;
-        this.trainStation.nodeRight = this.shibuyaCrossing;
-        this.trainStation.nodeUp = this.shibuyaCrossing;
+            //Estación trenes
+            this.trainStation.nodeLeft = this.alley;
+            this.trainStation.nodeDown = this.alley;
+            this.trainStation.nodeRight = this.shibuyaCrossing;
+            this.trainStation.nodeUp = this.shibuyaCrossing;
 
-        //Callejón
-        this.alley.nodeLeft = this.sixSevenStore;
-        this.alley.nodeUp = this.trainStation;
-        this.alley.nodeRight = this.trainStation;
+            //Callejón
+            this.alley.nodeLeft = this.sixSevenStore;
+            this.alley.nodeUp = this.trainStation;
+            this.alley.nodeRight = this.trainStation;
 
-        //Tienda SixSeven
-        this.sixSevenStore.nodeUp = this.arcade;
-        this.sixSevenStore.nodeDown = this.alley;
-        this.sixSevenStore.nodeRight = this.alley;
-        this.sixSevenStore.nodeLeft = this.arcade;
+            //Tienda SixSeven
+            this.sixSevenStore.nodeUp = this.arcade;
+            this.sixSevenStore.nodeDown = this.alley;
+            this.sixSevenStore.nodeRight = this.alley;
+            this.sixSevenStore.nodeLeft = this.arcade;
 
-        //Arcade
-        this.arcade.nodeRight = this.donQuijote;
-        this.arcade.nodeUp = this.donQuijote;
-        this.arcade.nodeDown = this.sixSevenStore;
-        this.arcade.nodeLeft = this.sixSevenStore;
-
+            //Arcade
+            this.arcade.nodeRight = this.donQuijote;
+            this.arcade.nodeUp = this.donQuijote;
+            this.arcade.nodeDown = this.sixSevenStore;
+            this.arcade.nodeLeft = this.sixSevenStore;
+        }
 
         //Creamos el iconito del jugador;
-        //TODO CAMBIAR PARA QUE SE AJSUTE SEGÚN SKIN ELEGIDA
         this.cursor = new mapCursor(this, this.selectedNode.x, this.selectedNode.y, this.professor + this.skin + "Icon").setOrigin(0.5, 0.5).setScale(0.1367, 0.1367);
         this.cameras.main.startFollow(this.cursor);
         this.cameras.main.setBounds(0, 0, 1358, 802);
 
-        //this.Background.setScale(2,2);
+        // Creamos la interfaz 
 
         const UIBOX_HEIGHT = this.cameras.main.height / 10;
         const progressBox = this.add.graphics().setDepth(1);
@@ -170,6 +164,7 @@ export class japanLevelSelector extends Phaser.Scene {
         UIBox.fillStyle(0xFFC5DC, 1);
         UIBox.fillRect(0, 0, this.cameras.main.width, this.cameras.main.height / 10);
 
+        // Inventario
         const inventoryButton = this.add.image(this.cameras.main.width - 40, 30, 'bag').setOrigin(0.5, 0.5).setScale(0.042).setDepth(2).setInteractive();
         inventoryButton.on('pointerdown', () => {
             this.sound.play('enterSound', { volume: 0.5 });
