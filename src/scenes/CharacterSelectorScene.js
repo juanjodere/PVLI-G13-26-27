@@ -20,6 +20,8 @@ export class CharacterSelectorScene extends Phaser.Scene {
     }
 
     create() {
+
+        this.Background = this.add.image(0, 0, "skyBackground").setOrigin(0, 0);
        
         // musica de fondo
         this.selectSong = this.sound.add('charSelectorSong', {

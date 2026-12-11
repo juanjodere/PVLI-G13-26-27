@@ -13,6 +13,7 @@ export class bootScene extends Phaser.Scene {
         //ButtonAssets
         this.load.image('startButton', './assets/MainMenuSceneAssets/playButton.png');
         this.load.image('creditsButton', './assets/MainMenuSceneAssets/creditsButton.png');
+        this.load.image('skyBackground', './assets/MainMenuSceneAssets/creditsBackground.jpg');
         }
         //elementos de los niveles
         {

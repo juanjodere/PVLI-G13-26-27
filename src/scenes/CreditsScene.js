@@ -6,6 +6,9 @@ export class CreditsScene extends Phaser.Scene
  }
   create()
   {
+   
+      this.Background = this.add.image(0, 0, "skyBackground").setOrigin(0, 0);
+
       this.isOngoingExit = false;
       const creditsBg = this.add.image(400,450,'creditsBG')
       creditsBg.setScale(0.3);
