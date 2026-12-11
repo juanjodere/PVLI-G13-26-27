@@ -29,6 +29,7 @@ export class inventoryScene extends Phaser.Scene {
 
     create(){
 
+        this.isOngoingExit = false;
         this.add.image(this.cameras.main.width / 2, 0, 'inventoryBackground').setOrigin(0.5, 0).setScale(12.5);
 
         let text_name;
@@ -124,7 +125,10 @@ export class inventoryScene extends Phaser.Scene {
         exitButton.on('pointerout',()=>{exitButton.setScale(1)});
 
         }
-
+        // tmb se puede salir con el escape
+        this.input.keyboard.on('keydown-ESC', () => {
+            this.triggerExit();
+        });
         // Renderiza al profe
         {
 
@@ -156,5 +160,16 @@ export class inventoryScene extends Phaser.Scene {
             misionCompleted : this.misionCompleted})
 
     }
+
+    triggerExit(){
+      if(this.isOngoingExit) return;
+      this.isOngoingExit = true;
+
+      this.sound.play('backSound', { volume: 0.5 });
+      // delay para el sfx
+      this.time.delayedCall(200, () => {
+        this.backToMap();
+      });
+   }
 
 }
