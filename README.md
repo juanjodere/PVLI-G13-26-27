@@ -22,17 +22,18 @@ Durante la realización de este proyecto, el equipo ha contando con una cuenta d
 
 <br>
 
-Nuestro proyecto, エフデイstyle, consiste en un juego de ritmo con varios niveles que el jugador deberá completar para llegar al final de la experiencia. Sin embargo, en el proceso el usuario también podrá conseguir skins y coleccionables mediante la compra de estos en una tienda o al completar misiones secundarias. En cuanto a la historia que hace de contexto para el juego, esta trata de que tres profesores del grado de videojuego toman un vuelo a Japón con el objetivo de conocer y hacerse amigos de Hideo Kojima, pero para lograrlo deberán primero farmear el sufieciente aura en el barrio de Shibuya.
+Nuestro proyecto, エフデイstyle, consiste en un juego de ritmo con varios niveles que el jugador deberá completar para llegar al final de la experiencia. Sin embargo, en el proceso el usuario también podrá conseguir skins (próximamente) y coleccionables mediante la compra de estos en una tienda o al completar misiones secundarias. En cuanto a la historia que hace de contexto para el juego, esta trata de que tres profesores del grado de videojuego toman un vuelo a Japón con el objetivo de conocer y hacerse amigos de Hideo Kojima, pero para lograrlo deberán primero farmear el sufieciente aura en el barrio de Shibuya.
 
 <br>
 
 #### **Capturas del juego**
 
-<img width="600" height="450" alt="title-screen" src="https://github.com/user-attachments/assets/fad24b7c-8bf1-4680-8409-b4dba0895240" />
-<img width="600" height="450" alt="map" src="https://github.com/user-attachments/assets/36345f6f-ead5-4eed-983d-600c8c26c6e2" />
-<img width="600" height="450" alt="level" src="https://github.com/user-attachments/assets/d8080f67-78e8-47a3-952d-9561303d522f" />
-
-
+<img width="600" height="450" alt="cap1" src="https://github.com/user-attachments/assets/10b4ff69-36e9-4ccd-abac-a9b073779da9" />
+<img width="500" height="400" alt="cap2" src="https://github.com/user-attachments/assets/b11d757a-fd77-490c-b5ca-ca57def2eb7a" />
+<img width="600" height="450" alt="cap3" src="https://github.com/user-attachments/assets/44231a9f-1732-4580-9f7e-d562471d3054" />
+<img width="600" height="450" alt="cap4" src="https://github.com/user-attachments/assets/7cce3669-ceb5-4e71-a0be-d051f2921bb9" />
+<img width="600" height="450" alt="cap5" src="https://github.com/user-attachments/assets/80049c88-ec8e-467f-8579-d44caa3acb46" />
+<img width="600" height="450" alt="cap6" src="https://github.com/user-attachments/assets/b8987a38-4c02-40e0-971f-3959c3448237" />
 
 
 <br>
