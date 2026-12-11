@@ -307,7 +307,7 @@ export class japanLevelSelector extends Phaser.Scene {
     }
 
     goToKojima(nodeName) {
-        if (this.globalAura >= 0) {
+        if (this.globalAura >= 100) {
                  this.scene.sleep();
         this.scene.launch('locationScene', {
             character: this.professor,
