@@ -6,8 +6,6 @@ export class bootScene extends Phaser.Scene {
     }
 
     preload() {
-        //MainGameSceneAssets(PLACEHOLDER)
-        this.load.image('playerSkin', './assets/ObjectAssets/player/player.png');
         //MainMenuAssets
         {
         //MainMenuBackground
@@ -19,7 +17,6 @@ export class bootScene extends Phaser.Scene {
         //elementos de los niveles
         {
         this.load.image('arrow', './assets/ObjectAssets/arrow.png');
-        this.load.image('line', './assets/ObjectAssets/white-line.png');
         this.load.image('judgementLine', './assets/ObjectAssets/judgement-line.png');
         }
         //Iconos LevelSelector
@@ -78,21 +75,15 @@ export class bootScene extends Phaser.Scene {
             this.load.audio('enterSound','./assets/LevelSongs/sfx-enter.mp3');
             this.load.audio('backSound','./assets/LevelSongs/sfx-back.mp3');
         }
-        // Credits images
-        this.load.image('Credits','./assets/CreditsSceneAssets/Credits.png');
         // otros bottones
         {
         this.load.image('BackButton','./assets/MainMenuSceneAssets/BackButton.jpg');
         this.load.image('exitButton','./assets/MainMenuSceneAssets/exitButton.png');
         this.load.image('lvl1Button','./assets/MainMenuSceneAssets/lvl1Button.png');
         this.load.image('lvl2Button','./assets/MainMenuSceneAssets/lvl2Button.png');
-        this.load.image('Abutton','./assets/ObjectAssets/Abutton.png')
-        this.load.image('Bbutton','./assets/ObjectAssets/Bbutton.png')
         }
         //Imagenes para dialogos
         this.load.image('textBox', './assets/ObjectAssets/textBox.png');
-        //Indicadores de mision,nivel completado etc
-        this.load.image('alert','./assets/ObjectAssets/indicators/alert.png');
         // npcs
         {
         this.load.image('npcWorker', './assets/ObjectAssets/npcs/npc-sevensixseven-worker.png');
@@ -241,7 +232,7 @@ export class bootScene extends Phaser.Scene {
         
         // Otros iconos
         this.load.image('bag', './assets/ObjectAssets/indicators/backpack.png');
-       this.load.image('fire','assets/ObjectAssets/indicators/fireEmoji.png');
+        this.load.image('fire','assets/ObjectAssets/indicators/fireEmoji.png');
        
         //Iconos Misiones
         this.load.image('completedLevel','assets/ObjectAssets/indicators/star-filled.png');
