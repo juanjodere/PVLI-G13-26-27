@@ -111,7 +111,7 @@ export const dialogs = {
         choice: false,
         name: "npcTrakatra",
         text: ["[Diste 'Taca Taca' a Trakatrá]",
-            "Uhh que cosa mas rara pa' llevar encima",
+            "Uhh qué cosa más rara pa' llevar encima",
             "Pero bueno cada quien con lo suyo",
             "Espero que a Teke Teke le vaya bien",
             "Toma esto por las molestias",
