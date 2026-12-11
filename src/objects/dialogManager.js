@@ -175,6 +175,7 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
             } else {
                 this.speakerLabel.setText(this.teacher);
                 this.npc.setTexture(this.node.name);
+                //console.log('Textura actual:', this.npc.texture.key);
                 this.npc.setPosition(400, 250);
                 this.npc.setScale(0.8);
             }

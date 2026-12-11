@@ -38,7 +38,7 @@ export class shopScene extends Phaser.Scene {
         // Arrays de sprites de los objetos, y constantes para las posiciones de los objetos en la tienda.
         {
             this.missionSprites = ['useCoffee', 'useCase', 'useTacaTaca'];
-            this.missionDataIDs = ["cafe", "cajaVacia", "tacataca"]
+            this.missionDataIDs = ["cafe", "cajaVacia", "tacataca"];
             this.missionObjects = [];
             this.skinSprites = [];
             this.skinObjects = [];
@@ -93,20 +93,21 @@ export class shopScene extends Phaser.Scene {
        
             let i;
             for(i = 0; i < this.missionSprites.length; ++i){
-
+                
+                const currentID = this.missionDataIDs[i];
                 this.missionObjects.push(new mapNode(this, DIST_ENTRE_OBJETOS_X * i + DELT_ENTRE_OBJETOS_X,
                     DIST_ENTRE_OBJETOS_Y * i + DELT_ENTRE_OBJETOS_Y, this.missionSprites[i],
                     ()=>{
-                        if(!this.inventory.haveObject(objects[this.missionDataIDs[i]])) {
+                        console.log(currentID);
+                        if(!this.inventory.haveObject(objects[currentID])) {
 
-                            this.buyObject(objects[this.missionDataIDs[i]]);
-                            this.SetPurchased(objects[this.missionDataIDs[i]]);
+                            this.buyObject(objects[currentID]);
+                            this.SetPurchased(objects[currentID]);
 
                         } 
                         else{
 
                             this.OnAlreadyPurchased(objects[this.missionDataIDs[i]]);
-
                         }
 
                     },
