@@ -111,7 +111,7 @@ export const dialogs = {
         choice: false,
         name: "npcTrakatra",
         text: ["[Diste 'Taca Taca' a Trakatrá]",
-            "Uhh que cosa mas rara pa' llevar encima",
+            "Uhh qué cosa más rara pa' llevar encima",
             "Pero bueno cada quien con lo suyo",
             "Espero que a Teke Teke le vaya bien",
             "Toma esto por las molestias",
@@ -444,8 +444,8 @@ export const levels = {
             '', 'r.', '', 'l.', '', 'r', 'l', '', 'u', 'd.', '','r','l', '', 'd.','u.','','u','u'
         ],
         music: "arcade1Song",
-        aura: 40,
-        money: 10,
+        aura: 30,
+        money: 20,
         health: 10,
         background: 'battleBackgrArcade',
         bgScale: 0.2
@@ -459,11 +459,47 @@ export const levels = {
         judgeLineSize: 67,
 
         movesArray: [
-            '', 'u', '', 'd.', '', '', 'd.', '', '', '', ''
+            // intro
+            '', '', 'u', '', '', 'd', '', '',
+            'r', '', '', 'l', '', 'u', '', '',
+            'd', '', 'r.', '', '', 'l.', '', '',
+            // verso
+            '', 'd.', '', 'r.', '', 'u', 'd', '', 'l', 'l.', '', 'd', 'u', '', 'r.', 'l.', '', 'u', '',
+            '', 'l.', '', 'u.', '', 'd', 'r', '', 'r.', 'l.', '', 'u', 'd', '', 'd.', 'l.', '', 'r', '',
+            '', 'u.', '', 'l.', '', 'd', 'u', '', 'r', 'r.', '', 'l', 'd', '', 'd.', 'u.', '', 'l', '',
+            '', 'd.', '', 'r.', '', 'l', 'd', '', 'u.', 'r.', '', 'd', 'l', '', 'r.', 'u.', '', 'd', '',
+            '', 'l.', '', 'd.', '', 'u', 'r', '', 'd', 'd.', '', 'r', 'l', '', 'u.', 'r.', '', 'l', '',
+            '', 'u.', '', 'r.', '', 'd', 'l', '', 'l.', 'u.', '',
+            // tecno (parte A)
+            'l', '', 'r', '', 'd', 'u', '', 'l.',
+            'd', '', 'l', '', 'r.', 'u.', '', 'd',
+            'u', 'd', '', 'r.', '', 'l', 'r', '',
+            'l.', '', 'd', 'u', '', 'r', '', 'l',
+            'r', '', 'l', '', 'u', 'd', '', 'r.',
+            'l', '', 'd', '', 'u.', 'r.', '', 'l',
+            '',
+            //verso
+            '', 'u.', '', 'd.', '', 'l', 'u', '', 'r', 'r.', '', 'd', 'l', '', 'u.', 'd.', '', 'r', '',
+            '', 'd.', '', 'l.', '', 'u', 'd', '', 'd.', 'r.', '', 'l', 'u', '', 'r.', 'd.', '', 'l', '',
+            '', 'l.', '', 'r.', '', 'd', 'l', '', 'u', 'u.', '', 'r', 'd', '', 'l.', 'r.', '', 'u', '',
+            '', 'r.', '', 'd.', '', 'l.', 'u.', '',
+            '', 'd.', '', 'u.', '', 'l', 'r', 'd.', 'd.', '',
+            // tecno (parte B con pequeña variación)
+            'r', '', 'l', '', 'u', 'd', '', 'r.',
+            'u', '', 'r', '', 'l.', 'd.', '', 'u',
+            'd', 'u', '', 'l.', '', 'r', 'l', '',
+            'r.', '', 'u', 'd', '', 'l', '', 'r',
+            'l', '', 'r', '', 'd', 'u', '', 'l.',
+            'd', '', 'u', '', 'r.', 'l.', '', 'd',
+            //fade
+            '', 'u.', '', 'd.', '', 'l', 'u', '', 'r.', '', 'd', 'l', '', 'u.', 'd.', '', 'r', '',
+            '', 'd.', '', 'l.', '', 'u', 'd', '', 'd.', 'r.', '', 'l', 'u', '', 'r.', 'd.', '', 'l', '',
+            'r', '', 'l.', 'd.', '', 'u', 'd', 'u', '','d.','d.','d.','d.',
+            '','',''
         ],
         music: "arcade2Song",
-        aura: 40,
-        money: 10,
+        aura: 30,
+        money: 20,
         health: 10,
         background: 'battleBackgrArcade',
         bgScale: 0.2
@@ -521,14 +557,20 @@ export const levels = {
             'u','',
             // 1m 3s
             '','','','u.',
-            '','','','',
-            'd.','u'
-
-            
+            '','l','','','','',
+            'd.','u',
+            '','r','','','','',
+            'd.',
+            '','l','','','u.','',
+            '','r.','','','u','',
+            '','l','','d.',
+            '','r.','','u',
+            '','l','','r.','l.','r.',
+            '','d.','d.','d.'  
         ],
         music: "crossingSong",
-        aura: 20,
-        money: 10,
+        aura: 40,
+        money: 25,
         health: 10,
         background: 'battleBackgrCrossing',
         bgScale: 0.95
@@ -586,8 +628,8 @@ export const levels = {
             ''
         ],
         music: "alleySong",
-        aura: 50,
-        money: 10,
+        aura: 60,
+        money: 27,
         health: 10,
         background: 'battleBackgrAlley',
         bgScale: 0.17
@@ -645,7 +687,7 @@ export const levels = {
 
         music: "sevensixseven1Song",
         aura: 30,
-        money: 10,
+        money: 20,
         health: 10,
         background: 'battleBackgrSixSeven',
         bgScale: 0.2
@@ -682,7 +724,7 @@ export const levels = {
         //TODO CAMBIAR CANCION
         music: "sevensixseven2Song",
         aura: 30,
-        money: 10,
+        money: 20,
         health: 10,
         background: 'battleBackgrSixSeven',
         bgScale: 0.2
