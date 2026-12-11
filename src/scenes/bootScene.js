@@ -232,6 +232,7 @@ export class bootScene extends Phaser.Scene {
         // Otros iconos
         this.load.image('bag', './assets/ObjectAssets/indicators/backpack.png');
         this.load.image('fire','assets/ObjectAssets/indicators/fireEmoji.png');
+        this.load.image('yen','assets/ObjectAssets/indicators/yen.png');
        
         //Iconos Misiones
         this.load.image('completedLevel','assets/ObjectAssets/indicators/star-filled.png');
