@@ -27,6 +27,9 @@ export class japanLevelSelector extends Phaser.Scene {
 
     create() {
 
+        // Creamos el fondo
+        this.inventory.addObject(objects["wallet"]);
+
         // Hacemos un evento en on wake ( ya que vamos a dormir la escena) que haga lo mismo que el init
         this.events.on('wake', (sys, data) => {
 
@@ -155,14 +158,18 @@ export class japanLevelSelector extends Phaser.Scene {
         const INI_BAR_LENGHT = TOTAL_AURA_BAR_LENGHT / 20;
         const MIN_AURA_BAR_LENGHT = (TOTAL_AURA_BAR_LENGHT - INI_BAR_LENGHT * 2) / 100;
         const AURA_BAR_HEIGHT = UIBOX_HEIGHT - AURA_BAR_Y * 2;
+        const MONEY_BOX_LENGHT = 100;
+        const MONEY_BOX_HEIGHT = AURA_BAR_HEIGHT;
+        const MONEY_AURA_OFFSET = 100;
+        const UI_DEPTH = 2;
 
-        const UIBox = this.add.graphics();
+        const UIBox = this.add.graphics().setDepth(UI_DEPTH);
 
         UIBox.fillStyle(0xFFC5DC, 1);
         UIBox.fillRect(0, 0, this.cameras.main.width, this.cameras.main.height / 10);
 
         // Inventario
-        const inventoryButton = this.add.image(this.cameras.main.width - 40, 30, 'bag').setOrigin(0.5, 0.5).setScale(0.042).setDepth(2).setInteractive();
+        const inventoryButton = this.add.image(this.cameras.main.width - 40, 30, 'bag').setOrigin(0.5, 0.5).setScale(0.042).setDepth(UI_DEPTH + 0.2).setInteractive();
         inventoryButton.on('pointerdown', () => {
             this.sound.play('enterSound', { volume: 0.5 });
             this.openInventory();
@@ -175,18 +182,33 @@ export class japanLevelSelector extends Phaser.Scene {
             inventoryButton.setScale(0.042);
         });
 
-        const auraBox = this.add.graphics();
+        const auraBox = this.add.graphics().setDepth(UI_DEPTH + 0.1);
         auraBox.fillStyle(0xffcf90, 0.9);
-        auraBox.setDepth(0);
         auraBox.fillRect(AURA_BAR_X, AURA_BAR_Y, TOTAL_AURA_BAR_LENGHT, AURA_BAR_HEIGHT);
 
-        const auraBar = this.add.graphics();
+        const auraBar = this.add.graphics().setDepth(UI_DEPTH + 0.2);
         auraBar.fillStyle(0xffe6c3, 0.9);
-        auraBar.setDepth(0.1);
         auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT, AURA_BAR_HEIGHT - 2 * 8);
 
-        const fire = this.add.image(20, 5, 'fire').setOrigin(0, 0).setScale(0.055).setDepth(0.2);
+        const fire = this.add.image(20, 5, 'fire').setOrigin(0, 0).setScale(0.055).setDepth(UI_DEPTH + 0.3);
+        
 
+        const moneyBelowBox = this.add.graphics().setDepth(UI_DEPTH + 0.1);
+        moneyBelowBox.fillStyle(0xe4ffe4, 0.9);
+        moneyBelowBox.fillRect(TOTAL_AURA_BAR_LENGHT + AURA_BAR_X + MONEY_AURA_OFFSET - 2.5, AURA_BAR_Y - 2.5, MONEY_BOX_LENGHT + 2.5 * 2, MONEY_BOX_HEIGHT + 2.5 * 2);
+
+        const moneyBox = this.add.graphics().setDepth(UI_DEPTH + 0.2);
+        moneyBox.fillStyle(0xbbffbb, 0.9);
+        moneyBox.fillRect(TOTAL_AURA_BAR_LENGHT + AURA_BAR_X + MONEY_AURA_OFFSET, AURA_BAR_Y, MONEY_BOX_LENGHT, MONEY_BOX_HEIGHT);
+
+        const moneySymbol = this.add.image(TOTAL_AURA_BAR_LENGHT + AURA_BAR_X + MONEY_AURA_OFFSET - 2.5, AURA_BAR_Y + 15, 'yen').setOrigin(0.5, 0.5).setScale(0.155).setDepth(UI_DEPTH + 0.5);
+
+        const money = this.add.text(TOTAL_AURA_BAR_LENGHT + AURA_BAR_X + MONEY_AURA_OFFSET + 20, AURA_BAR_Y + 3, this.inventory.getMoney(), {"color": '0xfffff', "fontSize": 25}).setDepth(UI_DEPTH + 0.5);
+
+        money.setScrollFactor(0);
+        moneySymbol.setScrollFactor(0);
+        moneyBox.setScrollFactor(0);
+        moneyBelowBox.setScrollFactor(0);
         fire.setScrollFactor(0);
         UIBox.setScrollFactor(0);
         // exitButton.setScrollFactor(0);
