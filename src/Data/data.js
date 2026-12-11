@@ -4,9 +4,40 @@ export const dialogs = {
     error:{
         choice: false,
         name: "System",
-        text: ["[No tienes el objeto necesario"],
+        text: ["[No tienes el objeto necesario]"],
         nextNode: [null],
         action: () => { }
+    },
+    //Dialgos NPC tienda comprar
+    StoreNpc0:{
+         choice: true,
+        name: "System",
+        text: ["Ten mucho cuidado en shibuya,","Sobretodo si eres nuevo por aquí","Hay muchos robos","[A: Irse     B:Irse con aura]"],
+        nextNode: [null],
+        action: () => { 
+            return 6767;
+        }
+    },
+       StoreNpc1:{
+         choice: true,
+        name: "System",
+        text: ["Te recomiendo que tras visitar el cruce de shibuya, vayas al 'Callejón de TekeTeke' ","¡DA MUCHO MIEDO!","[A: Irse     B:Irse con aura]"],
+        nextNode: [null],
+        action: () => { return 6767;}
+    },
+       StoreNpc2:{
+         choice: true,
+        name: "System",
+        text: ["Si tras jugar muchos videojuegos en el arcade te da sed, ve a la tienda de conveniencia","¡Seguro que encuentras algo para refrescarte!","[A: Irse     B:Irse con aura]"],
+        nextNode: [null],
+        action: () => {return 6767; }
+    },
+       StoreNpc3:{
+         choice: true,
+        name: "System",
+        text: ["UFFF a estas horas cualquiera tiene muchísima hambre","Ojalá poder coger comida en la tienda de conveniencia y luego viciarme en el arcade","[A: Irse     B:Irse con aura]"],
+        nextNode: [null],
+        action: () => {return 6767; }
     },
 
     'continue?':{

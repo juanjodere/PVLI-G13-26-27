@@ -14,14 +14,13 @@ export class shopScene extends Phaser.Scene {
     init(data){
 
         // Se usan en esta escena
-
-        this.dialog = data.startingDialog;
         this.misionCompleted = data.misionCompleted;
         this.globalAura = data.globalAura;
         this.inventory = data.inventory;
         this.professor = data.character;
         this.locationBackground = data.background;
         this.levelsCompleted = data.levelsCompleted;
+        
 
         // No se usan en esta escena.
 
@@ -38,8 +37,8 @@ export class shopScene extends Phaser.Scene {
 
         // Arrays de sprites de los objetos, y constantes para las posiciones de los objetos en la tienda.
         {
-            this.missionSprites = ['useCoffee', 'useCase', 'useTacaTaca', 'useWallet'];
-            this.missionDataIDs = ["cafe", "cajaVacia", "tacataca", "wallet"]
+            this.missionSprites = ['useCoffee', 'useCase', 'useTacaTaca'];
+            this.missionDataIDs = ["cafe", "cajaVacia", "tacataca"];
             this.missionObjects = [];
             this.skinSprites = [];
             this.skinObjects = [];
@@ -48,8 +47,7 @@ export class shopScene extends Phaser.Scene {
         // Salir con el escape
         {
             this.input.keyboard.on('keydown-ESC', () => {
-                if(this.isOngoingExit) return;
-                this.isOngoingExit = true;
+               
 
                 this.sound.play('backSound', { volume: 0.5 });
                 // delay para el sfx
@@ -62,10 +60,7 @@ export class shopScene extends Phaser.Scene {
         // Salir con el botón
         this.BackButton = new mapNode(this,35,35,'exitButton',()=>{this.backToMap()}, 2).setOrigin(0.5, 0.5);
 
-        // Crea el NPC
-        {
-
-        }
+       
 
         // Crea los objetos de skins
         {
@@ -74,6 +69,7 @@ export class shopScene extends Phaser.Scene {
             const DIST_ENTRE_SKINS_Y = 0;
             const DELT_ENTRE_SKINS_Y = 480;
             const ESCALA_SKINS = 0.5;
+
 
             for(let i = 0; i < this.skinSprites.length; ++i){
 
@@ -93,22 +89,25 @@ export class shopScene extends Phaser.Scene {
             const DELT_ENTRE_OBJETOS_Y = 280;
             const ESCALA_OBJETOS = 0.5;
 
-            for(let i = 0; i < this.missionSprites.length; ++i){
-
+             // Crea el NPC
+       
+            let i;
+            for(i = 0; i < this.missionSprites.length; ++i){
+                
+                const currentID = this.missionDataIDs[i];
                 this.missionObjects.push(new mapNode(this, DIST_ENTRE_OBJETOS_X * i + DELT_ENTRE_OBJETOS_X,
                     DIST_ENTRE_OBJETOS_Y * i + DELT_ENTRE_OBJETOS_Y, this.missionSprites[i],
                     ()=>{
+                        console.log(currentID);
+                        if(!this.inventory.haveObject(objects[currentID])) {
 
-                        if(!this.inventory.haveObject(objects[this.missionDataIDs[i]])) {
-
-                            this.buyObject(objects[this.missionDataIDs[i]]);
-                            this.SetPurchased(objects[this.missionDataIDs[i]]);
+                            this.buyObject(objects[currentID]);
+                            this.SetPurchased(objects[currentID]);
 
                         } 
                         else{
 
                             this.OnAlreadyPurchased(objects[this.missionDataIDs[i]]);
-
                         }
 
                     },
@@ -119,6 +118,9 @@ export class shopScene extends Phaser.Scene {
                 }
 
             }
+             {
+            this.Npc = new mapNode(this, DIST_ENTRE_OBJETOS_X*(i+1) , DELT_ENTRE_OBJETOS_X+100,'npcWorker',()=>{this.talkToWorker()}, 0.8).setOrigin(0.5, 0.5)
+        }
         
         }
 
@@ -138,11 +140,11 @@ export class shopScene extends Phaser.Scene {
                 if (i == 0) {
                     
                     this.missionObjects[i].nodeRight = this.missionObjects[i + 1];
-                    this.missionObjects[i].nodeLeft = this.missionObjects[this.missionObjects.length - 1];
+                    this.missionObjects[i].nodeLeft = this.BackButton;
                     
                 } else if (i == this.missionObjects.length - 1) {
                     
-                    this.missionObjects[i].nodeRight = this.missionObjects[0];
+                    this.missionObjects[i].nodeRight = this.Npc;
                     this.missionObjects[i].nodeLeft = this.missionObjects[i - 1];
 
                 }
@@ -197,11 +199,14 @@ export class shopScene extends Phaser.Scene {
         // Conexiones del BackButton
         {
             this.BackButton.nodeDown = this.missionObjects[0];
+            this.BackButton.nodeRight = this.missionObjects[0];
+            this.BackButton.nodeLeft = this.Npc;
         }
 
         // Conexiones del NPC
         {
-
+            this.Npc.nodeLeft = this.missionObjects[this.missionObjects.length-1];
+            this.Npc.nodeRight = this.missionObjects[0];
         }
 
     }
@@ -254,6 +259,7 @@ export class shopScene extends Phaser.Scene {
     }
 
     talkToWorker(){
+        let rnd = Math.floor(Math.random() * 4);
 
         this.scene.start('dialogScene', {
 
@@ -264,7 +270,8 @@ export class shopScene extends Phaser.Scene {
             globalAura: this.globalAura,
             initialNode: this.initialNode, text: "",
             background: this.locationBackground,
-            startingDialog: this.startingDialog,
+            condition: "",
+            startingDialog: "StoreNpc"+rnd,
             misionCompleted: this.misionCompleted
 
         });
