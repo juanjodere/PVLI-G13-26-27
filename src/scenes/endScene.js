@@ -11,7 +11,11 @@ export class endScene extends Phaser.Scene{
 
     }
     create(){
-        
+        // se pausa la música del mapa si está sonando
+        let generalBGM = this.registry.get('generalBGM');
+        if (generalBGM) {
+            generalBGM.pause();
+        }
         console.log(this.levelsCompleted);
          console.log(this.inventory);
           console.log(this.globalAura);

@@ -115,6 +115,13 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
             npcKFC: "Coronel",
             npcTrakatra: "Trakatrá"
         }
+        this.npcByLocation ={
+            locationBackgrAlley: "npcTrakatra",
+            locationBackgrCrossing: "npcThief",
+            locationBackgrSixSeven: "npcWorker",
+            locationBackgrArcade: "npcKFC",
+            AuraBG: "Kojima"
+        }
 
         //Controles
         this.enter = scene.input.keyboard.addKey('ENTER');
@@ -131,7 +138,7 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
             this.npc = scene.add.image(400,250,this.npcByNodeName[this.node.name]).setScale(0.8);
             this.npc.setDepth(-5);   
         }
-        this.updateSpeaker();
+        this.updateSpeaker(); // cualquier cosa que falte
 
         scene.add.existing(this);
     }
@@ -161,16 +168,37 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
     // etiqueta para que se actualice si cambia el personaje
     updateSpeaker() {
         if (!this.node) return;
-        if (this.node.name === "Jugador") {
-            this.speakerLabel.setText(this.teacher);
-            this.npc.setTexture(this.teacher + "NPC");
-            this.npc.setPosition(400, 300);
-            this.npc.setScale(0.7);
-        } else {
-            this.speakerLabel.setText(this.npcByNodeName[this.node.name]);
-            this.npc.setTexture(this.node.name);
-            this.npc.setPosition(400, 250);
-            this.npc.setScale(0.8);
+        if (this.node.choice){
+            if(this.scene.background === 'AuraBG'){
+                this.speakerLabel.setText(this.node.name);
+                this.npc.setTexture('Kojima');
+                this.npc.setPosition(400, 200);
+                this.npc.setScale(1.4);
+            }else{
+                this.speakerLabel.setText(this.teacher);
+                this.npc.setTexture(this.node.name);
+                this.npc.setPosition(400, 250);
+                this.npc.setScale(0.8);
+            }
+        }else{
+            if (this.node.name === "Jugador") {
+                this.speakerLabel.setText(this.teacher);
+                this.npc.setTexture(this.teacher + "NPC");
+                this.npc.setPosition(400, 300);
+                this.npc.setScale(0.7);
+            }
+            else if(this.node.name === "System"){
+                this.speakerLabel.setText(this.node.name);
+                this.npc.setTexture(this.npcByLocation[this.scene.background]);
+                this.npc.setPosition(400, 250);
+                this.npc.setScale(0.8);
+            }
+            else {
+                this.speakerLabel.setText(this.npcByNodeName[this.node.name]);
+                this.npc.setTexture(this.node.name);
+                this.npc.setPosition(400, 250);
+                this.npc.setScale(0.8);
+            }
         }
     }
 
@@ -222,6 +250,7 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
                 this.index = 0;
                 this.internalIndex = 0;
                 this.text.text = "";
+                this.updateSpeaker();
                 }
 
 

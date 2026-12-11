@@ -13,8 +13,12 @@ export class MainMenuScene extends Phaser.Scene
 
    create(){
       //musica de fondo
-      if(!this.sound.get('mainMenuSong')){
-         this.sound.play('mainMenuSong', { volume: 0.5, loop: true });
+      let menuMusic = this.sound.get('mainMenuSong');
+      if (!menuMusic) {
+         menuMusic = this.sound.add('mainMenuSong', { volume: 0.5, loop: true });
+      }
+      if (!menuMusic.isPlaying) {
+         menuMusic.play({ volume: 0.5, loop: true });
       }
 
       //Añadimos la imagen del fondo
@@ -40,8 +44,9 @@ export class MainMenuScene extends Phaser.Scene
       StartButton.on('pointerdown',() => {
          this.sound.play('enterSound', { volume: 0.5 });
          // se para la música de fondo
-         if(this.sound.get('mainMenuSong')){
-            this.sound.get('mainMenuSong').stop();
+         const menuMusic = this.sound.get('mainMenuSong');
+         if (menuMusic && menuMusic.isPlaying) {
+            menuMusic.stop();
          }
          const lvls = new locationsRegister();
 

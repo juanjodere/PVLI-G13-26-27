@@ -77,7 +77,6 @@ export class bootScene extends Phaser.Scene {
         }
         // otros bottones
         {
-        this.load.image('BackButton','./assets/MainMenuSceneAssets/BackButton.jpg');
         this.load.image('exitButton','./assets/MainMenuSceneAssets/exitButton.png');
         this.load.image('lvl1Button','./assets/MainMenuSceneAssets/lvl1Button.png');
         this.load.image('lvl2Button','./assets/MainMenuSceneAssets/lvl2Button.png');

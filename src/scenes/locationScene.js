@@ -83,12 +83,19 @@ export class locationScene extends Phaser.Scene {
 
         if (npcByLocation[this.locationBackground]) {
             this.auxname = npcByLocation[this.locationBackground];
-        } else {
+        }
+        else if (this.locationBackground === 'AuraBG'){
+            this.auxname = 'Kojima'
+        } 
+        else {
             this.node = dialogs[this.startingDialog];
             this.auxname = (this.node.name === "Jugador") ? this.professor + "NPC" : this.node.name;
         }
 
-        this.TextButton = new mapNode(this,250,600,this.auxname,()=>{this.loadTextScene()}, 2.167) //this.add.image(200, 200, 'BackButton').setOrigin(0, 0).setInteractive();
+        this.textButtonScale = (this.locationBackground === 'AuraBG') ? 4 : 2.167;
+        this.textButtonX = (this.locationBackground === 'AuraBG') ? 400 : 250;
+        this.textButtonY = (this.locationBackground === 'AuraBG') ? 750 : 600;
+        this.TextButton = new mapNode(this,this.textButtonX,this.textButtonY,this.auxname,()=>{this.loadTextScene()}, this.textButtonScale) //this.add.image(200, 200, 'BackButton').setOrigin(0, 0).setInteractive();
         this.TextButton.setOrigin(0.5,1)
         //this.misionIndicator = new misionIndicator(this,400,200,'alert','',()=>{return this.levelsCompleted.checkMisionCondition(this.mision) && !this.misionCompleted[auxmision.index] })
         

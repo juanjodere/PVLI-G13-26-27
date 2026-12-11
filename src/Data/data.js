@@ -3,7 +3,7 @@ import item from "../objects/item.js";
 export const dialogs = {
     error:{
         choice: false,
-        name: "Jugador",
+        name: "System",
         text: ["[No tienes el objeto necesario"],
         nextNode: [null],
         action: () => { }
@@ -11,9 +11,9 @@ export const dialogs = {
 
     'continue?':{
         choice: true,
-        name:"Kojima",
+        name:"System",
         text: ["Ya has reunido el suficiente aura para ir con kojima","Pero,¿será suficiente para impresionarle?","Si decides continuar y encontrarte con kojima no podrás volver",
-            "¿Deseas continuar?","[A:SI      B:NO]"
+            "¿Deseas continuar?","A:SI      B:NO"
         ],
         nextNode: [null],
         action: (option) => {
@@ -32,25 +32,21 @@ export const dialogs = {
         nextNode: [null],
         action: () => { }
     },
-    shibuyaDial02mision: {
+    shibuyaDial03mision: {
         choice: false,
         name: "Jugador",
         text: ["[Te quitaron la cartera]", "¡OYE A DONDE VAS!", "Anda se le ha caido algo", "[Encontraste 'Job Aplication']"],
         nextNode: ["shibuyaDial01"],
         action: (option) => { }
     },
-    shibuyaDial01mision: {
-        //PONER ERROR DE OBJETO NULO
+    shibuyaDial02mision:{
         choice: true,
         name: "npcThief",
-        text: ["Booohoo", "TURBO PAPEADO", "Dame la cartera anda", "[A:Dar    B:Negarse]"],
-        nextNode: ["shibuyaDial02mision","error"],
+        text: ["A:Dar    B:Negarse"],
+        nextNode: ["shibuyaDial03mision","error"],
         action: (option,inventory,misionCondition) => {
             //Quitar Cartera
             //Añadir Job Aplication
-        
-            
-
             if(inventory.haveObject(objects["wallet"])){
                 inventory.removeObject(objects["wallet"]);
                 inventory.addObject(objects["jobAplication"]);
@@ -60,10 +56,17 @@ export const dialogs = {
             else
             {
                 return 1;
-            }
-            
+            }            
         }
+    },
 
+    shibuyaDial01mision: {
+        //PONER ERROR DE OBJETO NULO
+        choice: false,
+        name: "npcThief",
+        text: ["Booohoo", "TURBO PAPEADO", "Dame la cartera anda"],
+        nextNode: ["shibuyaDial02mision"],
+        action: (option)=> {}
     },
 
     //Dialogos Callejón //DONE
@@ -215,7 +218,7 @@ export const dialogs = {
     arcadeDial01mision: {
         choice: true,
         name: "npcKFC",
-        text: ["Buenas Buenas", "¿Has venido a las batallas de aura?", "A:Sipirili :3     B:Noporolo UnU"],
+        text: ["Buenas Buenas", "¿Has venido a las batallas de aura?", "A: Sipirili :3     B: Noporolo UnU"],
         nextNode: [null, "arcadeDial02"],
         action: (option) => {
             if (option) {
@@ -250,9 +253,7 @@ export const dialogs = {
         choice: true,
         name: "npcWorker",
         text: ["Si, estoy bastante cansado",
-            "tengo mucha carga de trabajo por la universidad",
-            "ᵗᵒᵈᵒ ᵖᵃʳᵃ ᵃᶜᵃᵇᵃʳ ᵉⁿ ˡᵃ ᶜᵒˡᵃ ᵈᵉˡ ᵖᵃʳᵒ ...",
-            "Aunque bueno, espero que mientras todos están distraidos con las batallas de aura, pueda descansar un poco", "A:[Ofrecer Café]      B:Oh, bueno espero que puedas descansar"],
+            "Aunque bueno, espero que mientras todos están distraidos con las batallas de aura, pueda descansar un poco", "A: [Ofrecer Café] \n B: Oh, bueno espero que puedas descansar"],
         nextNode: [null, "sixSevenDial04mision","error"],
         action: (option,inventory) => {
             if (option) {
@@ -277,7 +278,7 @@ export const dialogs = {
     sixSevenDial02mision: {
         choice: true,
         name: "Jugador",
-        text: ["A:Pareces cansado      b:Nada"],
+        text: ["A: Pareces cansado      b: Nada"],
         nextNode: [null, "sixSevenDial03mision"],
         action: (option) => {
             if (option) {
@@ -292,7 +293,7 @@ export const dialogs = {
     sixSevenDial01mision: {
         choice: false,
         name: "npcWorker",
-        text: ["oh,hola", "¿necesitas algo?"],
+        text: ["Oh,hola", "¿necesitas algo?"],
         nextNode: ["sixSevenDial02mision"],
         action: () => { }
 
