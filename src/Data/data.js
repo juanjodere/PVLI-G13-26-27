@@ -59,7 +59,6 @@ export const dialogs = {
             }            
         }
     },
-
     shibuyaDial01mision: {
         //PONER ERROR DE OBJETO NULO
         choice: false,
@@ -72,12 +71,12 @@ export const dialogs = {
     //Dialogos Callejón //DONE
     alleyDial01: {
         choice: false,
-        name: "Jugador",
-        text: ["uʰuₕuʰuₕuʰuₕ", "...", "Mejor me voy"],
+        name: "npcTrakatra",
+        text: ["♫♫♫ ♫♫♫♫ ♫♫♫", "♫ Trakanavidad ♫", "♫ Trakanavidad ~♫", "♫♫♫ ♫♫♫♫ ♫♫♫"],
         nextNode: [null],
         action: (option) => { }
     },
-    alleyDial05mision: {
+    alleyDial09mision: {
         choice: false,
         name: "npcTrakatra",
         text: ["[Diste 'Taca Taca' a Trakatrá]",
@@ -85,44 +84,46 @@ export const dialogs = {
             "Pero bueno cada quien con lo suyo",
             "Espero que a Teke Teke le vaya bien",
             "Toma esto por las molestias",
-            "[Recibiste Kit de Trakatrá]"],
+            "[Recibiste 'Trakatrá asalto al boyberry' para la ds]"],
         nextNode: [null],
         action: (option) => { }
     },
-    alleyDial04mision: {
-        //PONER ERROR DE OBJETO NULO
+    alleyDial08mision: {
         choice: true,
         name: "npcTrakatra",
-        text: ["¡SÍ,ESA!", "Coge y me dice que si necesito mis piernas", "Y yo en plan, po' si tía", "Aunque me sentí un poco mal por ella", "A:[Ofrecer TacaTaca]    B:Menuda locura"],
-        nextNode: [null, "alleyDial05mision","error"],
+        text: ["A: Ofrecer TacaTaca    B: Menuda locura"],
+        nextNode: [null, "alleyDial09mision","error"],
         action: (option,inventory) => {
             if (option) {
                 if(inventory.haveObject(objects["tacataca"])){
-                 inventory.removeObject(objects["tacataca"]);
-                inventory.addObject(objects["trakatra"]);
-                misionCondition[1] = true;
-                return 1;
-                
+                    inventory.removeObject(objects["tacataca"]);
+                    inventory.addObject(objects["trakatra"]);
+                    misionCondition[1] = true;
+                    return 1;
                 }
                 //Quitar tacataca y dar ds
                 else{
-                return 2;
+                    return 2;
                 }
             }
             else {
                 return 0;
             }
-
         }
     },
-    alleyDial03mision: {
+    alleyDial07mision: {
+        //PONER ERROR DE OBJETO NULO
+        choice: false,
+        name: "npcTrakatra",
+        text: ["¡SÍ,ESA!", "Coge y me dice que si necesito mis piernas", "Y yo en plan, po' si tía", "Aunque me sentí un poco mal por ella"],
+        nextNode: ["alleyDial08mision"],
+        action: (option) => { }
+    },
+    alleyDial06mision:{
         choice: true,
         name: "npcTrakatra",
-        text: ["Pues mira amor",
-            "Yo es que había venido aquí a ver el nuevo boyberry de Shibuya",
-            "Pero en la estación me encontré a una chica",
-            "¡Sin la mitad inferior!", "[A:¡¿TEKE TEKE?!     B:¿QUE MIEDO,ME VOY!"],
-        nextNode: [null, "alleyDial04mision"],
+        text: ["A: ¡¿TEKE TEKE?!    B: ¿QUE MIEDO, ME VOY!"],
+        nextNode: [null, "alleyDial07mision"],
         action: (option) => {
             if (option) {
                 return 1;
@@ -132,11 +133,21 @@ export const dialogs = {
             }
         }
     },
-    alleyDial02mision: {
+    alleyDial05mision: {
+        choice: false,
+        name: "npcTrakatra",
+        text: ["Pues mira amor",
+            "Yo es que había venido aquí a ver el nuevo boyberry de Shibuya",
+            "Pero en la estación me encontré a una chica",
+            "¡Sin la mitad inferior!"],
+        nextNode: ["alleyDial06mision"],
+        action: (option) => { }
+    },
+    alleyDial04mision: {
         choice: true,
         name: "npcTrakatra",
-        text: ["[A:Continua       B:No me interesa"],
-        nextNode: [null, "alleyDial03mision"],
+        text: ["A: Continua       B: No me interesa"],
+        nextNode: [null, "alleyDial05mision"],
         action: (option) => {
             if (option) {
                 return 1
@@ -146,10 +157,24 @@ export const dialogs = {
             }
         }
     },
+    alleyDial03mision:{
+        choice: false,
+        name: "npcTrakatra",
+        text: ["El mismísimo", "BUAH TIO TENGO UN PROBLEMÓN"],
+        nextNode: ["alleyDial04mision"],
+        action: (option) => { }
+    },
+    alleyDial02mision:{
+        choice: false,
+        name: "Jugador",
+        text: ["Ostiaaa si es Trakatrá"],
+        nextNode: ["alleyDial03mision"],
+        action: (option) => { }
+    },
     alleyDial01mision: {
         choice: false,
         name: "npcTrakatra",
-        text: ["Holiwiiiis", "Hostia si es Trakatrá", "El mismísimo,BUAH TIO TENGO UN PROBLEMÓN"],
+        text: ["Holiwiiiis"],
         nextNode: ["alleyDial02mision"],
         action: (option) => { }
     },
@@ -158,28 +183,22 @@ export const dialogs = {
     arcadeDial01: {
         choice: false,
         name: "npcKFC",
-        text: ["Buenas", "!Bienvenido al arcade¡", "Consejo del día, en tu ordenador 'Doors' presiona ctrl + shift + alt + door + L"],
+        text: ["Buenas", "Bienvenido al arcade!!", "¿Has visto los memes de la cuenta de twitter de KFC_ES?", "Bueno, pollo pollo"],
         nextNode: [null],
         action: (option) => { }
     },
-    arcadeDial04: {
+    arcadeDial07mision: {
         choice: false,
         name: "npcKFC",
         text: ["Pues mira, es tu día de suerte", "[Perdiste 'Caja vacia']", "[Recibiste 'Disco de pollo]", "¡Disfrutalo!"],
         nextNode: [null],
         action: (option) => { }
     },
-    arcadeDial03: {
-        //PONER ERROR DE OBJETO NULO
+    arcadeDial06mision: {
         choice: true,
         name: "npcKFC",
-        text: ["¿Kojima?", "Buah, ese tio es un crack", "Es un fiel defensor del formato físico ",
-            "De hecho hicimos un post en la empresa",
-            "¿Qué empresa?", "Phoenix Fried Chicken",
-            "Hicimos un post de broma mostrando un CD de pollo",
-            "Mira que chulo",
-            "A:Anda pues justo tengo aquí una caja vacía      B:Qué chulo, bueno me voy que me cierran el estanco"],
-        nextNode: [null, "arcadeDial04","error"],
+        text: ["A:Anda pues justo tengo aquí una caja vacía\nB:Qué chulo, bueno me voy que me cierran el estanco"],
+        nextNode: [null, "arcadeDial07mision","error"],
         action: (option,inventory) => {
             if (option) {
                  if(inventory.haveObject(objects["cajaVacia"])){
@@ -187,7 +206,6 @@ export const dialogs = {
                 inventory.addObject(objects["disco"]);
                 misionCondition[2] = true;
                 return 1;
-                
                 }
                 //Quitar tacataca y dar ds
                 else{
@@ -198,13 +216,45 @@ export const dialogs = {
                 return 0;
             }
         }
-
     },
-    arcadeDial02: {
+    arcadeDial05mision: {
+        choice: false,
+        name: "npcKFC",
+        text: ["¿Kojima?", "Buah, ese tío es un crack", "Es un fiel defensor del formato físico ",
+            "De hecho le hicimos un post en nuestra cuenta de twitter",
+            "En honor al formato físico, si traes una caja vacía de algún juego te damos un replacement disk de pollo",
+            "Y queríamos que Kojima aceptase nuestro regalo, así que le etiquetamos en el post"
+        ],
+        nextNode: ["arcadeDial06mision"],
+        action: (option) => { }
+    },
+    arcadeDial04mision: {
         choice: true,
         name: "npcKFC",
-        text: ["¡Esa es la actitud!", "Te gustan los videojuegos,¿verdad?", "Si no porque estarías aquí", "A:Pues claro, SOY SUPER FAN DE KOJIMA    B:Si, me voy a jugar"],
-        nextNode: [null, "arcadeDial03"],
+        text: ["A: Pues claro, SOY SUPER FAN DE KOJIMA\nB: Sí, me voy a jugar"],
+        nextNode: [null, "arcadeDial05mision"],
+        action: (option) => {
+            if (option) {
+                return 1;
+            }
+            else {
+                return 0;
+            }
+        }       
+    },
+    arcadeDial03mision: {
+        choice: false,
+        name: "npcKFC",
+        text: ["¡Esa es la actitud!", "Te gustan los videojuegos, ¿verdad?", "Si no por qué estarías aquí"],
+        nextNode: ["arcadeDial04mision"],
+        action: (option) => { }
+
+    },
+    arcadeDial02mision: {
+        choice: true,
+        name: "npcKFC",
+        text: ["A: Sipirili :3      B: Noporolo UnU"],
+        nextNode: [null, "arcadeDial03mision"],
         action: (option) => {
             if (option) {
                 return 1;
@@ -213,48 +263,37 @@ export const dialogs = {
                 return 0;
             }
         }
-
     },
     arcadeDial01mision: {
-        choice: true,
+        choice: false,
         name: "npcKFC",
-        text: ["Buenas Buenas", "¿Has venido a las batallas de aura?", "A: Sipirili :3     B: Noporolo UnU"],
-        nextNode: [null, "arcadeDial02"],
-        action: (option) => {
-            if (option) {
-                return 1;
-            }
-            else {
-                return 0;
-            }
-        }
-
+        text: ["Buenas Buenas", "¿Has venido a las batallas de aura?"],
+        nextNode: ["arcadeDial02mision"],
+        action: (option) => { }
     },
 
     //Dialogos SevenSixSeven
     sixSevenDial01: {
         choice: false,
         name: "npcWorker",
-        text: ["Bienvenido a SevenSixSeven", "¿O era SixSevenEleven", "ᵐᶦʳᵃ ᵘⁿᵃ ᵗᵒⁿᵗᵉʳᶦ́ᵃ ᵐᵃ́ˢ ʸ ᵈᵉʲᵒ ˡᵃ ᶜᵃʳʳᵉʳᵃ"],
+        text: ["Bienvenido a SevenSixSeven", "¿O era SixSevenEleven?", "ᵐᶦʳᵃ ᵘⁿᵃ ᵗᵒⁿᵗᵉʳᶦ́ᵃ ᵐᵃ́ˢ ʸ ᵈᵉʲᵒ ˡᵃ ᶜᵃʳʳᵉʳᵃ"],
+        nextNode: [null],
+        action: () => { }
+
+    },
+    sixSevenDial05mision: {
+        choice: false,
+        name: "npcWorker",
+        text: ["Oh, muchas gracias", "toma esto en agradecimiento", "[Recibiste Sushi Kawaii]"],
         nextNode: [null],
         action: () => { }
 
     },
     sixSevenDial04mision: {
-        choice: false,
-        name: "npcWorker",
-        text: ["Oh,muchas gracias", "toma esto en agradecimiento", "[Recibiste Sushi Kawaii]"],
-        nextNode: [null],
-        action: () => { }
-
-    },
-    sixSevenDial03mision: {
-        //PONER ERROR DE OBJETO NULO
         choice: true,
         name: "npcWorker",
-        text: ["Si, estoy bastante cansado",
-            "Aunque bueno, espero que mientras todos están distraidos con las batallas de aura, pueda descansar un poco", "A: [Ofrecer Café] \n B: Oh, bueno espero que puedas descansar"],
-        nextNode: [null, "sixSevenDial04mision","error"],
+        text: ["A: [Ofrecer Café]\nB: Oh, bueno espero que puedas descansar"],
+        nextNode: [null, "sixSevenDial05mision","error"],
         action: (option,inventory) => {
             if (option) {
                  if(inventory.haveObject(objects["cafe"])){
@@ -273,11 +312,18 @@ export const dialogs = {
                 return 0;
             }
         }
-
+    },
+    sixSevenDial03mision: {
+        choice: false,
+        name: "npcWorker",
+        text: ["Si, estoy bastante cansado",
+            "Aunque bueno, espero que mientras todos están distraidos con las batallas de aura, pueda descansar un poco"],
+        nextNode: ["sixSevenDial04mision"],
+        action: (option) => { }
     },
     sixSevenDial02mision: {
         choice: true,
-        name: "Jugador",
+        name: "npcWorker",
         text: ["A: Pareces cansado      b: Nada"],
         nextNode: [null, "sixSevenDial03mision"],
         action: (option) => {
@@ -293,14 +339,11 @@ export const dialogs = {
     sixSevenDial01mision: {
         choice: false,
         name: "npcWorker",
-        text: ["Oh,hola", "¿necesitas algo?"],
+        text: ["Oh, hola", "¿necesitas algo?"],
         nextNode: ["sixSevenDial02mision"],
         action: () => { }
 
     },
-
-
-
 }
 export const misionCondition = {
 
