@@ -1,7 +1,7 @@
 import { dialogs } from "../Data/data.js";
 
 export default class dialogManager extends Phaser.GameObjects.Sprite {
-    constructor(scene, x, y, dialogBox, dialogNode,teacher) {
+    constructor(scene, x, y, dialogBox, dialogNode, teacher) {
         super(scene, x, y, dialogBox);
         this.setVisible(false);
 
@@ -109,13 +109,13 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
         }).setOrigin(0.5).setDepth(2);
 
         // nombre de los npcs
-        this.npcByNodeName ={
+        this.npcByNodeName = {
             npcThief: 'Ladroncete',
             npcWorker: "Trabajador 7sixseven",
             npcKFC: "Coronel",
             npcTrakatra: "Trakatrá"
         }
-        this.npcByLocation ={
+        this.npcByLocation = {
             locationBackgrAlley: "npcTrakatra",
             locationBackgrCrossing: "npcThief",
             locationBackgrSixSeven: "npcWorker",
@@ -128,15 +128,13 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
         this.cursors = scene.input.keyboard.createCursorKeys();
 
         // sprite y name tag
-        if(this.node.name == "Jugador")
-        {
-            this.npc = scene.add.image(400,300,teacher+"NPC").setScale(0.7);
+        if (this.node.name == "Jugador") {
+            this.npc = scene.add.image(400, 300, teacher + "NPC").setScale(0.7);
             this.npc.setDepth(-5);
         }
-        else
-        {
-            this.npc = scene.add.image(400,250,this.npcByNodeName[this.node.name]).setScale(0.8);
-            this.npc.setDepth(-5);   
+        else {
+            this.npc = scene.add.image(400, 250, this.npcByNodeName[this.node.name]).setScale(0.8);
+            this.npc.setDepth(-5);
         }
         this.updateSpeaker(); // cualquier cosa que falte
 
@@ -168,26 +166,26 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
     // etiqueta para que se actualice si cambia el personaje
     updateSpeaker() {
         if (!this.node) return;
-        if (this.node.choice){
-            if(this.scene.background === 'AuraBG'){
+        if (this.node.choice) {
+            if (this.scene.background === 'AuraBG') {
                 this.speakerLabel.setText(this.node.name);
                 this.npc.setTexture('Kojima');
                 this.npc.setPosition(400, 200);
                 this.npc.setScale(1.4);
-            }else{
+            } else {
                 this.speakerLabel.setText(this.teacher);
                 this.npc.setTexture(this.node.name);
                 this.npc.setPosition(400, 250);
                 this.npc.setScale(0.8);
             }
-        }else{
+        } else {
             if (this.node.name === "Jugador") {
                 this.speakerLabel.setText(this.teacher);
                 this.npc.setTexture(this.teacher + "NPC");
                 this.npc.setPosition(400, 300);
                 this.npc.setScale(0.7);
             }
-            else if(this.node.name === "System"){
+            else if (this.node.name === "System") {
                 this.speakerLabel.setText(this.node.name);
                 this.npc.setTexture(this.npcByLocation[this.scene.background]);
                 this.npc.setPosition(400, 250);
@@ -220,37 +218,49 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
             }
             else {
                 //Comprobación cuando hemos terminado de leer el array de texto del nodo actual y queremos pasar al siguiente
-                
+
                 //Leemos la función que nos devuelve un index
                 let index = 0;
                 if (this.node.choice) {
-                      index = this.node.action(this.choosenOption,this.scene.inventory,this.scene.misionCompleted);
+                    index = this.node.action(this.choosenOption, this.scene.inventory, this.scene.misionCompleted);
                 }
-                
+
                 //Comprobación para ver que no se haya llamado al final del juego (es un 67 porque le da aura)
-                if(index == 67)
-                {
-                    this.scene.scene.start('endScene',{
-                        levelsCompleted:this.scene.levelsCompleted,
-                        inventory:this.scene.inventory,
-                        globalAura:this.scene.globalAura
+                if (index == 67) {
+                    this.scene.scene.start('endScene', {
+                        levelsCompleted: this.scene.levelsCompleted,
+                        inventory: this.scene.inventory,
+                        globalAura: this.scene.globalAura
                     })
                     return;
                 }
+                //Comprobación para ver si venimos de la escena de tienda
+                if (index == 6767) {
+                    this.scene.scene.start('shopScene', {
+                        character: this.scene.professor, skin: this.scene.skin, inventory: this.scene.inventory,
+                        globalAura: this.scene.globalAura,
+                        locationNode: this.scene.locationNode,
+                        levelsCompleted: this.scene.levelsCompleted
+                        , background: this.scene.background,
+                        level: this.scene.level,
+                        startingDialog: this.scene.startingDialog,
+                        mision: this.scene.mision,
+                        misionCompleted: this.scene.misionCompleted
+                    });
+                }
 
                 //Vemos cual es el siguiente nodo según el indice y comprobames que no sea nulo, si es nulo volvemos
-                if(this.node.nextNode[index] == null)
-                {
+                if (this.node.nextNode[index] == null) {
                     this.scene.backToLocationScene();
                 }
-                else{
-                //asignamos el siguiente nodo y limpiamos las variables en caso de haber otro nodo
-                this.node = dialogs[this.node.nextNode[index]];
-                this.maxIndex = this.node.text.length;
-                this.index = 0;
-                this.internalIndex = 0;
-                this.text.text = "";
-                this.updateSpeaker();
+                else {
+                    //asignamos el siguiente nodo y limpiamos las variables en caso de haber otro nodo
+                    this.node = dialogs[this.node.nextNode[index]];
+                    this.maxIndex = this.node.text.length;
+                    this.index = 0;
+                    this.internalIndex = 0;
+                    this.text.text = "";
+                    this.updateSpeaker();
                 }
 
 
@@ -293,8 +303,8 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
             this.optionA.setAlpha(this.choosenOption ? 1 : 0.75);
             this.optionB.setAlpha(!this.choosenOption ? 1 : 0.75);
         }
-       this.optionA.visible = this.node.choice && this.index == this.maxIndex - 1 ;
-       this.optionB.visible = this.node.choice && this.index == this.maxIndex - 1;
+        this.optionA.visible = this.node.choice && this.index == this.maxIndex - 1;
+        this.optionB.visible = this.node.choice && this.index == this.maxIndex - 1;
 
     }
 }
