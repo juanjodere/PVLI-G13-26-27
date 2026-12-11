@@ -22,6 +22,7 @@ export default class danceManager extends Phaser.Physics.Arcade.Sprite {
         this.topHealth = this.level.health; // Vida del jugador
         this.health = this.topHealth;
         this.auraToGive = this.level.aura;
+        this.moneyToGive = this.level.money;
         //SongController
         this.levelIsCompleted = isCompleted;
         this.songIndex = 0;

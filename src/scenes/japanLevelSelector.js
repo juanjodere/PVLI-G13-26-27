@@ -191,7 +191,6 @@ export class japanLevelSelector extends Phaser.Scene {
         auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT, AURA_BAR_HEIGHT - 2 * 8);
 
         const fire = this.add.image(20, 5, 'fire').setOrigin(0, 0).setScale(0.055).setDepth(UI_DEPTH + 0.3);
-        
 
         const moneyBelowBox = this.add.graphics().setDepth(UI_DEPTH + 0.1);
         moneyBelowBox.fillStyle(0xe4ffe4, 0.9);
@@ -203,9 +202,9 @@ export class japanLevelSelector extends Phaser.Scene {
 
         const moneySymbol = this.add.image(TOTAL_AURA_BAR_LENGHT + AURA_BAR_X + MONEY_AURA_OFFSET - 2.5, AURA_BAR_Y + 15, 'yen').setOrigin(0.5, 0.5).setScale(0.155).setDepth(UI_DEPTH + 0.5);
 
-        const money = this.add.text(TOTAL_AURA_BAR_LENGHT + AURA_BAR_X + MONEY_AURA_OFFSET + 20, AURA_BAR_Y + 3, this.inventory.getMoney(), {"color": '0xfffff', "fontSize": 25}).setDepth(UI_DEPTH + 0.5);
+        this.money = this.add.text(TOTAL_AURA_BAR_LENGHT + AURA_BAR_X + MONEY_AURA_OFFSET + 20, AURA_BAR_Y + 3, this.inventory.getMoney(), {"color": '0xfffff', "fontSize": 25}).setDepth(UI_DEPTH + 0.5);
 
-        money.setScrollFactor(0);
+        this.money.setScrollFactor(0);
         moneySymbol.setScrollFactor(0);
         moneyBox.setScrollFactor(0);
         moneyBelowBox.setScrollFactor(0);
@@ -323,6 +322,10 @@ export class japanLevelSelector extends Phaser.Scene {
         }
     }
     updateAuraBar() {
+        console.log(this.inventory.getMoney());
+
+        this.money = this.add.text(TOTAL_AURA_BAR_LENGHT + AURA_BAR_X + MONEY_AURA_OFFSET + 20, AURA_BAR_Y + 3, this.inventory.getMoney(), {"color": '0xfffff', "fontSize": 25}).setDepth(UI_DEPTH + 0.5)
+
         if (this.globalAura <= 100) auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT + MIN_AURA_BAR_LENGHT * this.globalAura, AURA_BAR_HEIGHT - 2 * 8);
     }
 

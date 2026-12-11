@@ -277,9 +277,9 @@ export class songScene extends Phaser.Scene {
         
         if (!this.danceManager.levelIsCompleted) {
             this.globalAura += this.danceManager.auraToGive;
+            this.inventory.addMoney(this.danceManager.moneyToGive);
             this.levelsCompleted.completeLevelOnLocation(this.danceManager.level.levelZone, this.danceManager.level.levelNumber);
         }
-        console.log(this.globalAura);
         this.backToLocation();
     }
 

@@ -444,7 +444,8 @@ export const levels = {
             '', 'r.', '', 'l.', '', 'r', 'l', '', 'u', 'd.', '','r','l', '', 'd.','u.','','u','u'
         ],
         music: "arcade1Song",
-        aura: 10,
+        aura: 40,
+        money: 10,
         health: 10,
         background: 'battleBackgrArcade',
         bgScale: 0.2
@@ -461,7 +462,8 @@ export const levels = {
             '', 'u', '', 'd.', '', '', 'd.', '', '', '', ''
         ],
         music: "arcade2Song",
-        aura: 10,
+        aura: 40,
+        money: 10,
         health: 10,
         background: 'battleBackgrArcade',
         bgScale: 0.2
@@ -525,7 +527,8 @@ export const levels = {
             
         ],
         music: "crossingSong",
-        aura: 10,
+        aura: 20,
+        money: 10,
         health: 10,
         background: 'battleBackgrCrossing',
         bgScale: 0.95
@@ -583,7 +586,8 @@ export const levels = {
             ''
         ],
         music: "alleySong",
-        aura: 10,
+        aura: 50,
+        money: 10,
         health: 10,
         background: 'battleBackgrAlley',
         bgScale: 0.17
@@ -640,7 +644,8 @@ export const levels = {
         ],
 
         music: "sevensixseven1Song",
-        aura: 10,
+        aura: 30,
+        money: 10,
         health: 10,
         background: 'battleBackgrSixSeven',
         bgScale: 0.2
@@ -676,7 +681,8 @@ export const levels = {
         ],
         //TODO CAMBIAR CANCION
         music: "sevensixseven2Song",
-        aura: 10,
+        aura: 30,
+        money: 10,
         health: 10,
         background: 'battleBackgrSixSeven',
         bgScale: 0.2
