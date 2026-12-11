@@ -48,7 +48,7 @@ export const dialogs = {
         action: (option,inventory,misionCondition) => {
             //Quitar Cartera
             //Añadir Job Aplication
-            misionCondition[0] = true;
+        
             
 
             if(inventory.haveObject(objects["wallet"])){
