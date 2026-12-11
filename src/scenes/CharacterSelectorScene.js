@@ -31,9 +31,9 @@ export class CharacterSelectorScene extends Phaser.Scene {
         this.selectSong.play();
 
         //Las funciones las pasamos con ()=> porque si no javascript evalua la funcion en lugar de "Guardarla"
-        this.Toni = new mapNode(this, 150, 300, 'ToniDefaultIdle',()=>{selectCharacter(this,"Toni","Default")}, 1.2).setOrigin(0.5, 0.5);
-        this.Pablo = new mapNode(this, 375, 300, 'PabloDefaultIdle',()=>{selectCharacter(this,"Pablo","Default")}, 1.2).setOrigin(0.5, 0.5);
-        this.Isma = new mapNode(this, 600, 300, 'IsmaDefaultIdle',()=>{selectCharacter(this,"Isma","Default")}, 1.2).setOrigin(0.5, 0.5);
+        this.Toni = new mapNode(this, 170, 300, 'ToniDefaultIdle',()=>{selectCharacter(this,"Toni","Default")}, 1.2).setOrigin(0.5, 0.5);
+        this.Pablo = new mapNode(this, 395, 300, 'PabloDefaultIdle',()=>{selectCharacter(this,"Pablo","Default")}, 1.2).setOrigin(0.5, 0.5);
+        this.Isma = new mapNode(this, 620, 300, 'IsmaDefaultIdle',()=>{selectCharacter(this,"Isma","Default")}, 1.2).setOrigin(0.5, 0.5);
        
         this.Toni.nodeRight = this.Pablo;
         this.Toni.nodeLeft = this.Isma;

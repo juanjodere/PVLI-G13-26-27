@@ -34,7 +34,7 @@ export class bootScene extends Phaser.Scene {
         //MainMapBackground
         this.load.image('levelSelectorBG','./assets/ScenesBackgrounds/JapanLevelSelector/japanLevelSelectorMap.png');
         // creditsBackgroung
-        this.load.image('creditsBG', './assets/MainMenuSceneAssets/creditsBackground.png');
+        this.load.image('creditsBG', './assets/MainMenuSceneAssets/creditsBackground.jpg');
         // shopBackground
         this.load.image('DonQuijoteMenu', './assets/ScenesBackgrounds/DonQuijote/donQuijoteMenu.jpg');
         //levelBackgrounds

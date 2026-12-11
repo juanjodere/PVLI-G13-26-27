@@ -36,7 +36,7 @@ export class dialogScene extends Phaser.Scene {
 
     create()
     {
-        this.input.keyboard.on('keydown-ESC', () => {
+        /*this.input.keyboard.on('keydown-ESC', () => {
             if(this.isOngoingExit) return;
             this.isOngoingExit = true;
 
@@ -45,14 +45,14 @@ export class dialogScene extends Phaser.Scene {
             this.time.delayedCall(200, () => {
                 this.backToLocationScene();
             }); 
-        });
+        });//genera conflicto en la tienda*/
         this.SceneBackGround = this.add.image(0, 0, this.background).setOrigin(0, 0);
         this.SceneBackGround.setDepth(-10);
 
         this.dialogManager = new dialogManager(this,400,430,'textBox',this.startingDialog+this.condition,this.professor);
        
         // botón de salir (solo visual)
-        this.add.image(35,35,'exitButton').setOrigin(0.5).setScale(0.7);
+        //this.add.image(35,35,'exitButton').setOrigin(0.5).setScale(0.7);
     }
 
      backToLocationScene() {

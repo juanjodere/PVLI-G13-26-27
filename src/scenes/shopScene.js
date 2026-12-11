@@ -117,7 +117,7 @@ export class shopScene extends Phaser.Scene {
 
             }
              {
-            this.Npc = new mapNode(this, DIST_ENTRE_OBJETOS_X*(i+1) , DELT_ENTRE_OBJETOS_X+100,'npcWorker',()=>{this.talkToWorker()}, 0.8).setOrigin(0.5, 0.5)
+            this.Npc = new mapNode(this,600, 600,'npcWorker',()=>{this.talkToWorker()}, 1.9).setOrigin(0.5, 1)
         }
         
         }
