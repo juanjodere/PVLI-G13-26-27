@@ -120,6 +120,7 @@ export default class dialogManager extends Phaser.GameObjects.Sprite {
             locationBackgrCrossing: "npcThief",
             locationBackgrSixSeven: "npcWorker",
             locationBackgrArcade: "npcKFC",
+            DonQuijoteMenu: "npcWorker",
             AuraBG: "Kojima"
         }
 

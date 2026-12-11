@@ -9,35 +9,42 @@ export const dialogs = {
         action: () => { }
     },
     //Dialgos NPC tienda comprar
-    StoreNpc0:{
-         choice: true,
-        name: "System",
-        text: ["Ten mucho cuidado en shibuya,","Sobretodo si eres nuevo por aquí","Hay muchos robos","[A: Irse     B:Irse con aura]"],
+    StoreExit:{
+        choice: true,
+        name: "npcWorker",
+        text: ["A: Irse     B:Irse con aura"],
         nextNode: [null],
         action: () => { 
             return 6767;
         }
     },
-       StoreNpc1:{
-         choice: true,
+    StoreNpc0:{
+        choice: false,
         name: "System",
-        text: ["Te recomiendo que tras visitar el cruce de shibuya, vayas al 'Callejón de TekeTeke' ","¡DA MUCHO MIEDO!","[A: Irse     B:Irse con aura]"],
-        nextNode: [null],
-        action: () => { return 6767;}
+        text: ["Ten mucho cuidado en shibuya,","Sobretodo si eres nuevo por aquí","Hay muchos robos"],
+        nextNode: ["StoreExit"],
+        action: () => { }
+    },
+    StoreNpc1:{
+         choice: false,
+        name: "System",
+        text: ["Te recomiendo que tras visitar el cruce de shibuya, vayas al 'Callejón de TekeTeke' ","¡DA MUCHO MIEDO!"],
+        nextNode: ["StoreExit"],
+        action: () => { }
     },
        StoreNpc2:{
-         choice: true,
+         choice: false,
         name: "System",
-        text: ["Si tras jugar muchos videojuegos en el arcade te da sed, ve a la tienda de conveniencia","¡Seguro que encuentras algo para refrescarte!","[A: Irse     B:Irse con aura]"],
-        nextNode: [null],
-        action: () => {return 6767; }
+        text: ["Si tras jugar muchos videojuegos en el arcade te da sed, ve a la tienda de conveniencia","¡Seguro que encuentras algo para refrescarte!"],
+        nextNode: ["StoreExit"],
+        action: () => { }
     },
        StoreNpc3:{
-         choice: true,
+         choice: false,
         name: "System",
-        text: ["UFFF a estas horas cualquiera tiene muchísima hambre","Ojalá poder coger comida en la tienda de conveniencia y luego viciarme en el arcade","[A: Irse     B:Irse con aura]"],
-        nextNode: [null],
-        action: () => {return 6767; }
+        text: ["UFFF a estas horas cualquiera tiene muchísima hambre","Ojalá poder coger comida en la tienda de conveniencia y luego viciarme en el arcade"],
+        nextNode: ["StoreExit"],
+        action: () => { }
     },
 
     'continue?':{

@@ -17,13 +17,13 @@ export class endScene extends Phaser.Scene{
             generalBGM.pause();
         }
         console.log(this.levelsCompleted);
-         console.log(this.inventory);
-          console.log(this.globalAura);
+        console.log(this.inventory);
+        console.log(this.globalAura);
 
-          //TODO CONDICIONES DE IMAGEN DE FIN
-          if(this.globalAura){
+        //TODO CONDICIONES DE IMAGEN DE FIN
+        if(this.globalAura){
 
-          }
+        }
         
          this.Background = this.add.image(0, 0, this.locationBackground).setOrigin(0, 0);
          
