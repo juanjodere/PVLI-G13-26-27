@@ -112,9 +112,12 @@ export class shopScene extends Phaser.Scene {
                     ESCALA_OBJETOS)
                 );
 
-                this.missionObjects[i].buyed = this.inventory.haveObject(objects[currentID]);
-                if(this.missionObjects[i].buyed) this.missionObjects[i].alpha = 0.5;
-
+                const node = this.missionObjects[i];
+                node.origX = node.x;
+                node.origY = node.y;
+                node.origScale = ESCALA_OBJETOS;
+                node.buyed = this.inventory.haveObject(objects[currentID]);
+                if (node.buyed) node.setAlpha(0.5);
             }
              {
             this.Npc = new mapNode(this,600, 600,'npcWorker',()=>{this.talkToWorker()}, 1.9).setOrigin(0.5, 1)
@@ -276,54 +279,72 @@ export class shopScene extends Phaser.Scene {
     }
 
     OnNoMoneyToBuy(obj){
+        const item = this.missionObjects[this.missionSprites.findIndex((elem) => elem == obj.sprite)];
+        if (!item) return;
 
-        let item = this.missionObjects[this.missionSprites.findIndex((elem) => elem == obj.sprite)];
-
-        if(!item.buyed){
-            this.tweens.add({
-                targets: item,
-                x: item.x + 10,
-                duration: 200,
-                yoyo: true,
-                repeat: 1,
-                ease: 'Sine.easeInOut',
-            });
-        }
-
-    }
-
-    OnSuccesfullPurchase(obj){
-
-        let item = this.missionObjects[this.missionSprites.findIndex((elem) => elem == obj.sprite)];
+        this.tweens.killTweensOf(item);
+        item.x = item.origX;
 
         this.tweens.add({
             targets: item,
-            y: item.y + 10,
-            scaleX:0.25,
-            scaleY:0.25,
-            duration: 200,
+            x: item.origX + 8,
+            duration: 60,
             yoyo: true,
-            repeat: 1,
+            repeat: 2,
             ease: 'Sine.easeInOut',
+            onComplete: () => {
+                item.x = item.origX;
+            }
         });
+    }
 
-        item.alpha = 0.5;
+    OnSuccesfullPurchase(obj){
+        const item = this.missionObjects[this.missionSprites.findIndex((elem) => elem == obj.sprite)];
+        if (!item) return;
 
+        item.buyed = true;
+        item.setAlpha(0.5);
+
+        this.tweens.killTweensOf(item);
+        item.x = item.origX;
+        item.y = item.origY;
+        item.setScale(item.origScale);
+
+        this.tweens.add({
+            targets: item,
+            y: item.origY - 8,
+            scaleX: item.origScale * 1.15,
+            scaleY: item.origScale * 1.15,
+            duration: 140,
+            yoyo: true,
+            repeat: 0,
+            ease: 'Back.easeOut',
+            onComplete: () => {
+                item.y = item.origY;
+                item.setScale(item.origScale);
+                item.setAlpha(0.5);
+            }
+        });
     }
 
     OnAlreadyHave(obj){
-        let item = this.missionObjects[this.missionSprites.findIndex((elem) => elem == obj.sprite)];
+        const item = this.missionObjects[this.missionSprites.findIndex((elem) => elem == obj.sprite)];
+        if (!item) return;
 
-        if(item.buyed){
+        item.setAlpha(0.5);
+        this.tweens.killTweensOf(item);
+        item.x = item.origX;
 
-            this.tweens.add({
-                targets: item,
-                x: item.x + 5,
-                duration: 200,
-                yoyo: true,
-                repeat: 1,
-                ease: 'Sine.easeInOut',
-            });
-        }
+        this.tweens.add({
+            targets: item,
+            x: item.origX + 5,
+            duration: 60,
+            yoyo: true,
+            repeat: 1,
+            ease: 'Sine.easeInOut',
+            onComplete: () => {
+                item.x = item.origX;
+            }
+        });
     }
 }
