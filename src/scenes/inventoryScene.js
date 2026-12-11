@@ -113,8 +113,14 @@ export class inventoryScene extends Phaser.Scene {
 
         const exitButton = this.add.image(35, 50, 'exitButton').setOrigin(0.5, 0.5).setInteractive();
 
-        exitButton.on('pointerdown',()=>{this.backToMap()});
-        exitButton.on('pointerover',()=>{exitButton.setScale(1.1)});
+        exitButton.on('pointerdown',()=>{
+            this.sound.play('enterSound', { volume: 0.5 });
+            this.backToMap();
+        });
+        exitButton.on('pointerover',()=>{
+            this.sound.play('moveSound', { volume: 0.5 });
+            exitButton.setScale(1.1);
+        });
         exitButton.on('pointerout',()=>{exitButton.setScale(1)});
 
         }

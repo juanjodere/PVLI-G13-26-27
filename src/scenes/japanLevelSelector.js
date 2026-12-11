@@ -324,30 +324,29 @@ export class japanLevelSelector extends Phaser.Scene {
     }
 
     updateUIBar() {
-
         const UIBOX_HEIGHT = this.cameras.main.height / 10;
         const AURA_BAR_X = 50;
         const AURA_BAR_Y = 15;
         const TOTAL_AURA_BAR_LENGHT = this.cameras.main.width / 2;
-        const INI_BAR_LENGHT = TOTAL_AURA_BAR_LENGHT / 20;
-        const MIN_AURA_BAR_LENGHT = (TOTAL_AURA_BAR_LENGHT - INI_BAR_LENGHT * 2) / 100;
         const AURA_BAR_HEIGHT = UIBOX_HEIGHT - AURA_BAR_Y * 2;
-        const MONEY_AURA_OFFSET = 100;
-        const UI_DEPTH = 2;
 
-        console.log(this.inventory.getMoney());
+        const PAD = 8;
+        const INNER_X = AURA_BAR_X + PAD;
+        const INNER_Y = AURA_BAR_Y + PAD;
+        const INNER_HEIGHT = AURA_BAR_HEIGHT - 2 * PAD;
+        const INNER_MAX_WIDTH = TOTAL_AURA_BAR_LENGHT - 2 * PAD;
+        const INI_BAR_LENGHT = Math.min(TOTAL_AURA_BAR_LENGHT / 20, INNER_MAX_WIDTH);
 
         this.money.text = this.inventory.getMoney();
 
-        if (this.globalAura <= 100)
-            {
-                if(this.globalAura < 100){
-                    this.auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT + MIN_AURA_BAR_LENGHT * this.globalAura, AURA_BAR_HEIGHT - 2 * 8);
-                }
-                else{
-                    this.auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, 100, AURA_BAR_HEIGHT - 2 * 8);
-                }
-            }
+        const clampedAura = Phaser.Math.Clamp(this.globalAura ?? 0, 0, 100);
+        const barWidth = clampedAura >= 100
+            ? INNER_MAX_WIDTH
+            : INI_BAR_LENGHT + ((INNER_MAX_WIDTH - INI_BAR_LENGHT) * clampedAura) / 100;
+
+        this.auraBar.clear();
+        this.auraBar.fillStyle(0xffe6c3, 0.9);
+        this.auraBar.fillRect(INNER_X, INNER_Y, barWidth, INNER_HEIGHT);            
     }
 
 };
