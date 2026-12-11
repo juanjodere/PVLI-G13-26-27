@@ -43,10 +43,9 @@ export class japanLevelSelector extends Phaser.Scene {
 
             // Estas se necesitan solo para pasar esta información a otra escena.
             this.levelsCompleted = data.levelsCompleted;
-             console.log(this.inventory);
+            console.log(this.inventory);
 
-            //updateAuraBar();
-            if (this.globalAura <= 100) auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT + MIN_AURA_BAR_LENGHT * this.globalAura, AURA_BAR_HEIGHT - 2 * 8);
+            this.updateUIBar();
 
         })
          this.allStars = this.add.group();
@@ -79,6 +78,9 @@ export class japanLevelSelector extends Phaser.Scene {
             console.log(this.misionCompleted)
             // se actualizan las estrellas de la zonas
             this.addAllZoneStars();
+
+            this.updateUIBar();
+
             // la musicaaaaa eeeeo
             let generalBGM = this.registry.get('generalBGM');
             if (generalBGM && !generalBGM.isPlaying) {
@@ -186,9 +188,9 @@ export class japanLevelSelector extends Phaser.Scene {
         auraBox.fillStyle(0xffcf90, 0.9);
         auraBox.fillRect(AURA_BAR_X, AURA_BAR_Y, TOTAL_AURA_BAR_LENGHT, AURA_BAR_HEIGHT);
 
-        const auraBar = this.add.graphics().setDepth(UI_DEPTH + 0.2);
-        auraBar.fillStyle(0xffe6c3, 0.9);
-        auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT, AURA_BAR_HEIGHT - 2 * 8);
+        this.auraBar = this.add.graphics().setDepth(UI_DEPTH + 0.2);
+        this.auraBar.fillStyle(0xffe6c3, 0.9);
+        this.auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT, AURA_BAR_HEIGHT - 2 * 8);
 
         const fire = this.add.image(20, 5, 'fire').setOrigin(0, 0).setScale(0.055).setDepth(UI_DEPTH + 0.3);
 
@@ -210,9 +212,8 @@ export class japanLevelSelector extends Phaser.Scene {
         moneyBelowBox.setScrollFactor(0);
         fire.setScrollFactor(0);
         UIBox.setScrollFactor(0);
-        // exitButton.setScrollFactor(0);
         auraBox.setScrollFactor(0);
-        auraBar.setScrollFactor(0);
+        this.auraBar.setScrollFactor(0);
         progressBox.setScrollFactor(0);
         inventoryButton.setScrollFactor(0);
 
@@ -321,12 +322,32 @@ export class japanLevelSelector extends Phaser.Scene {
         })
         }
     }
-    updateAuraBar() {
+
+    updateUIBar() {
+
+        const UIBOX_HEIGHT = this.cameras.main.height / 10;
+        const AURA_BAR_X = 50;
+        const AURA_BAR_Y = 15;
+        const TOTAL_AURA_BAR_LENGHT = this.cameras.main.width / 2;
+        const INI_BAR_LENGHT = TOTAL_AURA_BAR_LENGHT / 20;
+        const MIN_AURA_BAR_LENGHT = (TOTAL_AURA_BAR_LENGHT - INI_BAR_LENGHT * 2) / 100;
+        const AURA_BAR_HEIGHT = UIBOX_HEIGHT - AURA_BAR_Y * 2;
+        const MONEY_AURA_OFFSET = 100;
+        const UI_DEPTH = 2;
+
         console.log(this.inventory.getMoney());
 
-        this.money = this.add.text(TOTAL_AURA_BAR_LENGHT + AURA_BAR_X + MONEY_AURA_OFFSET + 20, AURA_BAR_Y + 3, this.inventory.getMoney(), {"color": '0xfffff', "fontSize": 25}).setDepth(UI_DEPTH + 0.5)
+        this.money.text = this.inventory.getMoney();
 
-        if (this.globalAura <= 100) auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT + MIN_AURA_BAR_LENGHT * this.globalAura, AURA_BAR_HEIGHT - 2 * 8);
+        if (this.globalAura <= 100)
+            {
+                if(this.globalAura < 100){
+                    this.auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, INI_BAR_LENGHT + MIN_AURA_BAR_LENGHT * this.globalAura, AURA_BAR_HEIGHT - 2 * 8);
+                }
+                else{
+                    this.auraBar.fillRect(AURA_BAR_X + 8, AURA_BAR_Y + 8, 100, AURA_BAR_HEIGHT - 2 * 8);
+                }
+            }
     }
 
 };
